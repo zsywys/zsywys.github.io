@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>营销创意生产工作台 · 海报 / PPT / 视频 / 文案 / 达人 / 物料</title>
+<title>营销创意生产工作台 · 海报 / 店铺详情 / PPT / 视频 / 文案 / 达人 / 物料</title>
 <style>
 :root {
   --s-card: var(--card, #ffffff);
@@ -156,10 +156,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .btn-soft:hover { border-color: var(--s-line); }
 .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
 
-/* 六大类目主导航 */
+/* 七大类目主导航 */
 .cat-nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 14px;
 }
@@ -542,9 +542,195 @@ table.tbl .num { text-align: right; white-space: nowrap; }
   z-index: 99; pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
+/* 店铺详情页长图舞台 */
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+.detail-stage {
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.detail-scroll {
+  width: 100%;
+  max-height: 520px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+}
+.detail-scroll canvas {
+  max-width: 100%;
+  width: 360px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  display: block;
+}
+.screen-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.screen-pill {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  border: 1px solid var(--s-line);
+  background: var(--s-soft);
+  color: var(--s-sub);
+}
+.screen-pill.active {
+  background: var(--s-ink);
+  border-color: var(--s-ink);
+  color: var(--s-card);
+  font-weight: 600;
+}
+
+/* 嵌入式实时修改与案例改写对话框 */
+.copilot-box {
+  margin-top: 14px;
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  overflow: hidden;
+}
+.copilot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--s-soft);
+  border-bottom: 1px solid var(--s-line);
+}
+.copilot-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.copilot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s-accent);
+  display: inline-block;
+}
+.copilot-body {
+  padding: 12px 14px;
+}
+.copilot-history {
+  max-height: 190px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.msg {
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  max-width: 92%;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--s-ink);
+  color: var(--s-card);
+}
+.msg.bot {
+  align-self: flex-start;
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  color: var(--s-ink);
+}
+.msg-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.copilot-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.c-chip {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--s-line);
+  background: var(--s-soft);
+  color: var(--s-sub);
+  transition: all 0.12s ease;
+}
+.c-chip:hover { color: var(--s-ink); border-color: var(--s-sub); }
+.copilot-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--s-soft);
+}
+.copilot-composer:focus-within {
+  border-color: var(--s-accent);
+  background: var(--s-card);
+}
+.copilot-ta {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  resize: vertical;
+  min-height: 44px;
+  max-height: 150px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.copilot-ta:focus { outline: none; }
+.copilot-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+}
+.api-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--s-rs);
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+}
+
 @media (max-width: 700px) {
-  .cat-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .poster-layout, .video-layout, .mock-split { grid-template-columns: 1fr; }
+  .cat-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .poster-layout, .detail-layout, .video-layout, .mock-split { grid-template-columns: 1fr; }
   .phone-frame { max-width: 260px; margin: 0 auto; }
   .slide-stage { aspect-ratio: auto; min-height: 290px; padding: 18px; }
   .slide-cards, .slide-cards.c4 { grid-template-columns: 1fr; }
@@ -2096,8 +2282,8 @@ window.IO_ENGINES = (function () {
   }
 
   function renderPosterCanvas(canvas, opts) {
-    const { fmt, themeKey, ctxData, roi, headline, subline, badgeText, uploadedImg } = opts;
-    const th = POSTER_THEMES[themeKey] || POSTER_THEMES.editorial;
+    const { fmt, themeKey, customTheme, ctxData, roi, headline, subline, badgeText, uploadedImg } = opts;
+    const th = (themeKey === 'case_ref' && customTheme) ? customTheme : (POSTER_THEMES[themeKey] || POSTER_THEMES.editorial);
     const W = fmt.w, H = fmt.h;
     canvas.width = W;
     canvas.height = H;
@@ -2785,20 +2971,514 @@ window.IO_ENGINES = (function () {
 
 </script>
 <script>
+// 5 大平台店铺详情页长图/主图视频引擎 + 案例图取色器 + 全页嵌入式实时修改与案例改写助手
+window.IO_STORE_COPILOT = (function () {
+  'use strict';
+
+  const E = window.IO_ENGINES;
+
+  // ---------------------------------------------------------------- 5 大电商平台店铺规格配置
+  const STORE_PLATFORMS = [
+    {
+      id: 'tmall', name: '天猫 / 淘宝旗舰店', short: '天猫淘宝',
+      width: 790, videoRatio: '1:1', vw: 720, vh: 720,
+      badge: '官方旗舰店 · 首发专享', styleTag: '高转化结构化详情',
+      toneTip: '首屏 3 秒讲清机制与主卖点，重点放大对比背书与售后保障'
+    },
+    {
+      id: 'douyin', name: '抖音小店', short: '抖音小店',
+      width: 750, videoRatio: '9:16', vw: 540, vh: 960,
+      badge: '抖店首发 · 拍下立减', styleTag: '强痛点快节奏冲量',
+      toneTip: '大字强刺激、前 2 屏直击痛点与实测差距，承接短视频和直播流量'
+    },
+    {
+      id: 'xhs', name: '小红书店铺', short: '小红书店',
+      width: 750, videoRatio: '3:4', vw: 600, vh: 800,
+      badge: '买手推荐 · 质感新品', styleTag: '杂志美学种草风',
+      toneTip: '低饱和高级留白、强调真实使用场景与颜值质感，拒绝廉价促销感'
+    },
+    {
+      id: 'jd', name: '京东自营 / POP', short: '京东店铺',
+      width: 750, videoRatio: '1:1', vw: 720, vh: 720,
+      badge: '硬核实测 · 品质质保', styleTag: '参数实测与信任背书',
+      toneTip: '突出实验室数据、专利认证、参数对比表与极速物流售后保障'
+    },
+    {
+      id: 'wxshop', name: '视频号小店 / 小程序', short: '视频号店',
+      width: 750, videoRatio: '9:16', vw: 540, vh: 960,
+      badge: '熟人推荐 · 礼赠优选', styleTag: '信任故事与礼赠场景',
+      toneTip: '清晰易读大字号，强调品质安心、口碑好评与送礼/自用场景'
+    }
+  ];
+
+  // ---------------------------------------------------------------- 案例图配色提取器（零依赖 Canvas 像素聚类）
+  function extractPaletteFromImage(img) {
+    const c = document.createElement('canvas');
+    const sw = 48, sh = 48;
+    c.width = sw; c.height = sh;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0, sw, sh);
+    const data = g.getImageData(0, 0, sw, sh).data;
+
+    let rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+    let bestSat = -1, accR = 201, accG = 74, accB = 41;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], gr = data[i + 1], b = data[i + 2], a = data[i + 3];
+      if (a < 180) continue;
+      rSum += r; gSum += gr; bSum += b; cnt++;
+      const max = Math.max(r, gr, b), min = Math.min(r, gr, b);
+      const sat = max === 0 ? 0 : (max - min) / max;
+      const lum = (r * 0.299 + gr * 0.587 + b * 0.114) / 255;
+      if (sat > bestSat && lum > 0.18 && lum < 0.82) {
+        bestSat = sat; accR = r; accG = gr; accB = b;
+      }
+    }
+    const avgR = cnt ? Math.round(rSum / cnt) : 245;
+    const avgG = cnt ? Math.round(gSum / cnt) : 244;
+    const avgB = cnt ? Math.round(bSum / cnt) : 240;
+    const lum = (avgR * 0.299 + avgG * 0.587 + avgB * 0.114) / 255;
+    const isDark = lum < 0.46;
+
+    const hex = (r, gr, b) => '#' + [r, gr, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    const bg1 = isDark ? hex(avgR * 0.45, avgG * 0.45, avgB * 0.45) : hex(255 - (255 - avgR) * 0.28, 255 - (255 - avgG) * 0.28, 255 - (255 - avgB) * 0.28);
+    const bg2 = isDark ? hex(avgR * 0.72, avgG * 0.72, avgB * 0.72) : hex(255 - (255 - avgR) * 0.45, 255 - (255 - avgG) * 0.45, 255 - (255 - avgB) * 0.45);
+    const accent = bestSat > 0.18 ? hex(accR, accG, accB) : (isDark ? '#E59D5C' : '#C94A29');
+
+    return {
+      name: '案例提取色',
+      bg1, bg2,
+      ink: isDark ? '#FAF9F6' : '#18181B',
+      sub: isDark ? 'rgba(250,249,246,0.75)' : '#57534E',
+      accent,
+      card: isDark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
+      line: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(24,24,27,0.12)'
+    };
+  }
+
+  // ---------------------------------------------------------------- 构建 10 屏店铺详情页结构
+  function buildStoreDetailScreens(ctx, roi, platformId, overrides) {
+    const pf = STORE_PLATFORMS.find((p) => p.id === platformId) || STORE_PLATFORMS[0];
+    const cleanPain = ctx.brief.painpoint.split(/[、，,。；;]/)[0] || ctx.brief.painpoint;
+    const base = [
+      {
+        idx: 1, tag: '第 01 屏 · 首屏主视觉',
+        kicker: pf.badge,
+        title: ctx.brand + ' ' + ctx.name,
+        sub: ctx.brief.positioning,
+        points: ['首发到手 ¥' + roi.priceLaunch + '（日常价 ¥' + roi.priceDaily + '）', ctx.brief.sp1, ctx.brief.promo.slice(0, 32)],
+        hero: true
+      },
+      {
+        idx: 2, tag: '第 02 屏 · 痛点共鸣',
+        kicker: 'PAIN POINT · 你是否也在忍受？',
+        title: cleanPain + '？',
+        sub: ctx.brief.painpoint,
+        points: ['专为 ' + ctx.brief.audience + ' 打造', '告别传统同类产品的体验妥协', '从根源重构核心使用体验']
+      },
+      {
+        idx: 3, tag: '第 03 屏 · 核心卖点 ①',
+        kicker: 'CORE FEATURE 01 · 主打突破',
+        title: ctx.brief.sp1.split(/[，,。；;]/)[0],
+        sub: ctx.brief.sp1,
+        points: ['可视化实测效果肉眼可见', '核心技术支撑：' + ctx.brief.evidence.slice(0, 28), '首屏 3 秒核心推荐理由']
+      },
+      {
+        idx: 4, tag: '第 04 屏 · 核心卖点 ②',
+        kicker: 'CORE FEATURE 02 · 体验升级',
+        title: ctx.brief.sp2.split(/[，,。；;]/)[0],
+        sub: ctx.brief.sp2,
+        points: ['高频长时间使用依然舒适无负担', '细节工艺打磨贴合真实场景', '真实体验官实测高复购亮点']
+      },
+      {
+        idx: 5, tag: '第 05 屏 · 核心卖点 ③',
+        kicker: 'CORE FEATURE 03 · 实力兜底',
+        title: ctx.brief.sp3.split(/[，,。；;]/)[0],
+        sub: ctx.brief.sp3,
+        points: ['日常与差旅全天候无焦虑使用', '高频痛点一次补齐不凑合', '同价位段罕见满配体验']
+      },
+      {
+        idx: 6, tag: '第 06 屏 · 实力对比优势',
+        kicker: 'COMPARISON · 为什么选我们',
+        title: '同级配置 · 体验越级',
+        sub: '不玩参数噱头，每一项升级都落在真实体感上',
+        points: ['核心突破：' + ctx.brief.sp1.slice(0, 26), '舒适体验：' + ctx.brief.sp2.slice(0, 26), '首发质价比：¥' + roi.priceLaunch + ' 直接一步到位']
+      },
+      {
+        idx: 7, tag: '第 07 屏 · 权威背书认证',
+        kicker: 'AUTHORITY · 硬核实测背书',
+        title: '真数据 · 经得起验证',
+        sub: ctx.brief.evidence,
+        points: ['拒绝空口夸大，全部基于实测与认证', '合规透明标注测试条件', '首批体验官真实口碑验证']
+      },
+      {
+        idx: 8, tag: '第 08 屏 · 典型使用场景',
+        kicker: 'SCENARIOS · 你的全天搭子',
+        title: ctx.brief.audience.slice(0, 14) + ' 的 3 个高光时刻',
+        sub: '适配通勤、办公、居家与礼赠多场景切换',
+        points: ['场景一：早高峰通勤 / 高频主力使用', '场景二：专注办公学习 / 沉浸不被打扰', '场景三：精致礼盒包装 / 自用送礼皆宜']
+      },
+      {
+        idx: 9, tag: '第 09 屏 · 真实口碑与晒单',
+        kicker: 'REVIEWS · 首批用户真实反馈',
+        title: '用过的人怎么评价？',
+        sub: '精选首批内测用户高频点赞关键词',
+        points: ['“拿到手质感超出预期，' + ctx.brief.sp1.slice(0, 16) + '太香了！”', '“' + ctx.brief.sp2.slice(0, 20) + '，完全不后悔！”', '“首发 ¥' + roi.priceLaunch + ' 加上赠品性价比拉满。”']
+      },
+      {
+        idx: 10, tag: '第 10 屏 · 首发福利与售后',
+        kicker: pf.name + ' · 安心购保障',
+        title: '首发到手 ¥' + roi.priceLaunch + ' · 限时锁定',
+        sub: ctx.brief.promo,
+        points: [
+          '规格参数：' + ((ctx.notes && ctx.notes.specs) ? ctx.notes.specs.slice(0, 34) : ctx.category + ' 标准旗舰配置'),
+          '发货时效：' + ((ctx.notes && ctx.notes.shipping) ? ctx.notes.shipping : '现货 24–48 小时极速发出'),
+          '售后承诺：' + ((ctx.notes && ctx.notes.after_sales) ? ctx.notes.after_sales : '7天无理由退换 + 1年质保安心兜底')
+        ]
+      }
+    ];
+    const ov = (overrides && overrides[platformId]) || {};
+    return base.map((s) => Object.assign({}, s, ov[s.idx] || {}));
+  }
+
+  function wrapLines(g, text, maxW, maxLines) {
+    const chars = String(text || '').split('');
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < chars.length; i++) {
+      if (chars[i] === '\n') { lines.push(cur); cur = ''; continue; }
+      const next = cur + chars[i];
+      if (g.measureText(next).width > maxW && cur) {
+        lines.push(cur);
+        cur = chars[i];
+        if (maxLines && lines.length >= maxLines) break;
+      } else cur = next;
+    }
+    if (cur && (!maxLines || lines.length < maxLines)) lines.push(cur);
+    return lines;
+  }
+
+  function rr(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+
+  // 绘制单个店铺详情屏（可在 yOffset 位置绘制，支持单屏或整张 10 屏无缝拼接）
+  function paintStoreScreen(g, x0, y0, W, H, screen, pf, th, ctxData, roi, img) {
+    const fontBase = '"PingFang SC", "SF Pro Display", "Microsoft YaHei", sans-serif';
+    const isAlt = screen.idx % 2 === 0;
+    const grad = g.createLinearGradient(x0, y0, x0 + W, y0 + H);
+    grad.addColorStop(0, isAlt ? th.bg2 : th.bg1);
+    grad.addColorStop(1, isAlt ? th.bg1 : th.bg2);
+    g.fillStyle = grad;
+    g.fillRect(x0, y0, W, H);
+
+    const pad = Math.round(W * 0.075);
+    const maxW = W - pad * 2;
+    let y = y0 + pad;
+
+    // 顶部角标行
+    g.fillStyle = th.accent;
+    g.font = '700 20px ' + fontBase;
+    g.fillText(screen.kicker, x0 + pad, y + 18);
+
+    const idxTag = String(screen.idx).padStart(2, '0') + ' / 10';
+    g.fillStyle = th.sub;
+    g.font = '600 18px ' + fontBase;
+    const tw = g.measureText(idxTag).width;
+    g.fillText(idxTag, x0 + W - pad - tw, y + 18);
+
+    y += 42;
+    g.strokeStyle = th.line; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x0 + pad, y); g.lineTo(x0 + W - pad, y); g.stroke();
+    y += 56;
+
+    // 大标题
+    g.fillStyle = th.ink;
+    g.font = '800 44px ' + fontBase;
+    wrapLines(g, screen.title, maxW, 2).forEach((l) => { g.fillText(l, x0 + pad, y); y += 56; });
+
+    // 副标题
+    g.fillStyle = th.sub;
+    g.font = '500 23px ' + fontBase;
+    wrapLines(g, screen.sub, maxW, 2).forEach((l) => { g.fillText(l, x0 + pad, y + 4); y += 34; });
+    y += 18;
+
+    // 视觉展示卡片（首屏或偶数/奇数屏区分排版）
+    const visH = screen.hero ? 320 : 240;
+    rr(g, x0 + pad, y, maxW, visH, 20);
+    g.fillStyle = th.card; g.fill();
+    g.strokeStyle = th.line; g.stroke();
+
+    if (img && (screen.hero || screen.idx === 3 || screen.idx === 4 || screen.idx === 8)) {
+      g.save();
+      rr(g, x0 + pad + 10, y + 10, maxW - 20, visH - 20, 14);
+      g.clip();
+      const ir = img.width / img.height, br = (maxW - 20) / (visH - 20);
+      let dw = maxW - 20, dh = visH - 20, dx = x0 + pad + 10, dy = y + 10;
+      if (ir > br) { dh = dw / ir; dy += (visH - 20 - dh) / 2; }
+      else { dw = dh * ir; dx += (maxW - 20 - dw) / 2; }
+      g.drawImage(img, dx, dy, dw, dh);
+      g.restore();
+    } else {
+      const cx = x0 + W / 2, cy = y + visH / 2;
+      g.save();
+      g.beginPath(); g.arc(cx, cy, Math.min(maxW, visH) * 0.34, 0, Math.PI * 2);
+      g.fillStyle = th.accent; g.globalAlpha = 0.12; g.fill();
+      g.restore();
+      g.fillStyle = th.ink; g.textAlign = 'center';
+      g.font = '700 28px ' + fontBase;
+      g.fillText(screen.hero ? ctxData.name : screen.tag.split('·')[1].trim(), cx, cy + 4);
+      g.fillStyle = th.sub; g.font = '500 18px ' + fontBase;
+      g.fillText(pf.name + ' · ' + pf.styleTag, cx, cy + 40);
+      g.textAlign = 'left';
+    }
+    y += visH + 22;
+
+    // 3 条核心卖点/价值卡片
+    (screen.points || []).slice(0, 3).forEach((pt, pi) => {
+      const ch = 64;
+      rr(g, x0 + pad, y, maxW, ch, 12);
+      g.fillStyle = th.card; g.fill();
+      g.strokeStyle = th.line; g.stroke();
+
+      rr(g, x0 + pad + 14, y + 18, 28, 28, 14);
+      g.fillStyle = th.accent; g.fill();
+      g.fillStyle = '#FFFFFF'; g.font = '700 15px ' + fontBase; g.textAlign = 'center';
+      g.fillText(String(pi + 1), x0 + pad + 28, y + 38);
+      g.textAlign = 'left';
+
+      g.fillStyle = th.ink; g.font = '600 21px ' + fontBase;
+      const line = wrapLines(g, pt, maxW - 70, 1)[0] || '';
+      g.fillText(line, x0 + pad + 56, y + 40);
+      y += ch + 12;
+    });
+
+    // 屏间细分割线
+    g.strokeStyle = th.line;
+    g.beginPath(); g.moveTo(x0, y0 + H - 1); g.lineTo(x0 + W, y0 + H - 1); g.stroke();
+  }
+
+  function renderStoreDetailCanvas(canvas, opts) {
+    const { platformId, theme, ctxData, roi, screens, viewMode, activeScreenIdx, uploadedImg } = opts;
+    const pf = STORE_PLATFORMS.find((p) => p.id === platformId) || STORE_PLATFORMS[0];
+    const W = pf.width;
+    const screenH = 860;
+    const list = viewMode === 'full' ? screens : [screens[activeScreenIdx] || screens[0]];
+    canvas.width = W;
+    canvas.height = screenH * list.length;
+    const g = canvas.getContext('2d');
+    list.forEach((sc, i) => {
+      paintStoreScreen(g, 0, i * screenH, W, screenH, sc, pf, theme, ctxData, roi, uploadedImg);
+    });
+  }
+
+  // ---------------------------------------------------------------- 15 秒电商店铺主图静音可读视频渲染器
+  function renderStoreMainVideoFrame(canvas, opts) {
+    const { platformId, theme, ctxData, roi, sec, uploadedImg } = opts;
+    const pf = STORE_PLATFORMS.find((p) => p.id === platformId) || STORE_PLATFORMS[0];
+    const W = pf.vw, H = pf.vh;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const g = canvas.getContext('2d');
+    const fontBase = '"PingFang SC", "SF Pro Display", "Microsoft YaHei", sans-serif';
+
+    const scenes = [
+      { t0: 0, t1: 3.5, tag: pf.badge, title: ctxData.name, sub: ctxData.brief.positioning, foot: '3 秒看懂核心亮点 · 静音可读' },
+      { t0: 3.5, t1: 7.5, tag: '核心实测突破', title: ctxData.brief.sp1.split(/[，,。；;]/)[0], sub: ctxData.brief.sp1, foot: '直击痛点：' + ctxData.brief.painpoint.slice(0, 20) },
+      { t0: 7.5, t1: 11.5, tag: '体验与权威背书', title: ctxData.brief.sp2.split(/[，,。；;]/)[0], sub: ctxData.brief.evidence.slice(0, 36), foot: ctxData.brief.sp3.slice(0, 26) },
+      { t0: 11.5, t1: 15.1, tag: '首发限时机制', title: '首发到手 ¥' + roi.priceLaunch, sub: ctxData.brief.promo, foot: '日常价 ¥' + roi.priceDaily + ' · 立即加购锁单' }
+    ];
+    const sc = scenes.find((x) => sec >= x.t0 && sec < x.t1) || scenes[scenes.length - 1];
+
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, theme.bg1);
+    grad.addColorStop(1, theme.bg2);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    // 顶部进度条
+    g.fillStyle = theme.line;
+    g.fillRect(24, 20, W - 48, 5);
+    g.fillStyle = theme.accent;
+    g.fillRect(24, 20, (W - 48) * Math.min(1, sec / 15), 5);
+
+    const pad = Math.round(W * 0.08);
+    const maxW = W - pad * 2;
+
+    // 平台角标
+    g.font = '700 18px ' + fontBase;
+    const tw = g.measureText(sc.tag).width + 28;
+    rr(g, pad, 44, tw, 34, 17);
+    g.fillStyle = theme.accent; g.fill();
+    g.fillStyle = '#FFFFFF'; g.fillText(sc.tag, pad + 14, 67);
+
+    // 主标题（静音大字）
+    let y = 134;
+    g.fillStyle = theme.ink;
+    g.font = '800 ' + Math.round(W * 0.068) + 'px ' + fontBase;
+    wrapLines(g, sc.title, maxW, 2).forEach((l) => { g.fillText(l, pad, y); y += Math.round(W * 0.084); });
+
+    // 视觉卡片
+    const boxY = y + 10;
+    const boxH = Math.max(180, H - boxY - 145);
+    rr(g, pad, boxY, maxW, boxH, 18);
+    g.fillStyle = theme.card; g.fill();
+    g.strokeStyle = theme.line; g.stroke();
+
+    if (uploadedImg) {
+      g.save();
+      rr(g, pad + 10, boxY + 10, maxW - 20, boxH - 20, 12);
+      g.clip();
+      const ir = uploadedImg.width / uploadedImg.height, br = (maxW - 20) / (boxH - 20);
+      let dw = maxW - 20, dh = boxH - 20, dx = pad + 10, dy = boxY + 10;
+      if (ir > br) { dh = dw / ir; dy += (boxH - 20 - dh) / 2; }
+      else { dw = dh * ir; dx += (maxW - 20 - dw) / 2; }
+      g.drawImage(uploadedImg, dx, dy, dw, dh);
+      g.restore();
+    } else {
+      g.fillStyle = theme.sub;
+      g.font = '600 20px ' + fontBase;
+      wrapLines(g, sc.sub, maxW - 48, 4).forEach((l, i) => g.fillText(l, pad + 24, boxY + 56 + i * 32));
+    }
+
+    // 底部大字幕条
+    rr(g, pad, H - 112, maxW, 56, 12);
+    g.fillStyle = theme.accent; g.fill();
+    g.fillStyle = '#FFFFFF';
+    g.font = '700 20px ' + fontBase;
+    g.fillText(wrapLines(g, sc.foot, maxW - 32, 1)[0] || '', pad + 16, H - 77);
+
+    g.fillStyle = theme.sub;
+    g.font = '600 14px ' + fontBase;
+    g.fillText(pf.short + '主图视频 (' + pf.videoRatio + ') · ' + sec.toFixed(1) + 's / 15.0s', pad, H - 26);
+  }
+
+  // ---------------------------------------------------------------- 本地智能案例改写与实时修改引擎 + 可选 LLM API
+  function rewriteWithReferenceCase(refCase, currentText, ctx, roi, instruction) {
+    const lines = String(refCase || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const hasEmoji = /[\u{1F300}-\u{1FAFF}✨🔥✅❌💥👇🎁🎉]/u.test(refCase);
+    const bulletMatch = refCase.match(/^([✅✨🔥·•\-\d]+[\.、\s]+)/m);
+    const bullet = bulletMatch ? bulletMatch[1] : (hasEmoji ? '✅ ' : '· ');
+    const firstLine = lines[0] || '';
+    const isQuestionHook = /[？?]/.test(firstLine);
+    const isShortPunchy = lines.length >= 4 && (refCase.length / lines.length) < 28;
+    const toneSharp = /毒舌|犀利|吐槽|劝退|大实话|直接/.test(instruction + refCase);
+    const toneCasual = /素人|真实|口语|姐妹|宝子|分享|亲测/.test(instruction + refCase);
+    const toneLuxury = /高级|极简|克制|杂志|去营销|品牌感/.test(instruction + refCase);
+
+    const e = (em) => (hasEmoji && !toneLuxury ? em + ' ' : '');
+    const title = isQuestionHook
+      ? `${e('💥')}${ctx.brief.painpoint.split(/[、，,]/)[0]}？实测 ${ctx.name} 后我直接改观了！`
+      : toneSharp
+        ? `${e('🔥')}说点大实话：别再乱买同类产品了，${ctx.brand} ${ctx.name} 凭什么卖爆？`
+        : toneLuxury
+          ? `${ctx.brand} ${ctx.name} ｜ ${ctx.brief.positioning}`
+          : `${e('✨')}${ctx.brief.audience.slice(0, 12)}闭眼看！把「${ctx.brief.sp1.slice(0, 16)}」做到 ¥${roi.priceLaunch}`;
+
+    const intro = toneCasual
+      ? `之前一直被「${ctx.brief.painpoint}」折磨到崩溃，试过好几个办法都不太行。这次认真实测了 ${ctx.brand} 新出的 ${ctx.name}，把最真实的感受摊开说：`
+      : toneLuxury
+        ? `针对「${ctx.brief.painpoint}」这一长期痛点，${ctx.brand} 推出 ${ctx.name} —— ${ctx.brief.positioning}。`
+        : `如果你也是 ${ctx.brief.audience}，一定懂「${ctx.brief.painpoint}」有多劝退。为什么建议直接看 ${ctx.name}？核心就 3 点：`;
+
+    const bodyPoints = [
+      `${bullet}${ctx.brief.sp1}`,
+      `${bullet}${ctx.brief.sp2}`,
+      `${bullet}${ctx.brief.sp3}`,
+      `${bullet}硬核背书：${ctx.brief.evidence}`
+    ].join(isShortPunchy ? '\n' : '\n\n');
+
+    const cta = toneLuxury
+      ? `首发定价 ${ctx.brief.price}，${ctx.brief.promo}。${ctx.t0} 正式上线 ${ctx.brief.landing}。`
+      : `${e('🎁')}首发价直接给到 ¥${roi.priceLaunch}（日常 ¥${roi.priceDaily}），现在还有 ${ctx.brief.promo}！\n${e('👇')}${ctx.t0} 首发，${ctx.brief.landing}。你们平时遇到这种痛点怎么解决？评论区聊聊～`;
+
+    return `${title}\n\n${intro}\n\n${bodyPoints}\n\n${cta}\n\n${ctx.brief.hashtag}`;
+  }
+
+  function applyToneTransform(text, instruction, ctx, roi) {
+    let out = String(text || '');
+    if (/合规|去极限词|违禁词|检查/.test(instruction)) {
+      const map = [['最强', '旗舰级'], ['最好', '口碑出色'], ['第一', '领跑梯队'], ['顶级', '高阶'], ['极致', '出色'], ['绝对', '显著'], ['100%', '实验室实测高比例'], ['最低价', '首发专享价'], ['史低', '首发限时价']];
+      map.forEach(([a, b]) => { out = out.split(a).join(b); });
+      return { text: out, summary: '已完成广告法极限词替换与合规净化，可直接用于投放与发布。' };
+    }
+    if (/精简|缩短|简短|30%/.test(instruction)) {
+      const kept = out.split('\n').filter((l, i) => l.trim() && (i < 16 || /^[1-9一二三四五✅✨·•#]/.test(l.trim()))).slice(0, 18);
+      return { text: kept.join('\n'), summary: '已为你精简冗余铺垫，保留核心卖点、背书与转化钩子。' };
+    }
+    if (/毒舌|痛点|抓眼球|犀利|爆款/.test(instruction)) {
+      const hook = `【强痛点爆款开头】还在忍受「${ctx.brief.painpoint}」？别再交智商税了！\n\n`;
+      return { text: hook + out.replace(/^【强痛点爆款开头】.*\n\n/, ''), summary: '已强化开头痛点冲突与反差钩子，拉高前 3 秒停留与点击率。' };
+    }
+    if (/素人|口语|真实|真诚|种草/.test(instruction)) {
+      const head = `姐妹/兄弟们说句掏心窝子的大实话，最近挖到的 ${ctx.brand} ${ctx.name} 真的治好了我的「${ctx.brief.painpoint.slice(0, 18)}」：\n\n`;
+      return { text: head + out.replace(/^姐妹\/兄弟们.*\n\n/, ''), summary: '已改写为真实素人分享口吻，去除了硬广感，更适合小红书/抖音自然流。' };
+    }
+    if (/促销|逼单|紧迫|性价比|福利/.test(instruction)) {
+      const tail = `\n\n🔥【限时逼单强钩子】日常价 ¥${roi.priceDaily}，${ctx.t0} 首发直接 ¥${roi.priceLaunch}，再叠享 ${ctx.brief.promo}！限量库存抢完恢复原价，点击下方链接立即锁单！`;
+      return { text: out.replace(/\n\n🔥【限时逼单强钩子】[\s\S]*$/, '') + tail, summary: '已强化价格锚点、首发赠品与限量紧迫感逼单话术。' };
+    }
+    // 通用追记/案例改写
+    return {
+      text: rewriteWithReferenceCase(instruction, out, ctx, roi, instruction),
+      summary: '已按你的要求融合产品核心卖点与价格机制，当场重新生成成品文案。'
+    };
+  }
+
+  async function callOptionalLlmApi(apiCfg, systemPrompt, userPrompt) {
+    const base = String(apiCfg.baseUrl || '').replace(/\/+$/, '');
+    const res = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiCfg.apiKey
+      },
+      body: JSON.stringify({
+        model: apiCfg.model || 'deepseek-chat',
+        temperature: 0.7,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    });
+    if (!res.ok) throw new Error('API 返回 HTTP ' + res.status);
+    const data = await res.json();
+    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!content) throw new Error('API 未返回有效内容');
+    return content.trim();
+  }
+
+  return {
+    STORE_PLATFORMS,
+    extractPaletteFromImage,
+    buildStoreDetailScreens,
+    renderStoreDetailCanvas,
+    renderStoreMainVideoFrame,
+    rewriteWithReferenceCase,
+    applyToneTransform,
+    callOptionalLlmApi
+  };
+})();
+
+</script>
+<script>
 (function () {
   'use strict';
 
   const E = window.IO_ENGINES;
+  const SC = window.IO_STORE_COPILOT;
   const { STAGES, ROI_PRESETS } = window.DATA;
   const SAMPLE = window.SAMPLE_PRODUCT;
-  const STORAGE_KEY = 'sy_creative_workbench_v2';
+  const STORAGE_KEY = 'sy_creative_workbench_v3';
 
   const esc = (s) => String(s === undefined || s === null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  // 精致 1.7px 单线 SVG 图标
   const ICONS = {
     poster: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>',
+    store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
     ppt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h6M7 13h10"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="m17 10 4-2.5v9L17 14Z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -2806,61 +3486,112 @@ window.IO_ENGINES = (function () {
     ops: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M14 14h2M8 18h6"/></svg>',
     edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>',
-    copySm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+    copySm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>'
   };
 
   function loadState() {
     try {
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (s && s.product) return s;
+      if (s && s.product) {
+        s.storeOverrides = s.storeOverrides || {};
+        s.pptOverrides = s.pptOverrides || {};
+        s.apiCfg = s.apiCfg || { baseUrl: '', apiKey: '', model: 'deepseek-chat' };
+        return s;
+      }
     } catch (_) {}
     return {
       product: JSON.parse(JSON.stringify(SAMPLE)),
       customShares: null,
       customRois: null,
-      edits: {}
+      edits: {},
+      storeOverrides: {},
+      pptOverrides: {},
+      apiCfg: { baseUrl: '', apiKey: '', model: 'deepseek-chat' }
     };
   }
 
   let state = loadState();
+  let undoStack = [];
+
   const ui = {
-    cat: 'poster',        // poster | ppt | video | copy | kol | ops
+    cat: 'store',         // poster | store | ppt | video | copy | kol | ops
     inputOpen: false,
     showAdv: false,
     showParser: false,
     parserText: '',
-    // 海报工坊状态
+    // 海报工坊
     posterFmt: 'xhs',
     posterTheme: 'editorial',
+    customTheme: null,
     posterHeadline: '',
     posterSubline: '',
     posterBadge: '',
-    posterSubTab: 'canvas', // canvas | brief | spec
+    posterSubTab: 'canvas',
     uploadedImg: null,
-    // PPT 工坊状态
+    // 店铺详情工坊
+    storePlatform: 'tmall',
+    storeMode: 'image',   // image | video
+    storeView: 'single',  // single | full
+    storeScreenIdx: 0,    // 0..9
+    storeTheme: 'editorial',
+    storeVidSec: 0,
+    storeVidPlaying: false,
+    // PPT 工坊
     slideIdx: 0,
-    // 视频工坊状态
+    // 视频工坊
     videoHookId: 'A',
     videoSec: 0,
     videoPlaying: false,
     videoSafeZone: true,
-    videoSubTab: 'studio', // studio | brief
-    // 文案工坊状态
-    copySub: 'xhs',       // xhs | weibo_post | live | detail | private | faq | fab
+    videoSubTab: 'studio',
+    // 文案 / 达人 / 物料
+    copySub: 'xhs',
     copyEditing: false,
-    // 达人工坊状态
-    kolSub: 'brief_xhs',  // brief_xhs | brief_douyin | brief_weibo | kol_outreach | kol | kol_screen
-    // 物料排期状态
-    opsSub: 'roi',        // roi | schedule | offline | compliance | ai
-    stageFilter: 'all'
+    kolSub: 'brief_xhs',
+    opsSub: 'roi',
+    stageFilter: 'all',
+    // 嵌入式实时修改与案例改写对话框
+    copilotOpen: true,
+    copilotApiOpen: false,
+    copilotInput: '',
+    copilotRefImgName: '',
+    copilotRefImg: null,
+    copilotBusy: false,
+    chatByCat: { poster: [], store: [], ppt: [], video: [], copy: [], kol: [], ops: [] }
   };
 
   let videoTimer = null;
+  let storeVidTimer = null;
   let toastTimer = null;
-  let CUR = { roi: null, ctx: null, lib: null, slides: null };
+  let CUR = { roi: null, ctx: null, lib: null, slides: null, storeScreens: null };
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function pushUndo() {
+    undoStack.push(JSON.stringify({
+      state,
+      uiSnap: {
+        posterFmt: ui.posterFmt, posterTheme: ui.posterTheme, posterHeadline: ui.posterHeadline,
+        posterSubline: ui.posterSubline, posterBadge: ui.posterBadge,
+        storePlatform: ui.storePlatform, storeTheme: ui.storeTheme, storeMode: ui.storeMode,
+        videoHookId: ui.videoHookId, customTheme: ui.customTheme
+      }
+    }));
+    if (undoStack.length > 15) undoStack.shift();
+  }
+
+  function popUndo() {
+    const raw = undoStack.pop();
+    if (!raw) { toast('没有可撤销的操作'); return; }
+    const snap = JSON.parse(raw);
+    state = snap.state;
+    Object.assign(ui, snap.uiSnap);
+    saveState();
+    renderApp();
+    toast('已撤销上一次修改');
   }
 
   function toast(msg) {
@@ -2880,26 +3611,20 @@ window.IO_ENGINES = (function () {
   function copyText(text, label) {
     const fb = () => {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); toast(label || '已复制'); } catch (_) { toast('请手动选中复制'); }
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(label || '已复制'); } catch (_) { toast('请手动复制'); }
       document.body.removeChild(ta);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => toast(label || '已复制'), fb);
-    } else fb();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(label || '已复制'), fb);
+    else fb();
   }
 
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
     setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 150);
   }
 
@@ -2907,29 +3632,36 @@ window.IO_ENGINES = (function () {
     return state.edits[key] !== undefined ? state.edits[key] : (CUR.lib[key] || '');
   }
 
-  function stopVideoLoop() {
-    if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
-    ui.videoPlaying = false;
+  function getThemeObj(key) {
+    if (key === 'case_ref' && ui.customTheme) return ui.customTheme;
+    return E.POSTER_THEMES[key] || E.POSTER_THEMES.editorial;
   }
 
-  // ---------------------------------------------------------------- 产品录入抽屉（默认收起，保持页面极简精致）
+  function stopAllVideos() {
+    if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+    if (storeVidTimer) { clearInterval(storeVidTimer); storeVidTimer = null; }
+    ui.videoPlaying = false;
+    ui.storeVidPlaying = false;
+  }
+
+  // ---------------------------------------------------------------- 产品录入抽屉
   function renderInputDrawer() {
     if (!ui.inputOpen) return '';
     const p = state.product;
     return (
       '<section class="input-drawer">' +
         '<div class="sec-head">' +
-          '<div><div class="sec-title">产品信息档案 · 改一次，海报 / PPT / 视频 / 文案 / 达人 / 排期全联动</div><div class="sec-sub">只需填核心 10 项，其余由引擎自动推导；也支持粘贴一段话自动识别</div></div>' +
+          '<div><div class="sec-title">产品信息档案 · 改一次，7 大类目全部实时重生成</div><div class="sec-sub">填核心 10 项或粘贴一段产品介绍即可驱动全部产出</div></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<button class="btn btn-xs" data-act="toggle-parser">' + (ui.showParser ? '收起文本识别' : '粘贴一段话自动填表') + '</button>' +
             '<button class="btn btn-xs" data-act="load-sample">恢复示例</button>' +
             '<button class="btn btn-xs" data-act="clear-prod">清空</button>' +
-            '<button class="btn btn-xs btn-dark" data-act="toggle-input">完成并收起</button>' +
+            '<button class="btn btn-xs btn-dark" data-act="toggle-input">完成收起</button>' +
           '</div>' +
         '</div>' +
         (ui.showParser
-          ? '<div style="margin-bottom:12px;padding:10px;border-radius:var(--s-rs);background:var(--s-soft);border:1px solid var(--s-line)">' +
-              '<textarea class="ta" rows="3" data-in="parser" placeholder="粘贴包含品牌、产品、品类、首发日、人群、痛点、卖点、日常价/首发价、预算、毛利率的任意文字…">' + esc(ui.parserText) + '</textarea>' +
+          ? '<div style="margin-bottom:10px;padding:10px;border-radius:var(--s-rs);background:var(--s-soft);border:1px solid var(--s-line)">' +
+              '<textarea class="ta" rows="3" data-in="parser" placeholder="粘贴包含品牌、产品、品类、首发日、人群、痛点、卖点、日常价/首发价、预算、毛利率的文字…">' + esc(ui.parserText) + '</textarea>' +
               '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn btn-xs btn-accent" data-act="run-parser">识别并填入</button></div>' +
             '</div>'
           : '') +
@@ -2955,7 +3687,7 @@ window.IO_ENGINES = (function () {
           '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:11.5px;color:var(--s-sub)">推广打法：</span>' +
             ROI_PRESETS.map((m) => '<button class="sub-tab ' + (p.campaign_mode === m.id ? 'active' : '') + '" data-act="mode" data-mode="' + m.id + '">' + esc(m.name) + '</button>').join('') +
           '</div>' +
-          '<button class="btn btn-xs" data-act="toggle-adv">' + (ui.showAdv ? '收起进阶字段 ▲' : '展开进阶字段（卖点2/3、机制、合规）▼') + '</button>' +
+          '<button class="btn btn-xs" data-act="toggle-adv">' + (ui.showAdv ? '收起进阶字段 ▲' : '展开进阶字段 ▼') + '</button>' +
         '</div>' +
         (ui.showAdv
           ? '<div class="grid-2" style="margin-top:10px">' +
@@ -2973,14 +3705,102 @@ window.IO_ENGINES = (function () {
     );
   }
 
-  // ---------------------------------------------------------------- 类目 1：海报与平面工坊
+  // ---------------------------------------------------------------- 类目 1：店铺详情页工坊（5 大平台平面长图 + 主图视频）
+  function renderStoreStudio() {
+    const pf = SC.STORE_PLATFORMS.find((p) => p.id === ui.storePlatform) || SC.STORE_PLATFORMS[0];
+    const screens = CUR.storeScreens;
+    const sc = screens[ui.storeScreenIdx] || screens[0];
+
+    const themeSwatches = Object.keys(E.POSTER_THEMES).concat(ui.customTheme ? ['case_ref'] : []).map((k) => {
+      const t = getThemeObj(k);
+      return '<button class="swatch ' + (ui.storeTheme === k ? 'active' : '') + '" data-act="stheme" data-v="' + k + '"><i style="background:' + t.bg1 + '"></i>' + esc(t.name) + '</button>';
+    }).join('');
+
+    return (
+      '<div class="sub-tabs" style="justify-content:space-between">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          SC.STORE_PLATFORMS.map((p) => '<button class="sub-tab ' + (ui.storePlatform === p.id ? 'active' : '') + '" data-act="spf" data-v="' + p.id + '">' + esc(p.short) + '</button>').join('') +
+        '</div>' +
+        '<div style="display:flex;gap:6px">' +
+          '<button class="sub-tab ' + (ui.storeMode === 'image' ? 'active' : '') + '" data-act="smode" data-v="image">详情页平面长图（10 屏）</button>' +
+          '<button class="sub-tab ' + (ui.storeMode === 'video' ? 'active' : '') + '" data-act="smode" data-v="video">店铺主图视频（15s）</button>' +
+        '</div>' +
+      '</div>' +
+      (ui.storeMode === 'image'
+        ? '<div class="detail-layout">' +
+            '<div class="detail-stage">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px;gap:6px;flex-wrap:wrap">' +
+                '<span class="badge accent">' + esc(pf.name) + ' · 宽 ' + pf.width + 'px · ' + esc(pf.styleTag) + '</span>' +
+                '<div style="display:flex;gap:5px">' +
+                  '<button class="btn btn-xs ' + (ui.storeView === 'single' ? 'btn-dark' : '') + '" data-act="sview" data-v="single">单屏精修</button>' +
+                  '<button class="btn btn-xs ' + (ui.storeView === 'full' ? 'btn-dark' : '') + '" data-act="sview" data-v="full">整张长图预览</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="detail-scroll"><canvas id="storeDetailCanvas"></canvas></div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:space-between;margin-top:12px">' +
+                '<button class="btn btn-xs" data-act="dl-store-single">' + ICONS.dl + '导出本屏 PNG</button>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+                  '<button class="btn btn-xs" data-act="dl-store-full">' + ICONS.dl + '导出完整长图 PNG</button>' +
+                  '<button class="btn btn-xs btn-accent" data-act="dl-store-zip">' + ICONS.dl + '打包 10 屏切片 .zip</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card" style="margin-bottom:0">' +
+              '<div class="sec-title" style="margin-bottom:4px">逐屏精修与视觉配置</div>' +
+              '<div class="sec-sub" style="margin-bottom:10px">' + esc(pf.toneTip) + '</div>' +
+              '<div class="screen-pills">' +
+                screens.map((s, i) => '<button class="screen-pill ' + (i === ui.storeScreenIdx ? 'active' : '') + '" data-act="sscreen" data-i="' + i + '">P' + String(s.idx).padStart(2, '0') + '</button>').join('') +
+              '</div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>当前屏：' + esc(sc.tag) + ' — 主标题</label><input class="in" data-sc="title" value="' + esc(sc.title) + '"></div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>副标题 / 卖点说明</label><input class="in" data-sc="sub" value="' + esc(sc.sub) + '"></div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>3 条展示要点（每行 1 条）</label><textarea class="ta" rows="3" data-sc="points">' + esc((sc.points || []).join('\n')) + '</textarea></div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>视觉配色（发案例图可自动提取案例色）</label><div class="swatch-row">' + themeSwatches + '</div></div>' +
+              '<div class="fld"><label>嵌入产品实拍图（同步生效于首屏/卖点屏/海报）</label>' +
+                '<div style="display:flex;gap:6px;align-items:center">' +
+                  '<label class="btn btn-xs" style="cursor:pointer">上传产品实拍图<input type="file" accept="image/*" id="posterImgFile" style="display:none"></label>' +
+                  (ui.uploadedImg ? '<button class="btn btn-xs" data-act="clear-img">移除</button><span class="badge ok">已嵌入</span>' : '<span style="font-size:11.5px;color:var(--s-sub)">可选，自动裁切适配</span>') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        : '<div class="detail-layout">' +
+            '<div class="detail-stage">' +
+              '<span class="badge accent" style="margin-bottom:10px">' + esc(pf.name) + ' · 主图视频 ' + pf.videoRatio + '（15s 静音可读）</span>' +
+              '<canvas id="storeVideoCanvas" style="max-width:100%;max-height:420px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.14)"></canvas>' +
+              '<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">' +
+                '<button class="btn btn-xs btn-dark" data-act="sv-play">' + (ui.storeVidPlaying ? '暂停播放' : '▶ 播放 15s 主图视频') + '</button>' +
+                '<button class="btn btn-xs btn-accent" data-act="sv-export">' + ICONS.dl + '导出店铺主图视频 .webm</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card" style="margin-bottom:0">' +
+              '<div class="sec-title" style="margin-bottom:6px">' + esc(pf.name) + ' · 15 秒无声可读主图视频结构</div>' +
+              '<div class="sec-sub" style="margin-bottom:10px">电商主图视频默认静音自动播放，因此用 4 段大字节奏卡确保 3 秒内看懂核心价值</div>' +
+              [
+                ['00–3.5s', '首屏冲击定调', CUR.ctx.name + ' · ' + CUR.ctx.brief.positioning],
+                ['3.5–7.5s', '核心卖点 1 实测', CUR.ctx.brief.sp1],
+                ['7.5–11.5s', '卖点 2/3 与权威背书', CUR.ctx.brief.sp2 + ' ｜ ' + CUR.ctx.brief.evidence.slice(0, 26)],
+                ['11.5–15s', '首发价格与利益钩子', '首发到手 ¥' + CUR.roi.priceLaunch + ' · ' + CUR.ctx.brief.promo]
+              ].map(([rg, tt, dd], idx) => (
+                '<div class="shot-card" data-act="sv-seek" data-sec="' + (idx * 3.8) + '">' +
+                  '<div class="shot-time">' + rg + '</div>' +
+                  '<div><div class="shot-title">' + esc(tt) + '</div><div class="shot-desc">' + esc(dd) + '</div></div>' +
+                '</div>'
+              )).join('') +
+              '<div class="fld" style="margin-top:10px"><label>视频配色主题</label><div class="swatch-row">' + themeSwatches + '</div></div>' +
+            '</div>' +
+          '</div>')
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 2：海报与平面工坊
   function renderPosterStudio() {
     const fmt = E.POSTER_FORMATS.find((f) => f.id === ui.posterFmt) || E.POSTER_FORMATS[0];
+    const themeKeys = Object.keys(E.POSTER_THEMES).concat(ui.customTheme ? ['case_ref'] : []);
     return (
       '<div class="sub-tabs">' +
         '<button class="sub-tab ' + (ui.posterSubTab === 'canvas' ? 'active' : '') + '" data-act="psub" data-v="canvas">在线出图 · 4 套高清海报</button>' +
         '<button class="sub-tab ' + (ui.posterSubTab === 'brief' ? 'active' : '') + '" data-act="psub" data-v="brief">平面视觉设计 Brief</button>' +
-        '<button class="sub-tab ' + (ui.posterSubTab === 'spec' ? 'active' : '') + '" data-act="psub" data-v="spec">全渠道尺寸与安全区规范</button>' +
+        '<button class="sub-tab ' + (ui.posterSubTab === 'spec' ? 'active' : '') + '" data-act="psub" data-v="spec">全渠道尺寸规范</button>' +
       '</div>' +
       (ui.posterSubTab === 'canvas'
         ? '<div class="poster-layout">' +
@@ -2989,56 +3809,43 @@ window.IO_ENGINES = (function () {
               '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;gap:8px;flex-wrap:wrap">' +
                 '<span class="badge">' + esc(fmt.name) + ' · ' + fmt.w + '×' + fmt.h + 'px</span>' +
                 '<div style="display:flex;gap:6px">' +
-                  '<button class="btn btn-xs" data-act="dl-all-posters">一键导出全 4 张 PNG</button>' +
-                  '<button class="btn btn-xs btn-accent" data-act="dl-poster">' + ICONS.dl + '下载当前高清 PNG</button>' +
+                  '<button class="btn btn-xs" data-act="dl-all-posters">导出全 4 张 PNG</button>' +
+                  '<button class="btn btn-xs btn-accent" data-act="dl-poster">' + ICONS.dl + '下载当前 PNG</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<div class="card" style="margin-bottom:0">' +
-              '<div class="sec-title" style="margin-bottom:10px">版式与风格微调</div>' +
-              '<div class="fld" style="margin-bottom:10px"><label>选择海报用途与画幅</label>' +
-                '<div class="grid-2">' +
-                  E.POSTER_FORMATS.map((f) => '<button class="sub-tab ' + (ui.posterFmt === f.id ? 'active' : '') + '" style="text-align:left;border-radius:8px;padding:7px 10px" data-act="pfmt" data-v="' + f.id + '">' + esc(f.name) + '<div style="font-size:10.5px;opacity:0.72">' + f.ratio + ' · ' + esc(f.spec.split(' ')[0]) + '</div></button>').join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="fld" style="margin-bottom:10px"><label>视觉配色主题</label>' +
-                '<div class="swatch-row">' +
-                  Object.keys(E.POSTER_THEMES).map((k) => {
-                    const t = E.POSTER_THEMES[k];
-                    return '<button class="swatch ' + (ui.posterTheme === k ? 'active' : '') + '" data-act="ptheme" data-v="' + k + '"><i style="background:' + t.bg1 + '"></i>' + esc(t.name) + '</button>';
-                  }).join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="fld" style="margin-bottom:8px"><label>主标题（留空自动按产品生成）</label><input class="in" data-in="p-head" value="' + esc(ui.posterHeadline) + '" placeholder="' + esc(fmt.id === 'xhs' ? CUR.ctx.brief.painpoint.slice(0, 20) + '？' : CUR.ctx.name) + '"></div>' +
-              '<div class="fld" style="margin-bottom:8px"><label>副标题 / 核心卖点</label><input class="in" data-in="p-sub" value="' + esc(ui.posterSubline) + '" placeholder="' + esc(CUR.ctx.brief.sp1) + '"></div>' +
+              '<div class="sec-title" style="margin-bottom:10px">海报版式与视觉微调</div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>选择用途与画幅</label><div class="grid-2">' +
+                E.POSTER_FORMATS.map((f) => '<button class="sub-tab ' + (ui.posterFmt === f.id ? 'active' : '') + '" style="text-align:left;border-radius:8px;padding:7px 10px" data-act="pfmt" data-v="' + f.id + '">' + esc(f.name) + '<div style="font-size:10.5px;opacity:0.72">' + f.ratio + ' · ' + esc(f.spec.split(' ')[0]) + '</div></button>').join('') +
+              '</div></div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>配色主题</label><div class="swatch-row">' +
+                themeKeys.map((k) => { const t = getThemeObj(k); return '<button class="swatch ' + (ui.posterTheme === k ? 'active' : '') + '" data-act="ptheme" data-v="' + k + '"><i style="background:' + t.bg1 + '"></i>' + esc(t.name) + '</button>'; }).join('') +
+              '</div></div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>主标题</label><input class="in" data-in="p-head" value="' + esc(ui.posterHeadline) + '" placeholder="留空自动生成"></div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>副标题 / 主卖点</label><input class="in" data-in="p-sub" value="' + esc(ui.posterSubline) + '" placeholder="' + esc(CUR.ctx.brief.sp1) + '"></div>' +
               '<div class="fld" style="margin-bottom:10px"><label>右上角利益角标</label><input class="in" data-in="p-badge" value="' + esc(ui.posterBadge) + '" placeholder="首发到手 ¥' + CUR.roi.priceLaunch + '"></div>' +
-              '<div class="fld"><label>上传产品实拍图（直接嵌入海报视觉区）</label>' +
-                '<div style="display:flex;gap:6px;align-items:center">' +
-                  '<label class="btn btn-xs" style="cursor:pointer">选择本地图片<input type="file" accept="image/*" id="posterImgFile" style="display:none"></label>' +
-                  (ui.uploadedImg ? '<button class="btn btn-xs" data-act="clear-img">移除实拍图</button><span class="badge ok">已载入实拍图</span>' : '<span style="font-size:11.5px;color:var(--s-sub)">不传则使用默认极简几何舞台</span>') +
-                '</div>' +
-              '</div>' +
+              '<div class="fld"><label>产品实拍图</label><div style="display:flex;gap:6px;align-items:center">' +
+                '<label class="btn btn-xs" style="cursor:pointer">选择本地图片<input type="file" accept="image/*" id="posterImgFile" style="display:none"></label>' +
+                (ui.uploadedImg ? '<button class="btn btn-xs" data-act="clear-img">移除</button><span class="badge ok">已载入</span>' : '<span style="font-size:11.5px;color:var(--s-sub)">可在下方对话框传案例图提取风格色</span>') +
+              '</div></div>' +
             '</div>' +
           '</div>'
         : ui.posterSubTab === 'brief'
-          ? renderDocPanel('brief_graphic', '平面类视觉设计 Brief（发给设计师 / 摄影师）', '平面视觉设计Brief.md')
-          : '<div class="card">' +
-              '<div class="sec-head"><div><div class="sec-title">全渠道平面物料尺寸与安全区规格总表</div><div class="sec-sub">视觉调性：' + esc(CUR.ctx.brief.visual_tone) + '</div></div>' +
-              '<button class="btn btn-xs" data-act="copy-spec">' + ICONS.copySm + '复制规格表</button></div>' +
-              '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>物料</th><th>平台</th><th>标准尺寸</th><th>核心要求与安全区</th></tr></thead><tbody>' +
-                '<tr><td>品牌主视觉 KV</td><td>全渠道母版</td><td>1920×1080 / 1080×1920</td><td>产品主体 + ' + esc(CUR.ctx.brief.sp1) + '，保留分层源文件</td></tr>' +
-                '<tr><td>电商首图（3版测图）</td><td>天猫/京东/抖店</td><td>800×800 & 3:4</td><td>痛点对比版 / 首发利益版 / 极简质感版</td></tr>' +
-                '<tr><td>电商详情页 10 屏</td><td>电商/官网</td><td>宽 750/790px</td><td>手机端正文 ≥28px，首屏 3 秒讲清价值</td></tr>' +
-                '<tr><td>小红书封面+内页</td><td>小红书</td><td>1242×1660 (3:4)</td><td>标题 ≤10 字放中上部，避开底部标签</td></tr>' +
-                '<tr><td>微博头图 & 九宫格</td><td>微博</td><td>1920×600 / 1080×1080</td><td>头图信息放中间 1000px；九宫格 1/5/9 格主视觉</td></tr>' +
-                '<tr><td>直播间背景与贴片</td><td>直播间</td><td>1080×1920 + 透明PNG</td><td>严格避开底部评论区、右下购物车、左上头像</td></tr>' +
-                '<tr><td>线下印刷物料</td><td>门店/快闪</td><td>易拉宝 80×200cm / A3</td><td>CMYK、300dpi、3mm 出血、文字转曲</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>')
+          ? renderDocPanel('brief_graphic', '平面类视觉设计 Brief', '平面视觉设计Brief.md')
+          : '<div class="card"><div class="sec-head"><div class="sec-title">全渠道平面尺寸与安全区规格总表</div><button class="btn btn-xs" data-act="copy-spec">' + ICONS.copySm + '复制</button></div>' +
+            '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>物料</th><th>平台</th><th>标准尺寸</th><th>安全区要求</th></tr></thead><tbody>' +
+              '<tr><td>品牌 KV</td><td>全渠道</td><td>1920×1080 / 1080×1920</td><td>分层源文件</td></tr>' +
+              '<tr><td>店铺详情页</td><td>天猫/抖店/小红书/京东</td><td>宽 750/790px</td><td>手机正文字号 ≥28px，首屏 3s 看懂</td></tr>' +
+              '<tr><td>小红书封面</td><td>小红书</td><td>1242×1660 (3:4)</td><td>标题 ≤10 字放中上部</td></tr>' +
+              '<tr><td>微博头图/九宫格</td><td>微博</td><td>1920×600 / 1080×1080</td><td>头图关键信息放中间 1000px</td></tr>' +
+              '<tr><td>直播贴片</td><td>直播间</td><td>1080×1920 PNG</td><td>避开评论区与购物车</td></tr>' +
+              '<tr><td>线下印刷</td><td>门店/快闪</td><td>易拉宝 80×200cm / A3</td><td>CMYK、300dpi、3mm 出血</td></tr>' +
+            '</tbody></table></div></div>')
     );
   }
 
-  // ---------------------------------------------------------------- 类目 2：PPT 提案工坊
+  // ---------------------------------------------------------------- 类目 3：PPT 提案工坊
   function renderPptStudio() {
     const slides = CUR.slides;
     const s = slides[ui.slideIdx] || slides[0];
@@ -3046,46 +3853,29 @@ window.IO_ENGINES = (function () {
     return (
       '<div class="card">' +
         '<div class="sec-head">' +
-          '<div><div class="sec-title">' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + ' · 整合营销全案提案 PPT（共 ' + slides.length + ' 页）</div><div class="sec-sub">16:9 宽屏标准版式，导出为原生可编辑 .pptx 文件，PowerPoint / WPS / Keynote 直接打开</div></div>' +
+          '<div><div class="sec-title">' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + ' · 整合营销提案 PPT（共 ' + slides.length + ' 页）</div><div class="sec-sub">导出原生可编辑 .pptx，可在下方对话框直接指令修改当前页标题或打法方向</div></div>' +
           '<div style="display:flex;gap:6px;align-items:center">' +
-            '<button class="btn btn-xs" data-act="slide-prev">← 上一页</button>' +
+            '<button class="btn btn-xs" data-act="slide-prev">←</button>' +
             '<span class="badge">' + s.no + ' / ' + String(slides.length).padStart(2, '0') + '</span>' +
-            '<button class="btn btn-xs" data-act="slide-next">下一页 →</button>' +
+            '<button class="btn btn-xs" data-act="slide-next">→</button>' +
             '<button class="btn btn-xs btn-accent" data-act="dl-pptx">' + ICONS.dl + '导出原生 .pptx</button>' +
           '</div>' +
         '</div>' +
         '<div class="slide-stage ' + (s.dark ? 'dark-slide' : '') + '">' +
-          '<div>' +
-            '<div class="slide-kicker">' + esc(s.kicker) + '</div>' +
-            '<div class="slide-h1">' + esc(s.title) + '</div>' +
-            '<div class="slide-sub">' + esc(s.sub) + '</div>' +
-          '</div>' +
-          '<div class="slide-body">' +
-            '<div class="slide-cards ' + colsClass + '">' +
-              (s.cards || []).map((c) => (
-                '<div class="sc-box">' +
-                  '<div class="sc-t">' + esc(c.t) + '</div>' +
-                  '<div class="sc-v">' + esc(c.v) + '</div>' +
-                  '<div class="sc-d">' + esc(c.d) + '</div>' +
-                '</div>'
-              )).join('') +
-            '</div>' +
-          '</div>' +
-          '<div class="slide-foot"><span>' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + ' · Launch Proposal</span><span>' + s.no + ' / ' + String(slides.length).padStart(2, '0') + '</span></div>' +
+          '<div><div class="slide-kicker">' + esc(s.kicker) + '</div><div class="slide-h1">' + esc(s.title) + '</div><div class="slide-sub">' + esc(s.sub) + '</div></div>' +
+          '<div class="slide-body"><div class="slide-cards ' + colsClass + '">' +
+            (s.cards || []).map((c) => '<div class="sc-box"><div class="sc-t">' + esc(c.t) + '</div><div class="sc-v">' + esc(c.v) + '</div><div class="sc-d">' + esc(c.d) + '</div></div>').join('') +
+          '</div></div>' +
+          '<div class="slide-foot"><span>' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + '</span><span>' + s.no + ' / ' + String(slides.length).padStart(2, '0') + '</span></div>' +
         '</div>' +
         '<div class="slide-strip">' +
-          slides.map((sl, i) => (
-            '<button class="slide-thumb ' + (i === ui.slideIdx ? 'active' : '') + '" data-act="pick-slide" data-i="' + i + '">' +
-              '<div class="st-n">SLIDE ' + sl.no + '</div>' +
-              '<div class="st-t">' + esc(sl.title) + '</div>' +
-            '</button>'
-          )).join('') +
+          slides.map((sl, i) => '<button class="slide-thumb ' + (i === ui.slideIdx ? 'active' : '') + '" data-act="pick-slide" data-i="' + i + '"><div class="st-n">SLIDE ' + sl.no + '</div><div class="st-t">' + esc(sl.title) + '</div></button>').join('') +
         '</div>' +
       '</div>'
     );
   }
 
-  // ---------------------------------------------------------------- 类目 3：视频工坊
+  // ---------------------------------------------------------------- 类目 4：视频工坊
   function renderVideoStudio() {
     const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
     const activeHook = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
@@ -3094,47 +3884,33 @@ window.IO_ENGINES = (function () {
 
     return (
       '<div class="sub-tabs">' +
-        '<button class="sub-tab ' + (ui.videoSubTab === 'studio' ? 'active' : '') + '" data-act="vsub" data-v="studio">动态样片预览 & 逐秒分镜板</button>' +
-        '<button class="sub-tab ' + (ui.videoSubTab === 'brief' ? 'active' : '') + '" data-act="vsub" data-v="brief">视频拍摄制作 Brief & 完整脚本</button>' +
+        '<button class="sub-tab ' + (ui.videoSubTab === 'studio' ? 'active' : '') + '" data-act="vsub" data-v="studio">9:16 动态样片 & 逐秒分镜板</button>' +
+        '<button class="sub-tab ' + (ui.videoSubTab === 'brief' ? 'active' : '') + '" data-act="vsub" data-v="brief">拍摄制作 Brief & 脚本全文</button>' +
       '</div>' +
       (ui.videoSubTab === 'studio'
         ? '<div class="video-layout">' +
-            '<div>' +
-              '<div class="phone-frame"><canvas id="videoCanvas"></canvas></div>' +
+            '<div><div class="phone-frame"><canvas id="videoCanvas"></canvas></div>' +
               '<div style="display:flex;gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap">' +
-                '<button class="btn btn-xs btn-dark" data-act="v-play">' + (ui.videoPlaying ? '暂停预览' : '▶ 播放 30s 样片') + '</button>' +
-                '<button class="btn btn-xs" data-act="v-safe">' + (ui.videoSafeZone ? '隐藏安全区' : '显示安全区') + '</button>' +
-                '<button class="btn btn-xs btn-accent" data-act="v-export">' + ICONS.dl + '导出样片 .webm</button>' +
-              '</div>' +
-            '</div>' +
+                '<button class="btn btn-xs btn-dark" data-act="v-play">' + (ui.videoPlaying ? '暂停' : '▶ 播放 30s') + '</button>' +
+                '<button class="btn btn-xs" data-act="v-safe">' + (ui.videoSafeZone ? '隐藏安全区' : '安全区') + '</button>' +
+                '<button class="btn btn-xs btn-accent" data-act="v-export">' + ICONS.dl + '导出 .webm</button>' +
+              '</div></div>' +
             '<div class="card" style="margin-bottom:0">' +
-              '<div class="sec-head" style="margin-bottom:8px"><div><div class="sec-title">5 套「前 3 秒黄金钩子」切换（1 拆 8 信息流赛马）</div><div class="sec-sub">点击任意钩子或分镜卡，左侧 9:16 样片画面实时同步跳转</div></div>' +
-              '<button class="btn btn-xs" data-act="copy-shots">' + ICONS.copySm + '复制分镜表</button></div>' +
-              '<div class="sub-tabs" style="margin-bottom:10px">' +
-                hooks.map((h) => '<button class="sub-tab ' + (ui.videoHookId === h.id ? 'active' : '') + '" data-act="vhook" data-v="' + h.id + '">' + esc(h.name) + '</button>').join('') +
-              '</div>' +
-              shots.map((s) => (
-                '<div class="shot-card ' + (activeShot.range === s.range ? 'active' : '') + '" data-act="vseek" data-sec="' + s.t0 + '">' +
-                  '<div class="shot-time">' + s.range + '</div>' +
-                  '<div>' +
-                    '<div class="shot-title">' + esc(s.name) + ' <span class="badge">' + esc(s.shot) + '</span></div>' +
-                    '<div class="shot-desc"><strong>口播：</strong>' + esc(s.voice) + '<br><strong>画面：</strong>' + esc(s.visual) + '</div>' +
-                  '</div>' +
-                '</div>'
-              )).join('') +
+              '<div class="sec-head" style="margin-bottom:8px"><div><div class="sec-title">5 套「前 3 秒黄金钩子」切换</div><div class="sec-sub">点任意钩子或分镜卡同步预览，也可在下方发爆款脚本案例直接改写</div></div><button class="btn btn-xs" data-act="copy-shots">' + ICONS.copySm + '复制分镜</button></div>' +
+              '<div class="sub-tabs" style="margin-bottom:10px">' + hooks.map((h) => '<button class="sub-tab ' + (ui.videoHookId === h.id ? 'active' : '') + '" data-act="vhook" data-v="' + h.id + '">' + esc(h.name) + '</button>').join('') + '</div>' +
+              shots.map((s) => '<div class="shot-card ' + (activeShot.range === s.range ? 'active' : '') + '" data-act="vseek" data-sec="' + s.t0 + '"><div class="shot-time">' + s.range + '</div><div><div class="shot-title">' + esc(s.name) + ' <span class="badge">' + esc(s.shot) + '</span></div><div class="shot-desc"><strong>口播：</strong>' + esc(s.voice) + '<br><strong>画面：</strong>' + esc(s.visual) + '</div></div></div>').join('') +
             '</div>' +
           '</div>'
-        : renderDocPanel('brief_video', '视频类拍摄制作 Brief（TVC + 痛点短片 + 信息流拆条）', '视频拍摄制作Brief.md') +
-          renderDocPanel('douyin', '抖音 30 秒爆款脚本（5 套前 3 秒钩子完整版）', '抖音30秒爆款脚本.md'))
+        : renderDocPanel('brief_video', '视频类拍摄制作 Brief', '视频拍摄制作Brief.md') + renderDocPanel('douyin', '抖音 30 秒爆款脚本', '抖音30秒爆款脚本.md'))
     );
   }
 
-  // ---------------------------------------------------------------- 类目 4：平台文案工坊
+  // ---------------------------------------------------------------- 类目 5：平台文案工坊
   const COPY_TABS = [
     { id: 'xhs', name: '小红书种草笔记', file: '小红书种草笔记.md' },
     { id: 'weibo_post', name: '微博官宣与抽奖', file: '微博宣发文案包.md' },
     { id: 'live', name: '直播逐字话术', file: '直播间话术脚本.md' },
-    { id: 'detail', name: '电商详情页 10 屏', file: '电商详情页10屏脚本.md' },
+    { id: 'detail', name: '电商详情页脚本', file: '电商详情页10屏脚本.md' },
     { id: 'private', name: '私域社群话术', file: '私域社群裂变话术.md' },
     { id: 'faq', name: '客服与控评 FAQ', file: '客服与评论区FAQ.md' },
     { id: 'fab', name: '卖点 FAB 词库', file: '核心卖点FAB表.md' }
@@ -3143,47 +3919,29 @@ window.IO_ENGINES = (function () {
   function renderCopyStudio() {
     const cur = COPY_TABS.find((t) => t.id === ui.copySub) || COPY_TABS[0];
     const txt = getLibText(cur.id);
-    const showXhsPreview = cur.id === 'xhs';
-    const editorPanel =
+    const panel =
       '<div class="card" style="margin-bottom:0">' +
         '<div class="sec-head">' +
-          '<div><div class="sec-title">' + esc(cur.name) + (state.edits[cur.id] !== undefined ? ' <span class="badge accent">已手改</span>' : '') + '</div><div class="sec-sub">已自动注入当前产品卖点、价格与合规红线，可直接复制或在线微调</div></div>' +
+          '<div><div class="sec-title">' + esc(cur.name) + (state.edits[cur.id] !== undefined ? ' <span class="badge accent">已改写</span>' : '') + '</div><div class="sec-sub">可在下方对话框粘贴爆款参考案例，当场仿写并直接产出</div></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-            '<button class="btn btn-xs" data-act="copy-edit-toggle">' + (ui.copyEditing ? '完成编辑' : '在线编辑') + '</button>' +
-            (state.edits[cur.id] !== undefined ? '<button class="btn btn-xs" data-act="reset-key" data-k="' + cur.id + '">还原生成</button>' : '') +
+            '<button class="btn btn-xs" data-act="copy-edit-toggle">' + (ui.copyEditing ? '完成编辑' : '手动编辑') + '</button>' +
+            (state.edits[cur.id] !== undefined ? '<button class="btn btn-xs" data-act="reset-key" data-k="' + cur.id + '">还原</button>' : '') +
             '<button class="btn btn-xs" data-act="dl-key" data-k="' + cur.id + '" data-fn="' + esc(cur.file) + '">' + ICONS.dl + '下载</button>' +
-            '<button class="btn btn-xs btn-accent" data-act="copy-key" data-k="' + cur.id + '">' + ICONS.copySm + '复制文案</button>' +
+            '<button class="btn btn-xs btn-accent" data-act="copy-key" data-k="' + cur.id + '">' + ICONS.copySm + '复制</button>' +
           '</div>' +
         '</div>' +
-        (ui.copyEditing
-          ? '<textarea class="doc-ta" data-edit-key="' + cur.id + '">' + esc(txt) + '</textarea>'
-          : '<div class="doc-box">' + esc(txt) + '</div>') +
+        (ui.copyEditing ? '<textarea class="doc-ta" data-edit-key="' + cur.id + '">' + esc(txt) + '</textarea>' : '<div class="doc-box">' + esc(txt) + '</div>') +
       '</div>';
 
     return (
-      '<div class="sub-tabs">' +
-        COPY_TABS.map((t) => '<button class="sub-tab ' + (ui.copySub === t.id ? 'active' : '') + '" data-act="csub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') +
-      '</div>' +
-      (showXhsPreview
-        ? '<div class="mock-split">' +
-            '<div class="xhs-mock">' +
-              '<div class="xhs-cover">' +
-                '<span class="xc-tag">真实实测 · 避坑指南</span>' +
-                '<div><div class="xc-title">' + esc(CUR.ctx.brief.painpoint.slice(0, 18)) + '？<br>这个 ' + esc(CUR.ctx.name.slice(0, 10)) + ' 真香！</div><div style="font-size:12px;margin-top:8px;opacity:0.8">' + esc(CUR.ctx.brief.sp1) + '</div></div>' +
-                '<div class="xc-foot">' + esc(CUR.ctx.brand + ' · 首发 ¥' + CUR.roi.priceLaunch) + '</div>' +
-              '</div>' +
-              '<div class="xhs-meta">' +
-                '<div style="font-weight:600;margin-bottom:4px">' + esc(CUR.ctx.brief.painpoint.slice(0, 14)) + '？用了一周说点大实话</div>' +
-                '<div style="font-size:11px;color:var(--s-sub)">' + esc(CUR.ctx.brief.hashtag) + '</div>' +
-              '</div>' +
-            '</div>' +
-            editorPanel +
-          '</div>'
-        : editorPanel)
+      '<div class="sub-tabs">' + COPY_TABS.map((t) => '<button class="sub-tab ' + (ui.copySub === t.id ? 'active' : '') + '" data-act="csub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') + '</div>' +
+      (cur.id === 'xhs'
+        ? '<div class="mock-split"><div class="xhs-mock"><div class="xhs-cover"><span class="xc-tag">真实实测 · 避坑指南</span><div><div class="xc-title">' + esc(CUR.ctx.brief.painpoint.split(/[、，,]/)[0]) + '？<br>这个 ' + esc(CUR.ctx.name.slice(0, 10)) + ' 真香！</div><div style="font-size:12px;margin-top:8px;opacity:0.8">' + esc(CUR.ctx.brief.sp1) + '</div></div><div class="xc-foot">' + esc(CUR.ctx.brand + ' · 首发 ¥' + CUR.roi.priceLaunch) + '</div></div><div class="xhs-meta"><div style="font-weight:600;margin-bottom:4px">' + esc(txt.split('\n')[0].slice(0, 26)) + '</div><div style="font-size:11px;color:var(--s-sub)">' + esc(CUR.ctx.brief.hashtag) + '</div></div></div>' + panel + '</div>'
+        : panel)
     );
   }
 
-  // ---------------------------------------------------------------- 类目 5：达人商务工坊
+  // ---------------------------------------------------------------- 类目 6：达人商务工坊
   const KOL_TABS = [
     { id: 'brief_xhs', name: '小红书达人 Brief', file: '小红书达人Brief.md' },
     { id: 'brief_douyin', name: '抖音星图 Brief', file: '抖音星图达人Brief.md' },
@@ -3197,32 +3955,20 @@ window.IO_ENGINES = (function () {
     const cur = KOL_TABS.find((t) => t.id === ui.kolSub) || KOL_TABS[0];
     return (
       '<div class="grid-4" style="margin-bottom:12px">' +
-        CUR.roi.kolTiers.map((t) => (
-          '<div class="kpi">' +
-            '<div class="kl">' + esc(t.tier) + ' · ' + t.ratio + '%</div>' +
-            '<div class="kv">' + esc(t.countRange) + '</div>' +
-            '<div class="ks">预算 ¥' + E.fmtMoney(t.budget) + ' · ' + esc(t.sub) + '</div>' +
-          '</div>'
-        )).join('') +
+        CUR.roi.kolTiers.map((t) => '<div class="kpi"><div class="kl">' + esc(t.tier) + ' · ' + t.ratio + '%</div><div class="kv">' + esc(t.countRange) + '</div><div class="ks">预算 ¥' + E.fmtMoney(t.budget) + '</div></div>').join('') +
       '</div>' +
-      '<div class="sub-tabs">' +
-        KOL_TABS.map((t) => '<button class="sub-tab ' + (ui.kolSub === t.id ? 'active' : '') + '" data-act="ksub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') +
-      '</div>' +
+      '<div class="sub-tabs">' + KOL_TABS.map((t) => '<button class="sub-tab ' + (ui.kolSub === t.id ? 'active' : '') + '" data-act="ksub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') + '</div>' +
       (cur.id === 'kol_screen'
-        ? '<div class="grid-2">' +
-            renderDocPanel('kol_screen', '达人筛选排雷 10 条硬标准（防刷量水号）', '达人筛选排雷10条.md') +
-            renderDocPanel('kol_qa', '达人审稿与上线 15 分钟巡检验收 10 项', '达人审稿上线验收10项.md') +
-          '</div>'
+        ? '<div class="grid-2">' + renderDocPanel('kol_screen', '达人筛选排雷 10 条硬标准', '达人筛选排雷10条.md') + renderDocPanel('kol_qa', '达人审稿与上线巡检 10 项', '达人审稿上线验收10项.md') + '</div>'
         : renderDocPanel(cur.id, cur.name, cur.file))
     );
   }
 
-  // ---------------------------------------------------------------- 类目 6：物料与排期工坊
+  // ---------------------------------------------------------------- 类目 7：物料与排期工坊
   function renderOpsStudio() {
     const roi = CUR.roi;
     const healthy = roi.overallRoi >= roi.breakevenRoi;
     const stagesToShow = ui.stageFilter === 'all' ? STAGES : STAGES.filter((s) => s.id === ui.stageFilter);
-
     return (
       '<div class="sub-tabs">' +
         '<button class="sub-tab ' + (ui.opsSub === 'roi' ? 'active' : '') + '" data-act="osub" data-v="roi">ROI 预算测算器</button>' +
@@ -3236,53 +3982,24 @@ window.IO_ENGINES = (function () {
             '<div class="kpi"><div class="kl">宣发总预算</div><div class="kv">¥ ' + E.fmtMoney(roi.budgetTotal) + '</div><div class="ks">' + esc(roi.preset.name) + '</div></div>' +
             '<div class="kpi"><div class="kl">保本 ROI 红线</div><div class="kv">' + roi.breakevenRoi.toFixed(2) + '</div><div class="ks">毛利率 ' + roi.grossMargin + '%</div></div>' +
             '<div class="kpi"><div class="kl">预计综合 ROI</div><div class="kv" style="color:' + (healthy ? 'var(--s-ok)' : 'var(--s-warn)') + '">' + roi.overallRoi.toFixed(2) + '</div><div class="ks">' + (healthy ? '✅ 高于保本线' : '⚠️ 低于保本线') + '</div></div>' +
-            '<div class="kpi"><div class="kl">预计总 GMV</div><div class="kv">¥ ' + E.fmtWan(roi.totalGmv) + '</div><div class="ks">约 ' + E.fmtMoney(roi.totalOrders) + ' 单 · CPA ¥' + roi.cpa.toFixed(0) + '</div></div>' +
+            '<div class="kpi"><div class="kl">预计总 GMV</div><div class="kv">¥ ' + E.fmtWan(roi.totalGmv) + '</div><div class="ks">约 ' + E.fmtMoney(roi.totalOrders) + ' 单</div></div>' +
           '</div>' +
-          '<div class="card">' +
-            '<div class="sec-head"><div><div class="sec-title">7 大渠道预算拆解（可直接改占比与目标 ROI 实时重算）</div><div class="sec-sub">' + (roi.warnings.length ? '⚠️ ' + esc(roi.warnings.join('；')) : '✅ 预算占比 100%，制作费在 ≤15% 红线内') + '</div></div>' +
-            '<div style="display:flex;gap:6px">' +
-              (state.customShares || state.customRois ? '<button class="btn btn-xs" data-act="reset-roi">恢复预设</button>' : '') +
-              '<button class="btn btn-xs btn-accent" data-act="dl-roi-csv">' + ICONS.dl + '导出 ROI CSV</button>' +
-            '</div></div>' +
-            '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>渠道</th><th class="num">占比%</th><th class="num">预算(元)</th><th class="num">预计曝光</th><th class="num">目标ROI</th><th class="num">预计GMV</th></tr></thead><tbody>' +
-              roi.rows.map((r) => (
-                '<tr><td><div style="font-weight:500">' + esc(r.name) + '</div><div class="bar-t"><i style="width:' + Math.min(100, r.share * 2.2) + '%"></i></div></td>' +
-                '<td class="num"><input class="cell-in" type="number" min="0" max="100" data-rshare="' + r.id + '" value="' + r.share + '"></td>' +
-                '<td class="num">¥' + E.fmtMoney(r.budget) + '</td>' +
-                '<td class="num">' + (r.impr ? E.fmtWan(r.impr) : '-') + '</td>' +
-                '<td class="num">' + (r.id === 'production' ? '0' : '<input class="cell-in" type="number" step="0.1" data-rval="' + r.id + '" value="' + r.roi + '">') + '</td>' +
-                '<td class="num" style="font-weight:600">¥' + E.fmtMoney(r.gmv) + '</td></tr>'
-              )).join('') +
-            '</tbody></table></div>' +
-          '</div>'
+          '<div class="card"><div class="sec-head"><div><div class="sec-title">7 大渠道预算拆解</div><div class="sec-sub">' + (roi.warnings.length ? '⚠️ ' + esc(roi.warnings.join('；')) : '✅ 预算结构健康') + '</div></div>' +
+          '<div style="display:flex;gap:6px">' + (state.customShares || state.customRois ? '<button class="btn btn-xs" data-act="reset-roi">恢复预设</button>' : '') + '<button class="btn btn-xs btn-accent" data-act="dl-roi-csv">' + ICONS.dl + '导出 ROI CSV</button></div></div>' +
+          '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>渠道</th><th class="num">占比%</th><th class="num">预算(元)</th><th class="num">目标ROI</th><th class="num">预计GMV</th></tr></thead><tbody>' +
+            roi.rows.map((r) => '<tr><td><div style="font-weight:500">' + esc(r.name) + '</div><div class="bar-t"><i style="width:' + Math.min(100, r.share * 2.2) + '%"></i></div></td><td class="num"><input class="cell-in" type="number" data-rshare="' + r.id + '" value="' + r.share + '"></td><td class="num">¥' + E.fmtMoney(r.budget) + '</td><td class="num">' + (r.id === 'production' ? '0' : '<input class="cell-in" type="number" step="0.1" data-rval="' + r.id + '" value="' + r.roi + '">') + '</td><td class="num" style="font-weight:600">¥' + E.fmtMoney(r.gmv) + '</td></tr>').join('') +
+          '</tbody></table></div></div>'
         : ui.opsSub === 'schedule'
-          ? '<div class="card">' +
-              '<div class="sec-head"><div><div class="sec-title">全案 7 阶段排期日历（T0 = ' + esc(CUR.ctx.t0) + '）</div><div class="sec-sub">45 项交付任务已自动推算具体日期，支持导出 CSV 导入飞书/Excel</div></div>' +
-              '<button class="btn btn-xs btn-accent" data-act="dl-sched-csv">' + ICONS.dl + '导出飞书 CSV</button></div>' +
-              '<div class="sub-tabs">' +
-                '<button class="sub-tab ' + (ui.stageFilter === 'all' ? 'active' : '') + '" data-act="sfilt" data-v="all">全部 7 阶段</button>' +
-                STAGES.map((s) => '<button class="sub-tab ' + (ui.stageFilter === s.id ? 'active' : '') + '" data-act="sfilt" data-v="' + s.id + '">' + s.index + '.' + esc(s.name.slice(0, 4)) + '</button>').join('') +
-              '</div>' +
-              '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>节点</th><th>日期</th><th>任务事项</th><th>核心交付物</th><th>负责人</th></tr></thead><tbody>' +
-                stagesToShow.map((st) => st.tasks.map((t) => {
-                  const d = E.addDays(CUR.ctx.t0, t.offset);
-                  return '<tr><td><span class="badge ' + (t.offset === 0 ? 'accent' : '') + '">' + E.fmtOffset(t.offset) + '</span></td>' +
-                    '<td style="white-space:nowrap">' + d.date + ' <span style="color:var(--s-sub)">' + d.weekday + '</span></td>' +
-                    '<td>' + esc(t.title) + '</td><td style="color:var(--s-sub)">' + esc(t.deliverable) + '</td><td style="white-space:nowrap">' + esc(t.owner) + '</td></tr>';
-                }).join('')).join('') +
-              '</tbody></table></div>' +
-            '</div>'
+          ? '<div class="card"><div class="sec-head"><div><div class="sec-title">全案 7 阶段排期日历（T0 = ' + esc(CUR.ctx.t0) + '）</div></div><button class="btn btn-xs btn-accent" data-act="dl-sched-csv">' + ICONS.dl + '导出飞书 CSV</button></div>' +
+            '<div class="sub-tabs"><button class="sub-tab ' + (ui.stageFilter === 'all' ? 'active' : '') + '" data-act="sfilt" data-v="all">全部</button>' + STAGES.map((s) => '<button class="sub-tab ' + (ui.stageFilter === s.id ? 'active' : '') + '" data-act="sfilt" data-v="' + s.id + '">' + s.index + '.' + esc(s.name.slice(0, 4)) + '</button>').join('') + '</div>' +
+            '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>节点</th><th>日期</th><th>任务事项</th><th>交付物</th><th>负责人</th></tr></thead><tbody>' +
+              stagesToShow.map((st) => st.tasks.map((t) => { const d = E.addDays(CUR.ctx.t0, t.offset); return '<tr><td><span class="badge ' + (t.offset === 0 ? 'accent' : '') + '">' + E.fmtOffset(t.offset) + '</span></td><td style="white-space:nowrap">' + d.date + ' ' + d.weekday + '</td><td>' + esc(t.title) + '</td><td style="color:var(--s-sub)">' + esc(t.deliverable) + '</td><td style="white-space:nowrap">' + esc(t.owner) + '</td></tr>'; }).join('')).join('') +
+            '</tbody></table></div></div>'
           : ui.opsSub === 'offline'
-            ? '<div class="grid-2">' +
-                renderDocPanel('guide', '线下导购 30 秒速记话术手册', '线下导购话术.md') +
-                renderDocPanel('event', '发布会 / 快闪活动 Run-down', '发布会Rundown.md') +
-              '</div>'
+            ? '<div class="grid-2">' + renderDocPanel('guide', '线下导购 30 秒话术', '线下导购话术.md') + renderDocPanel('event', '发布会 / 快闪 Run-down', '发布会Rundown.md') + '</div>'
             : ui.opsSub === 'compliance'
-              ? '<div class="grid-2">' +
-                  renderDocPanel('plan', '全案整合营销推广方案（一页纸定盘）', '全案整合营销方案.md') +
-                  renderDocPanel('keywords', '全平台搜索关键词与话题词矩阵', '搜索关键词矩阵.md') +
-                '</div>'
-              : renderDocPanel('aiPrompt', '专属 AI 深度创意精修 Prompt（一键复制发给大模型）', 'AI深度精修Prompt.md'))
+              ? '<div class="grid-2">' + renderDocPanel('plan', '全案整合营销推广方案', '全案整合营销方案.md') + renderDocPanel('keywords', '搜索关键词与话题矩阵', '搜索关键词矩阵.md') + '</div>'
+              : renderDocPanel('aiPrompt', '专属 AI 深度创意精修 Prompt', 'AI深度精修Prompt.md'))
     );
   }
 
@@ -3290,8 +4007,9 @@ window.IO_ENGINES = (function () {
     return (
       '<div class="card">' +
         '<div class="sec-head">' +
-          '<div class="sec-title">' + esc(title) + '</div>' +
+          '<div class="sec-title">' + esc(title) + (state.edits[key] !== undefined ? ' <span class="badge accent">已改写</span>' : '') + '</div>' +
           '<div style="display:flex;gap:6px">' +
+            (state.edits[key] !== undefined ? '<button class="btn btn-xs" data-act="reset-key" data-k="' + key + '">还原</button>' : '') +
             '<button class="btn btn-xs" data-act="dl-key" data-k="' + key + '" data-fn="' + esc(filename) + '">' + ICONS.dl + '下载</button>' +
             '<button class="btn btn-xs btn-accent" data-act="copy-key" data-k="' + key + '">' + ICONS.copySm + '复制</button>' +
           '</div>' +
@@ -3301,8 +4019,306 @@ window.IO_ENGINES = (function () {
     );
   }
 
-  // ---------------------------------------------------------------- 主渲染与 Canvas 刷新
+  // ---------------------------------------------------------------- 全页面嵌入式「实时修改与案例改写对话框」
+  function getCopilotContext() {
+    if (ui.cat === 'store') {
+      const pf = SC.STORE_PLATFORMS.find((p) => p.id === ui.storePlatform) || SC.STORE_PLATFORMS[0];
+      const sc = CUR.storeScreens[ui.storeScreenIdx] || CUR.storeScreens[0];
+      return {
+        label: pf.short + ' · ' + (ui.storeMode === 'image' ? '第 ' + sc.idx + ' 屏详情图' : '15s 主图视频'),
+        exportAct: ui.storeMode === 'image' ? 'dl-store-zip' : 'sv-export',
+        exportLabel: ui.storeMode === 'image' ? '导出 10 屏切片 .zip' : '导出主图视频 .webm',
+        chips: ['换成曜石黑金风', '切换抖音小店版', '切换小红书店版', '本屏标题更戳痛点', '价格改成 199 元']
+      };
+    }
+    if (ui.cat === 'poster') {
+      const fmt = E.POSTER_FORMATS.find((f) => f.id === ui.posterFmt) || E.POSTER_FORMATS[0];
+      return {
+        label: fmt.name + '海报',
+        exportAct: 'dl-poster',
+        exportLabel: '下载修改后高清 PNG',
+        chips: ['换成曜石黑金风', '换成活力赤橙风', '标题改成强痛点提问', '角标突出限量加赠', '切 16:9 品牌 KV']
+      };
+    }
+    if (ui.cat === 'ppt') {
+      const s = CUR.slides[ui.slideIdx] || CUR.slides[0];
+      return {
+        label: 'PPT 第 ' + s.no + ' 页（' + s.title.slice(0, 10) + '）',
+        exportAct: 'dl-pptx',
+        exportLabel: '导出最新 .pptx',
+        chips: ['切抖音直播冲量方案', '切小红书种草方案', '预算改成 50 万', '当前页标题更精炼']
+      };
+    }
+    if (ui.cat === 'video') {
+      return {
+        label: '抖音 30s 视频（钩子 ' + ui.videoHookId + '）',
+        exportAct: 'v-export',
+        exportLabel: '导出样片 .webm',
+        chips: ['换反常识悬念开头', '换暴力实测开头', '脚本更口语素人感', '广告法合规净化']
+      };
+    }
+    if (ui.cat === 'copy') {
+      const cur = COPY_TABS.find((t) => t.id === ui.copySub) || COPY_TABS[0];
+      return {
+        label: cur.name,
+        targetKey: cur.id,
+        exportAct: 'copy-key',
+        exportKey: cur.id,
+        exportLabel: '复制修改后文案',
+        chips: ['改更真实素人分享口吻', '强化痛点毒舌开头', '精简 30% 字数', '强化首发限时逼单', '广告法去极限词']
+      };
+    }
+    if (ui.cat === 'kol') {
+      const cur = KOL_TABS.find((t) => t.id === ui.kolSub) || KOL_TABS[0];
+      return {
+        label: cur.name,
+        targetKey: cur.id,
+        exportAct: 'copy-key',
+        exportKey: cur.id,
+        exportLabel: '复制修改后 Brief',
+        chips: ['更口语自然不念稿', '强化排他与投流授权', '预算改成 50 万重算人数', '广告法合规检查']
+      };
+    }
+    return {
+      label: '物料排期与 ROI 测算',
+      targetKey: ui.opsSub === 'offline' ? 'guide' : ui.opsSub === 'compliance' ? 'plan' : 'aiPrompt',
+      exportAct: ui.opsSub === 'schedule' ? 'dl-sched-csv' : 'dl-roi-csv',
+      exportLabel: ui.opsSub === 'schedule' ? '导出排期 CSV' : '导出 ROI CSV',
+      chips: ['预算改成 50 万', '毛利率改成 65%', '切小红书种草打法', '首发价改成 259 元']
+    };
+  }
+
+  function renderCopilotBox() {
+    const info = getCopilotContext();
+    const msgs = ui.chatByCat[ui.cat] || [];
+    const hasApi = !!(state.apiCfg && state.apiCfg.apiKey && state.apiCfg.baseUrl);
+
+    return (
+      '<section class="copilot-box">' +
+        '<div class="copilot-head">' +
+          '<div class="copilot-title">' +
+            '<i class="copilot-dot"></i>' +
+            '<span>实时修改与案例改写对话框</span>' +
+            '<span class="badge accent">当前作用于：' + esc(info.label) + '</span>' +
+            (hasApi ? '<span class="badge ok">已连大模型 API</span>' : '<span class="badge">本地秒级即时改写</span>') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;align-items:center">' +
+            (undoStack.length ? '<button class="btn btn-xs" data-act="undo">↩ 撤销修改</button>' : '') +
+            '<button class="btn btn-xs" data-act="toggle-api">⚙️ ' + (hasApi ? 'API 已配置' : '接大模型 API（可选）') + '</button>' +
+            '<button class="btn btn-xs" data-act="toggle-copilot">' + (ui.copilotOpen ? '收起' : '展开') + '</button>' +
+          '</div>' +
+        '</div>' +
+        (ui.copilotOpen
+          ? '<div class="copilot-body">' +
+              (ui.copilotApiOpen
+                ? '<div class="api-panel" style="margin-top:0;margin-bottom:10px">' +
+                    '<div style="font-size:12px;font-weight:600;margin-bottom:6px">可选：接入任意 OpenAI 兼容大模型 API（DeepSeek / Kimi / OpenAI / 硅基流动，仅存在你本机浏览器）</div>' +
+                    '<div class="grid-3">' +
+                      '<div class="fld"><label>API Base URL</label><input class="in" data-api="baseUrl" value="' + esc(state.apiCfg.baseUrl) + '" placeholder="https://api.deepseek.com/v1"></div>' +
+                      '<div class="fld"><label>API Key</label><input class="in" type="password" data-api="apiKey" value="' + esc(state.apiCfg.apiKey) + '" placeholder="sk-..."></div>' +
+                      '<div class="fld"><label>模型名</label><input class="in" data-api="model" value="' + esc(state.apiCfg.model) + '" placeholder="deepseek-chat"></div>' +
+                    '</div>' +
+                    '<div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px">' +
+                      '<button class="btn btn-xs" data-act="clear-api">清除（切回本地引擎）</button>' +
+                      '<button class="btn btn-xs btn-dark" data-act="toggle-api">保存并关闭</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+              (msgs.length
+                ? '<div class="copilot-history" id="copilotHistory">' +
+                    msgs.map((m) => (
+                      '<div class="msg ' + m.role + '">' +
+                        '<div>' + esc(m.text).replace(/\n/g, '<br>') + '</div>' +
+                        (m.role === 'bot' && m.exportAct
+                          ? '<div class="msg-actions">' +
+                              '<button class="btn btn-xs btn-accent" data-act="' + m.exportAct + '"' + (m.exportKey ? ' data-k="' + m.exportKey + '"' : '') + '>' + ICONS.dl + esc(m.exportLabel) + '</button>' +
+                              '<button class="btn btn-xs" data-act="undo">↩ 撤销本次</button>' +
+                            '</div>'
+                          : '') +
+                      '</div>'
+                    )).join('') +
+                  '</div>'
+                : '') +
+              '<div class="copilot-chips">' +
+                info.chips.map((c) => '<button type="button" class="c-chip" data-act="quick-cmd" data-cmd="' + esc(c) + '">' + esc(c) + '</button>').join('') +
+              '</div>' +
+              '<div class="copilot-composer">' +
+                '<textarea class="copilot-ta" data-in="copilot" placeholder="直接说怎么改，或粘贴一段爆款参考案例（例：「参考这个案例风格重写：……」/「把主标题改成……」「配色换黑金」「预算改50万」），也可点左下角传案例图提取风格色…">' + esc(ui.copilotInput) + '</textarea>' +
+                '<div class="copilot-foot">' +
+                  '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
+                    '<label class="btn btn-xs" style="cursor:pointer">' + ICONS.clip + '发参考案例图（自动提取风格色）<input type="file" accept="image/*" id="copilotRefFile" style="display:none"></label>' +
+                    (ui.copilotRefImgName ? '<span class="ref-pill">已附案例图：' + esc(ui.copilotRefImgName) + ' <button data-act="clear-ref" style="font-weight:700">×</button></span>' : '') +
+                  '</div>' +
+                  '<button type="button" class="btn btn-xs btn-accent" data-act="send-copilot"' + (ui.copilotBusy ? ' disabled' : '') + '>' + (ui.copilotBusy ? '改写生成中…' : '当场修改并直接产出 →') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          : '') +
+      '</section>'
+    );
+  }
+
+  // 执行实时修改与案例改写
+  async function executeCopilot(rawPrompt) {
+    const prompt = String(rawPrompt || '').trim();
+    if (!prompt && !ui.copilotRefImg) { toast('请输入修改要求或上传参考案例图'); return; }
+    const cat = ui.cat;
+    const info = getCopilotContext();
+    const list = ui.chatByCat[cat] || (ui.chatByCat[cat] = []);
+    list.push({ role: 'user', text: (ui.copilotRefImgName ? '[已附参考案例图：' + ui.copilotRefImgName + '] ' : '') + (prompt || '提取参考案例图风格色并直接套用到当前设计') });
+
+    pushUndo();
+    const changes = [];
+
+    // 1. 案例图自动提取配色并当场应用
+    if (ui.copilotRefImg) {
+      ui.customTheme = SC.extractPaletteFromImage(ui.copilotRefImg);
+      ui.posterTheme = 'case_ref';
+      ui.storeTheme = 'case_ref';
+      changes.push('已从案例图提取视觉主色（背景 ' + ui.customTheme.bg1 + ' / 强调色 ' + ui.customTheme.accent + '）并实时套用到海报与店铺详情页');
+      ui.copilotRefImg = null;
+      ui.copilotRefImgName = '';
+    }
+
+    // 2. 全局参数修改识别（价格 / 预算 / 毛利 / 平台 / 配色 / 打法）
+    const mPrice = prompt.match(/(?:首发价?|价格|到手价)[改调换成为到：\s]*(\d+(?:\.\d+)?)/);
+    if (mPrice) { state.product.price_launch = Number(mPrice[1]); changes.push('首发价已改为 ¥' + mPrice[1]); }
+    const mBudget = prompt.match(/预算[改调换成为到：\s]*(\d+(?:\.\d+)?)\s*(万)?/);
+    if (mBudget) {
+      state.product.budget_total = Math.round(Number(mBudget[1]) * (mBudget[2] ? 10000 : 1));
+      changes.push('宣发预算已改为 ¥' + E.fmtMoney(state.product.budget_total) + '，ROI 与达人人数已重算');
+    }
+    const mMargin = prompt.match(/毛利率?[改调换成为到：\s]*(\d+(?:\.\d+)?)/);
+    if (mMargin) { state.product.gross_margin = Number(mMargin[1]); changes.push('毛利率已更新为 ' + mMargin[1] + '%'); }
+
+    if (/黑金|曜石|暗黑|深色/.test(prompt)) { ui.posterTheme = 'obsidian'; ui.storeTheme = 'obsidian'; changes.push('视觉配色已切换为「曜石黑金」'); }
+    else if (/赤橙|活力|橙色|红色/.test(prompt)) { ui.posterTheme = 'vermilion'; ui.storeTheme = 'vermilion'; changes.push('视觉配色已切换为「活力赤橙」'); }
+    else if (/冷灰|清透|蓝|科技/.test(prompt)) { ui.posterTheme = 'mist'; ui.storeTheme = 'mist'; changes.push('视觉配色已切换为「清透冷灰」'); }
+    else if (/暖白|极简白|浅色/.test(prompt)) { ui.posterTheme = 'editorial'; ui.storeTheme = 'editorial'; changes.push('视觉配色已切换为「极简暖白」'); }
+
+    if (/抖音直播冲量|抖音冲量/.test(prompt)) { state.product.campaign_mode = 'douyin_live'; state.customShares = null; changes.push('打法已切换为「抖音短视频+直播冲量型」'); }
+    else if (/小红书种草/.test(prompt)) { state.product.campaign_mode = 'xhs_driven'; state.customShares = null; changes.push('打法已切换为「小红书种草驱动型」'); }
+    else if (/微博声量|微博大事件/.test(prompt)) { state.product.campaign_mode = 'weibo_buzz'; state.customShares = null; changes.push('打法已切换为「微博大事件声量型」'); }
+
+    // 3. 按当前类目精准当场改写
+    if (cat === 'store') {
+      if (/天猫|淘宝/.test(prompt)) { ui.storePlatform = 'tmall'; changes.push('已切换至天猫/淘宝旗舰店（790px）'); }
+      else if (/抖音小店|抖店/.test(prompt)) { ui.storePlatform = 'douyin'; changes.push('已切换至抖音小店（750px）'); }
+      else if (/小红书/.test(prompt)) { ui.storePlatform = 'xhs'; changes.push('已切换至小红书店铺（750px）'); }
+      else if (/京东/.test(prompt)) { ui.storePlatform = 'jd'; changes.push('已切换至京东自营/POP（750px）'); }
+      else if (/视频号|小程序/.test(prompt)) { ui.storePlatform = 'wxshop'; changes.push('已切换至微信视频号小店'); }
+      if (/主图视频|视频/.test(prompt)) { ui.storeMode = 'video'; changes.push('已切换至 15s 店铺主图视频模式'); }
+
+      const pfId = ui.storePlatform;
+      const scIdx = CUR.storeScreens[ui.storeScreenIdx].idx;
+      const setSc = (patch) => {
+        if (!state.storeOverrides[pfId]) state.storeOverrides[pfId] = {};
+        state.storeOverrides[pfId][scIdx] = Object.assign({}, state.storeOverrides[pfId][scIdx] || {}, patch);
+      };
+      const mTitle = prompt.match(/(?:主?标题|抬头)[改换成为：:\s]+([^\n]+)/);
+      if (mTitle) { setSc({ title: mTitle[1].trim() }); changes.push('第 ' + scIdx + ' 屏主标题已更新为「' + mTitle[1].trim() + '」'); }
+      const mSub = prompt.match(/副标题[改换成为：:\s]+([^\n]+)/);
+      if (mSub) { setSc({ sub: mSub[1].trim() }); changes.push('第 ' + scIdx + ' 屏副标题已更新'); }
+      if (/戳痛点|痛点|毒舌/.test(prompt) && !mTitle) {
+        setSc({ title: '别再忍受「' + CUR.ctx.brief.painpoint.split(/[、，,]/)[0] + '」了！', sub: CUR.ctx.brief.sp1 + ' · 一次解决' });
+        changes.push('已将第 ' + scIdx + ' 屏主副标题强化为强痛点冲击版');
+      } else if (prompt.length > 26 && !changes.length) {
+        const firstLine = prompt.split('\n')[0].replace(/^参考案例[：:\s]*/, '').trim();
+        setSc({ title: firstLine.slice(0, 18), sub: CUR.ctx.brief.sp1 });
+        changes.push('已按你的参考案例节奏重排第 ' + scIdx + ' 屏主副标题并实时出图');
+      }
+    } else if (cat === 'poster') {
+      if (/16:9|KV|横版/i.test(prompt)) { ui.posterFmt = 'kv'; changes.push('画幅已切换为 16:9 品牌主视觉 KV'); }
+      else if (/9:16|倒计时/.test(prompt)) { ui.posterFmt = 'countdown'; changes.push('画幅已切换为 9:16 倒计时竖版海报'); }
+      else if (/1:1|电商首图/.test(prompt)) { ui.posterFmt = 'ecom'; changes.push('画幅已切换为 1:1 电商首图'); }
+      else if (/3:4|小红书/.test(prompt)) { ui.posterFmt = 'xhs'; changes.push('画幅已切换为 3:4 小红书封面'); }
+
+      const mH = prompt.match(/(?:主?标题)[改换成为：:\s]+([^\n]+)/);
+      if (mH) { ui.posterHeadline = mH[1].trim(); changes.push('海报主标题已改为「' + ui.posterHeadline + '」'); }
+      const mS = prompt.match(/副标题[改换成为：:\s]+([^\n]+)/);
+      if (mS) { ui.posterSubline = mS[1].trim(); changes.push('海报副标题已改为「' + ui.posterSubline + '」'); }
+      const mB = prompt.match(/角标[改换成为：:\s]+([^\n]+)/);
+      if (mB) { ui.posterBadge = mB[1].trim(); changes.push('右上角标已改为「' + ui.posterBadge + '」'); }
+      if (/强痛点|提问/.test(prompt) && !mH) { ui.posterHeadline = CUR.ctx.brief.painpoint.split(/[、，,]/)[0] + '？试试这个！'; changes.push('已将主标题改为强痛点提问钩子'); }
+      if (/限量加赠|赠品|福利/.test(prompt) && !mB) { ui.posterBadge = '前1000名立减+加赠'; changes.push('已强化右上角限量福利角标'); }
+      if (prompt.length > 26 && !changes.length) {
+        ui.posterHeadline = prompt.split('\n')[0].replace(/^参考案例[：:\s]*/, '').slice(0, 18);
+        changes.push('已按参考案例节奏更新海报主视觉标题并重新渲染');
+      }
+    } else if (cat === 'ppt') {
+      const mT = prompt.match(/(?:标题)[改换成为：:\s]+([^\n]+)/);
+      if (mT) {
+        state.pptOverrides[ui.slideIdx] = Object.assign({}, state.pptOverrides[ui.slideIdx] || {}, { title: mT[1].trim() });
+        changes.push('PPT 第 ' + (ui.slideIdx + 1) + ' 页标题已更新');
+      } else if (/更精炼|精简/.test(prompt)) {
+        const s = CUR.slides[ui.slideIdx];
+        state.pptOverrides[ui.slideIdx] = Object.assign({}, state.pptOverrides[ui.slideIdx] || {}, { title: s.title.slice(0, 12), sub: CUR.ctx.brief.sp1 });
+        changes.push('已精炼 PPT 第 ' + (ui.slideIdx + 1) + ' 页主副标题');
+      }
+    } else if (cat === 'video') {
+      if (/反常识|悬念/.test(prompt)) { ui.videoHookId = 'D'; ui.videoSec = 0; changes.push('已切换为「钩子 D · 反常识悬念」并跳回 0s 预览'); }
+      else if (/实测|对比/.test(prompt)) { ui.videoHookId = 'C'; ui.videoSec = 0; changes.push('已切换为「钩子 C · 实测结果前置」'); }
+      else if (/人群|点名/.test(prompt)) { ui.videoHookId = 'B'; ui.videoSec = 0; changes.push('已切换为「钩子 B · 人群精准点名」'); }
+      else if (/福利|价格/.test(prompt)) { ui.videoHookId = 'E'; ui.videoSec = 0; changes.push('已切换为「钩子 E · 首发福利直给」'); }
+      else if (/痛点|吐槽/.test(prompt)) { ui.videoHookId = 'A'; ui.videoSec = 0; changes.push('已切换为「钩子 A · 强痛点吐槽」'); }
+      else {
+        const res = SC.applyToneTransform(getLibText('douyin'), prompt, CUR.ctx, CUR.roi);
+        state.edits.douyin = res.text;
+        changes.push(res.summary + '（已写入抖音脚本，点上方「拍摄 Brief & 脚本全文」可查看）');
+      }
+    }
+
+    // 4. 文案 / 达人 / 文本类目（支持可选真实大模型 API 或本地智能案例改写！）
+    const textTargetKey = info.targetKey;
+    if (textTargetKey && (!changes.length || cat === 'copy' || cat === 'kol')) {
+      const curText = getLibText(textTargetKey);
+      const hasApi = !!(state.apiCfg && state.apiCfg.apiKey && state.apiCfg.baseUrl);
+      if (hasApi) {
+        ui.copilotBusy = true;
+        ui.copilotInput = '';
+        renderApp();
+        try {
+          const sys = '你是资深品牌营销策划与爆款内容总监。请严格基于用户产品真实信息与合规禁区，结合用户的修改要求或参考案例，直接输出修改后的完整成品内容（不要客套废话，直接给成品）。';
+          const uPrompt = `【产品信息】${CUR.ctx.brand} ${CUR.ctx.name}，定位：${CUR.ctx.brief.positioning}，痛点：${CUR.ctx.brief.painpoint}，卖点：${CUR.ctx.brief.sp1} / ${CUR.ctx.brief.sp2} / ${CUR.ctx.brief.sp3}，背书：${CUR.ctx.brief.evidence}，价格与福利：${CUR.ctx.brief.price}；${CUR.ctx.brief.promo}，合规禁区：${CUR.ctx.brief.forbid}\n\n【当前原稿（${info.label}）】\n${curText}\n\n【用户修改指令 / 参考案例】\n${prompt}`;
+          const newTxt = await SC.callOptionalLlmApi(state.apiCfg, sys, uPrompt);
+          state.edits[textTargetKey] = newTxt;
+          changes.push('已通过你接入的大模型 API 完成《' + info.label + '》深度改写并实时替换');
+        } catch (err) {
+          const res = SC.applyToneTransform(curText, prompt, CUR.ctx, CUR.roi);
+          state.edits[textTargetKey] = res.text;
+          changes.push('大模型 API 调用失败（' + err.message + '），已自动切换本地引擎完成改写：' + res.summary);
+        } finally {
+          ui.copilotBusy = false;
+        }
+      } else {
+        const res = SC.applyToneTransform(curText, prompt, CUR.ctx, CUR.roi);
+        state.edits[textTargetKey] = res.text;
+        changes.push(res.summary);
+      }
+    }
+
+    if (!changes.length) {
+      changes.push('已收到你的修改指令，建议指明具体改法（如「把主标题改成…」「换黑金风」「参考这段案例重写：…」）以便精准生效。');
+    }
+
+    list.push({
+      role: 'bot',
+      text: '✅ 已当场修改生效：\n' + changes.map((c) => '· ' + c).join('\n'),
+      exportAct: info.exportAct,
+      exportKey: info.exportKey,
+      exportLabel: info.exportLabel
+    });
+
+    ui.copilotInput = '';
+    saveState();
+    renderApp();
+    const h = document.getElementById('copilotHistory');
+    if (h) h.scrollTop = h.scrollHeight;
+  }
+
+  // ---------------------------------------------------------------- 主渲染与 Canvas 同步
   const CATS = [
+    { id: 'store',  name: '店铺详情', sub: '5平台长图/视频' },
     { id: 'poster', name: '海报平面', sub: '高清 PNG 出图' },
     { id: 'ppt',    name: 'PPT 提案', sub: '导出 .pptx' },
     { id: 'video',  name: '视频工坊', sub: '样片与分镜' },
@@ -3316,9 +4332,22 @@ window.IO_ENGINES = (function () {
     if (pc) {
       const fmt = E.POSTER_FORMATS.find((f) => f.id === ui.posterFmt) || E.POSTER_FORMATS[0];
       E.renderPosterCanvas(pc, {
-        fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
-        headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge,
-        uploadedImg: ui.uploadedImg
+        fmt, themeKey: ui.posterTheme, customTheme: ui.customTheme, ctxData: CUR.ctx, roi: CUR.roi,
+        headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge, uploadedImg: ui.uploadedImg
+      });
+    }
+    const sdc = document.getElementById('storeDetailCanvas');
+    if (sdc) {
+      SC.renderStoreDetailCanvas(sdc, {
+        platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi,
+        screens: CUR.storeScreens, viewMode: ui.storeView, activeScreenIdx: ui.storeScreenIdx, uploadedImg: ui.uploadedImg
+      });
+    }
+    const svc = document.getElementById('storeVideoCanvas');
+    if (svc) {
+      SC.renderStoreMainVideoFrame(svc, {
+        platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi,
+        sec: ui.storeVidSec, uploadedImg: ui.uploadedImg
       });
     }
     const vc = document.getElementById('videoCanvas');
@@ -3334,7 +4363,8 @@ window.IO_ENGINES = (function () {
     CUR.roi = E.computeRoi(state.product, state.customShares, state.customRois);
     CUR.ctx = E.normalize(state.product, CUR.roi);
     CUR.lib = E.buildTextLibrary(CUR.ctx, CUR.roi);
-    CUR.slides = E.buildPptSlides(CUR.ctx, CUR.roi);
+    CUR.slides = E.buildPptSlides(CUR.ctx, CUR.roi).map((s, i) => Object.assign({}, s, state.pptOverrides[i] || {}));
+    CUR.storeScreens = SC.buildStoreDetailScreens(CUR.ctx, CUR.roi, ui.storePlatform, state.storeOverrides);
 
     const root = document.getElementById('app');
     root.innerHTML =
@@ -3361,118 +4391,157 @@ window.IO_ENGINES = (function () {
         renderInputDrawer() +
 
         '<nav class="cat-nav">' +
-          CATS.map((c) => (
-            '<button type="button" class="cat-tab ' + (ui.cat === c.id ? 'active' : '') + '" data-act="cat" data-v="' + c.id + '">' +
-              ICONS[c.id] +
-              '<span class="ct-name">' + c.name + '</span>' +
-              '<span class="ct-sub">' + c.sub + '</span>' +
-            '</button>'
-          )).join('') +
+          CATS.map((c) => '<button type="button" class="cat-tab ' + (ui.cat === c.id ? 'active' : '') + '" data-act="cat" data-v="' + c.id + '">' + ICONS[c.id] + '<span class="ct-name">' + c.name + '</span><span class="ct-sub">' + c.sub + '</span></button>').join('') +
         '</nav>' +
 
-        (ui.cat === 'poster' ? renderPosterStudio()
+        (ui.cat === 'store' ? renderStoreStudio()
+          : ui.cat === 'poster' ? renderPosterStudio()
           : ui.cat === 'ppt' ? renderPptStudio()
           : ui.cat === 'video' ? renderVideoStudio()
           : ui.cat === 'copy' ? renderCopyStudio()
           : ui.cat === 'kol' ? renderKolStudio()
           : renderOpsStudio()) +
+
+        renderCopilotBox() +
       '</div>';
 
     paintCanvases();
   }
 
-  // 导出全套（真实 .pptx + 4 张高清 PNG 海报 + CSV 排期与 ROI + 全部文案/Brief）
+  // 一键导出全套物料（PPTX + 4 张海报 PNG + 当前平台 10 屏店铺详情切片 PNG + 全套文案与 CSV）
   async function exportAllPackage() {
-    toast('正在打包 PPTX、4 张高清海报与全套文案…');
+    toast('正在打包 PPTX、4 张海报、10 屏店铺详情切片与全套文案…');
     const root = E.safeSlug(CUR.ctx.brand + '_' + CUR.ctx.name) + '_全套工作物料';
     const files = [];
-
-    // 1. 原生 PPTX
     const pptBlob = E.buildPptxBlob(CUR.ctx, CUR.roi);
-    files.push({ path: root + '/01_PPT提案/' + E.safeSlug(CUR.ctx.name) + '_整合营销全案提案.pptx', bytes: new Uint8Array(await pptBlob.arrayBuffer()) });
+    files.push({ path: root + '/01_PPT提案/' + E.safeSlug(CUR.ctx.name) + '_整合营销提案.pptx', bytes: new Uint8Array(await pptBlob.arrayBuffer()) });
 
-    // 2. 4 张高清 PNG 海报
-    const offCanvas = document.createElement('canvas');
+    const off = document.createElement('canvas');
     for (const fmt of E.POSTER_FORMATS) {
-      E.renderPosterCanvas(offCanvas, {
-        fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
-        headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge,
-        uploadedImg: ui.uploadedImg
-      });
-      const pngBlob = await new Promise((res) => offCanvas.toBlob(res, 'image/png'));
-      if (pngBlob) {
-        files.push({ path: root + '/02_高清海报PNG/' + fmt.id + '_' + fmt.name.replace(/\s+/g, '') + '.png', bytes: new Uint8Array(await pngBlob.arrayBuffer()) });
-      }
+      E.renderPosterCanvas(off, { fmt, themeKey: ui.posterTheme, customTheme: ui.customTheme, ctxData: CUR.ctx, roi: CUR.roi, headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge, uploadedImg: ui.uploadedImg });
+      const b = await new Promise((r) => off.toBlob(r, 'image/png'));
+      if (b) files.push({ path: root + '/02_高清海报PNG/' + fmt.id + '_' + fmt.name.replace(/\s+/g, '') + '.png', bytes: new Uint8Array(await b.arrayBuffer()) });
     }
 
-    // 3. 分类文本与 CSV
+    const pf = SC.STORE_PLATFORMS.find((p) => p.id === ui.storePlatform) || SC.STORE_PLATFORMS[0];
+    for (let i = 0; i < CUR.storeScreens.length; i++) {
+      SC.renderStoreDetailCanvas(off, { platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi, screens: CUR.storeScreens, viewMode: 'single', activeScreenIdx: i, uploadedImg: ui.uploadedImg });
+      const b = await new Promise((r) => off.toBlob(r, 'image/png'));
+      if (b) files.push({ path: root + '/03_店铺详情切片_' + pf.short + '/P' + String(i + 1).padStart(2, '0') + '.png', bytes: new Uint8Array(await b.arrayBuffer()) });
+    }
+
     const textEntries = [
-      ['03_视频脚本与Brief/01_视频拍摄Brief.md', 'brief_video'],
-      ['03_视频脚本与Brief/02_抖音30秒5钩子脚本.md', 'douyin'],
-      ['04_平台文案/01_小红书种草笔记.md', 'xhs'],
-      ['04_平台文案/02_微博官宣与抽奖.md', 'weibo_post'],
-      ['04_平台文案/03_直播逐字话术.md', 'live'],
-      ['04_平台文案/04_直播执行Brief.md', 'brief_live'],
-      ['04_平台文案/05_电商详情页10屏.md', 'detail'],
-      ['04_平台文案/06_私域社群话术.md', 'private'],
-      ['04_平台文案/07_客服与控评FAQ.md', 'faq'],
-      ['04_平台文案/08_卖点FAB词库.md', 'fab'],
-      ['05_达人商务/01_小红书达人Brief.md', 'brief_xhs'],
-      ['05_达人商务/02_抖音星图Brief.md', 'brief_douyin'],
-      ['05_达人商务/03_微博大VBrief.md', 'brief_weibo'],
-      ['05_达人商务/04_达人建联话术.md', 'kol_outreach'],
-      ['05_达人商务/05_商务签约条款确认单.md', 'kol'],
-      ['05_达人商务/06_排雷10条与审稿验收.md', 'kol_screen'],
-      ['06_物料排期与ROI/01_全案整合营销方案.md', 'plan'],
-      ['06_物料排期与ROI/02_平面视觉设计Brief.md', 'brief_graphic'],
-      ['06_物料排期与ROI/03_全案排期日历.csv', 'schedCsv'],
-      ['06_物料排期与ROI/04_预算与ROI测算表.csv', 'roiCsv'],
-      ['06_物料排期与ROI/05_搜索关键词矩阵.md', 'keywords'],
-      ['06_物料排期与ROI/06_线下导购话术.md', 'guide'],
-      ['06_物料排期与ROI/07_发布会Rundown.md', 'event'],
-      ['06_物料排期与ROI/08_周度复盘模板.md', 'review'],
-      ['06_物料排期与ROI/09_ROI结案报告模板.md', 'roi_report'],
-      ['06_物料排期与ROI/10_AI深度精修Prompt.md', 'aiPrompt']
+      ['04_视频脚本与Brief/01_视频拍摄Brief.md', 'brief_video'],
+      ['04_视频脚本与Brief/02_抖音30秒5钩子脚本.md', 'douyin'],
+      ['05_平台文案/01_小红书种草笔记.md', 'xhs'],
+      ['05_平台文案/02_微博官宣与抽奖.md', 'weibo_post'],
+      ['05_平台文案/03_直播逐字话术.md', 'live'],
+      ['05_平台文案/04_电商详情页10屏脚本.md', 'detail'],
+      ['05_平台文案/05_私域社群话术.md', 'private'],
+      ['05_平台文案/06_客服与控评FAQ.md', 'faq'],
+      ['06_达人商务/01_小红书达人Brief.md', 'brief_xhs'],
+      ['06_达人商务/02_抖音星图Brief.md', 'brief_douyin'],
+      ['06_达人商务/03_微博大VBrief.md', 'brief_weibo'],
+      ['06_达人商务/04_建联邀约话术.md', 'kol_outreach'],
+      ['06_达人商务/05_商务签约条款确认单.md', 'kol'],
+      ['07_物料排期与ROI/01_全案排期日历.csv', 'schedCsv'],
+      ['07_物料排期与ROI/02_预算与ROI测算表.csv', 'roiCsv'],
+      ['07_物料排期与ROI/03_全案整合营销方案.md', 'plan'],
+      ['07_物料排期与ROI/04_搜索关键词矩阵.md', 'keywords'],
+      ['07_物料排期与ROI/05_AI深度精修Prompt.md', 'aiPrompt']
     ];
     textEntries.forEach(([p, k]) => files.push({ path: root + '/' + p, content: getLibText(k) }));
 
     downloadBlob(E.buildZipBlob(files), root + '.zip');
-    toast('已打包下载（含 .pptx + 4 张 PNG + 全套文案 CSV）');
+    toast('已打包下载全套物料（含 PPTX + 4 海报 + 10 屏店铺详情 + 文案 CSV）');
   }
 
   // ---------------------------------------------------------------- 事件处理
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-act]');
     if (!el) return;
-    const act = el.dataset.act;
-    const v = el.dataset.v;
+    const act = el.dataset.act, v = el.dataset.v;
     switch (act) {
-      case 'cat': stopVideoLoop(); ui.cat = v; renderApp(); break;
+      case 'cat': stopAllVideos(); ui.cat = v; renderApp(); break;
       case 'toggle-input': ui.inputOpen = !ui.inputOpen; renderApp(); break;
       case 'toggle-adv': ui.showAdv = !ui.showAdv; renderApp(); break;
       case 'toggle-parser': ui.showParser = !ui.showParser; renderApp(); break;
       case 'run-parser':
-        if (!ui.parserText.trim()) { toast('请先粘贴产品介绍文本'); break; }
+        if (!ui.parserText.trim()) { toast('请先粘贴文本'); break; }
         state.product = E.parseNaturalText(ui.parserText, state.product);
-        ui.showParser = false;
-        saveState(); renderApp(); toast('已识别并更新全套物料'); break;
+        ui.showParser = false; saveState(); renderApp(); toast('已智能填入并更新全套产出'); break;
       case 'load-sample':
         state.product = JSON.parse(JSON.stringify(SAMPLE));
-        state.customShares = null; state.customRois = null; state.edits = {};
-        ui.posterHeadline = ''; ui.posterSubline = ''; ui.posterBadge = '';
+        state.customShares = null; state.customRois = null; state.edits = {}; state.storeOverrides = {}; state.pptOverrides = {};
         saveState(); renderApp(); toast('已恢复示例产品'); break;
       case 'clear-prod':
-        state.product = {
-          brand: '', name: '', category: '', t0: new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10),
-          audience: '', painpoint: '', positioning: '', sp1: '', sp2: '', sp3: '', evidence: '',
-          price_daily: 299, price_launch: 239, promo: '', visual_tone: '', hashtag: '', landing: '',
-          competitor: '', forbid: '', budget_total: 200000, gross_margin: 55, campaign_mode: 'balanced'
-        };
-        state.edits = {}; saveState(); renderApp(); toast('已清空，请输入新产品'); break;
-      case 'mode':
-        state.product.campaign_mode = el.dataset.mode;
-        state.customShares = null; state.customRois = null;
-        saveState(); renderApp(); break;
+        state.product = { brand: '', name: '', category: '', t0: new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10), audience: '', painpoint: '', positioning: '', sp1: '', sp2: '', sp3: '', evidence: '', price_daily: 299, price_launch: 239, promo: '', visual_tone: '', hashtag: '', landing: '', competitor: '', forbid: '', budget_total: 200000, gross_margin: 55, campaign_mode: 'balanced' };
+        state.edits = {}; state.storeOverrides = {}; state.pptOverrides = {}; saveState(); renderApp(); toast('已清空'); break;
+      case 'mode': state.product.campaign_mode = el.dataset.mode; state.customShares = null; state.customRois = null; saveState(); renderApp(); break;
+
+      // 店铺详情
+      case 'spf': stopAllVideos(); ui.storePlatform = v; ui.storeVidSec = 0; renderApp(); break;
+      case 'smode': stopAllVideos(); ui.storeMode = v; ui.storeVidSec = 0; renderApp(); break;
+      case 'sview': ui.storeView = v; renderApp(); break;
+      case 'sscreen': ui.storeScreenIdx = Number(el.dataset.i); ui.storeView = 'single'; renderApp(); break;
+      case 'stheme': ui.storeTheme = v; renderApp(); break;
+      case 'dl-store-single': {
+        const off = document.createElement('canvas');
+        SC.renderStoreDetailCanvas(off, { platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi, screens: CUR.storeScreens, viewMode: 'single', activeScreenIdx: ui.storeScreenIdx, uploadedImg: ui.uploadedImg });
+        off.toBlob((b) => { if (b) { downloadBlob(b, E.safeSlug(CUR.ctx.name) + '_' + ui.storePlatform + '_P' + (ui.storeScreenIdx + 1) + '.png'); toast('已下载当前屏高清 PNG'); } }, 'image/png');
+        break;
+      }
+      case 'dl-store-full': {
+        const off = document.createElement('canvas');
+        SC.renderStoreDetailCanvas(off, { platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi, screens: CUR.storeScreens, viewMode: 'full', activeScreenIdx: 0, uploadedImg: ui.uploadedImg });
+        off.toBlob((b) => { if (b) { downloadBlob(b, E.safeSlug(CUR.ctx.name) + '_' + ui.storePlatform + '_10屏完整长图.png'); toast('已下载完整 10 屏长图 PNG'); } }, 'image/png');
+        break;
+      }
+      case 'dl-store-zip': {
+        const off = document.createElement('canvas');
+        const pf = SC.STORE_PLATFORMS.find((p) => p.id === ui.storePlatform) || SC.STORE_PLATFORMS[0];
+        Promise.all(CUR.storeScreens.map((_, i) => new Promise((res) => {
+          SC.renderStoreDetailCanvas(off, { platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi, screens: CUR.storeScreens, viewMode: 'single', activeScreenIdx: i, uploadedImg: ui.uploadedImg });
+          off.toBlob(async (b) => res({ path: pf.short + '_详情页切片/P' + String(i + 1).padStart(2, '0') + '.png', bytes: new Uint8Array(await b.arrayBuffer()) }), 'image/png');
+        }))).then((list) => {
+          downloadBlob(E.buildZipBlob(list), E.safeSlug(CUR.ctx.name) + '_' + pf.short + '_10屏详情切片.zip');
+          toast('已打包导出 10 张详情页切片 PNG');
+        });
+        break;
+      }
+      case 'sv-seek': ui.storeVidSec = Number(el.dataset.sec) || 0; paintCanvases(); break;
+      case 'sv-play':
+        if (ui.storeVidPlaying) { stopAllVideos(); renderApp(); }
+        else {
+          ui.storeVidPlaying = true;
+          if (ui.storeVidSec >= 14.8) ui.storeVidSec = 0;
+          renderApp();
+          storeVidTimer = setInterval(() => {
+            ui.storeVidSec += 0.1;
+            if (ui.storeVidSec >= 15) { ui.storeVidSec = 0; stopAllVideos(); renderApp(); return; }
+            paintCanvases();
+          }, 100);
+        }
+        break;
+      case 'sv-export': {
+        const c = document.getElementById('storeVideoCanvas');
+        if (!c || !c.captureStream || typeof MediaRecorder === 'undefined') { toast('当前浏览器不支持录制导出，请用 Chrome/Edge 打开'); break; }
+        stopAllVideos();
+        toast('正在渲染店铺主图视频 (.webm)…');
+        const rec = new MediaRecorder(c.captureStream(24), { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => { downloadBlob(new Blob(chunks, { type: 'video/webm' }), E.safeSlug(CUR.ctx.name) + '_' + ui.storePlatform + '_主图视频.webm'); toast('已导出店铺主图视频 .webm'); };
+        rec.start();
+        let t = 0;
+        const iv = setInterval(() => {
+          SC.renderStoreMainVideoFrame(c, { platformId: ui.storePlatform, theme: getThemeObj(ui.storeTheme), ctxData: CUR.ctx, roi: CUR.roi, sec: t, uploadedImg: ui.uploadedImg });
+          t += 0.15;
+          if (t >= 15) { clearInterval(iv); rec.stop(); }
+        }, 50);
+        break;
+      }
+
       // 海报
       case 'psub': ui.posterSubTab = v; renderApp(); break;
       case 'pfmt': ui.posterFmt = v; renderApp(); break;
@@ -3486,101 +4555,83 @@ window.IO_ENGINES = (function () {
       case 'dl-all-posters': {
         const off = document.createElement('canvas');
         Promise.all(E.POSTER_FORMATS.map((fmt) => new Promise((res) => {
-          E.renderPosterCanvas(off, {
-            fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
-            headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge, uploadedImg: ui.uploadedImg
-          });
+          E.renderPosterCanvas(off, { fmt, themeKey: ui.posterTheme, customTheme: ui.customTheme, ctxData: CUR.ctx, roi: CUR.roi, headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge, uploadedImg: ui.uploadedImg });
           off.toBlob(async (b) => res({ path: fmt.id + '_' + fmt.name.replace(/\s+/g, '') + '.png', bytes: new Uint8Array(await b.arrayBuffer()) }), 'image/png');
-        }))).then((list) => {
-          downloadBlob(E.buildZipBlob(list), E.safeSlug(CUR.ctx.name) + '_4张高清海报.zip');
-          toast('已导出全 4 张高清 PNG 海报');
-        });
+        }))).then((list) => { downloadBlob(E.buildZipBlob(list), E.safeSlug(CUR.ctx.name) + '_4张高清海报.zip'); toast('已导出 4 张 PNG 海报'); });
         break;
       }
-      case 'copy-spec':
-        copyText('全渠道平面尺寸：KV 1920x1080/1080x1920 | 电商主图 800x800 & 3:4 | 详情宽 750px | 小红书 1242x1660(3:4) | 微博头图 1920x600 & 九宫格 1080x1080 | 直播贴片 1080x1920 PNG | 线下印刷 CMYK 300dpi 3mm出血', '已复制尺寸规范');
-        break;
+      case 'copy-spec': copyText('KV 1920x1080/1080x1920 | 详情宽 750/790px | 小红书 1242x1660 | 微博 1920x600 & 九宫格 1080x1080 | 直播贴片 1080x1920 PNG', '已复制'); break;
+
       // PPT
       case 'pick-slide': ui.slideIdx = Number(el.dataset.i); renderApp(); break;
       case 'slide-prev': ui.slideIdx = (ui.slideIdx - 1 + CUR.slides.length) % CUR.slides.length; renderApp(); break;
       case 'slide-next': ui.slideIdx = (ui.slideIdx + 1) % CUR.slides.length; renderApp(); break;
-      case 'dl-pptx':
-        downloadBlob(E.buildPptxBlob(CUR.ctx, CUR.roi), E.safeSlug(CUR.ctx.name) + '_整合营销全案提案.pptx');
-        toast('已导出原生 .pptx 文件（PowerPoint / WPS / Keynote 可直接打开）');
-        break;
+      case 'dl-pptx': downloadBlob(E.buildPptxBlob(CUR.ctx, CUR.roi), E.safeSlug(CUR.ctx.name) + '_整合营销提案.pptx'); toast('已导出原生 .pptx'); break;
+
       // 视频
-      case 'vsub': stopVideoLoop(); ui.videoSubTab = v; renderApp(); break;
+      case 'vsub': stopAllVideos(); ui.videoSubTab = v; renderApp(); break;
       case 'vhook': ui.videoHookId = v; ui.videoSec = 0; renderApp(); break;
       case 'vseek': ui.videoSec = Number(el.dataset.sec) || 0; renderApp(); break;
       case 'v-safe': ui.videoSafeZone = !ui.videoSafeZone; renderApp(); break;
       case 'v-play':
-        if (ui.videoPlaying) { stopVideoLoop(); renderApp(); }
+        if (ui.videoPlaying) { stopAllVideos(); renderApp(); }
         else {
-          ui.videoPlaying = true;
-          if (ui.videoSec >= 29.5) ui.videoSec = 0;
-          renderApp();
-          videoTimer = setInterval(() => {
-            ui.videoSec += 0.1;
-            if (ui.videoSec >= 30) { ui.videoSec = 0; stopVideoLoop(); renderApp(); return; }
-            paintCanvases();
-          }, 100);
+          ui.videoPlaying = true; if (ui.videoSec >= 29.5) ui.videoSec = 0; renderApp();
+          videoTimer = setInterval(() => { ui.videoSec += 0.1; if (ui.videoSec >= 30) { ui.videoSec = 0; stopAllVideos(); renderApp(); return; } paintCanvases(); }, 100);
         }
         break;
       case 'v-export': {
         const vc = document.getElementById('videoCanvas');
-        if (!vc || !vc.captureStream || typeof MediaRecorder === 'undefined') {
-          toast('当前浏览器不支持录制导出，请使用 Chrome/Edge 打开独立网页导出');
-          break;
-        }
-        stopVideoLoop();
-        toast('正在渲染 6 秒高光样片（每镜头 1 秒快速预览）…');
-        const stream = vc.captureStream(24);
-        const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+        if (!vc || !vc.captureStream || typeof MediaRecorder === 'undefined') { toast('请用 Chrome/Edge 打开导出视频'); break; }
+        stopAllVideos(); toast('正在渲染 9:16 样片视频…');
+        const rec = new MediaRecorder(vc.captureStream(24), { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
         const chunks = [];
         rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
-        rec.onstop = () => {
-          downloadBlob(new Blob(chunks, { type: 'video/webm' }), E.safeSlug(CUR.ctx.name) + '_样片预览.webm');
-          toast('已导出样片 .webm 视频');
-        };
+        rec.onstop = () => { downloadBlob(new Blob(chunks, { type: 'video/webm' }), E.safeSlug(CUR.ctx.name) + '_短视频样片.webm'); toast('已导出 .webm'); };
         rec.start();
         let t = 0;
         const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
         const hk = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
         const shots = E.buildVideoShots(CUR.ctx, CUR.roi, hk);
-        const iv = setInterval(() => {
-          E.renderVideoFrame(vc, CUR.ctx, CUR.roi, shots, t, ui.videoSafeZone);
-          t += 0.25;
-          if (t >= 30) { clearInterval(iv); rec.stop(); }
-        }, 50);
+        const iv = setInterval(() => { E.renderVideoFrame(vc, CUR.ctx, CUR.roi, shots, t, ui.videoSafeZone); t += 0.25; if (t >= 30) { clearInterval(iv); rec.stop(); } }, 50);
         break;
       }
       case 'copy-shots': {
         const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
         const hk = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
-        const shots = E.buildVideoShots(CUR.ctx, CUR.roi, hk);
-        copyText(shots.map((s) => `[${s.range}] ${s.name}（${s.shot}）\n口播：${s.voice}\n画面：${s.visual}`).join('\n\n'), '已复制逐秒分镜表');
+        copyText(E.buildVideoShots(CUR.ctx, CUR.roi, hk).map((s) => `[${s.range}] ${s.name}\n口播：${s.voice}\n画面：${s.visual}`).join('\n\n'), '已复制分镜');
         break;
       }
+
       // 文案 / 达人 / 物料
       case 'csub': ui.copySub = v; ui.copyEditing = false; renderApp(); break;
       case 'copy-edit-toggle': ui.copyEditing = !ui.copyEditing; renderApp(); break;
       case 'ksub': ui.kolSub = v; renderApp(); break;
       case 'osub': ui.opsSub = v; renderApp(); break;
       case 'sfilt': ui.stageFilter = v; renderApp(); break;
-      case 'copy-key': copyText(getLibText(el.dataset.k), '已复制到剪贴板'); break;
-      case 'dl-key':
-        downloadBlob(new Blob([getLibText(el.dataset.k)], { type: 'text/markdown;charset=utf-8' }), el.dataset.fn || 'material.md');
-        toast('已下载 ' + (el.dataset.fn || '文件'));
-        break;
-      case 'reset-key': delete state.edits[el.dataset.k]; saveState(); renderApp(); toast('已还原自动生成版本'); break;
-      case 'dl-roi-csv':
-        downloadBlob(new Blob([CUR.lib.roiCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_ROI测算表.csv');
-        toast('已导出 ROI CSV'); break;
-      case 'dl-sched-csv':
-        downloadBlob(new Blob([CUR.lib.schedCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_全案排期.csv');
-        toast('已导出排期 CSV'); break;
+      case 'copy-key': copyText(getLibText(el.dataset.k), '已复制'); break;
+      case 'dl-key': downloadBlob(new Blob([getLibText(el.dataset.k)], { type: 'text/markdown;charset=utf-8' }), el.dataset.fn || 'material.md'); toast('已下载'); break;
+      case 'reset-key': delete state.edits[el.dataset.k]; saveState(); renderApp(); toast('已还原'); break;
+      case 'dl-roi-csv': downloadBlob(new Blob([CUR.lib.roiCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_ROI测算.csv'); toast('已导出 ROI CSV'); break;
+      case 'dl-sched-csv': downloadBlob(new Blob([CUR.lib.schedCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_排期日历.csv'); toast('已导出排期 CSV'); break;
       case 'reset-roi': state.customShares = null; state.customRois = null; saveState(); renderApp(); break;
       case 'export-all': exportAllPackage(); break;
+
+      // 实时修改与案例改写对话框
+      case 'toggle-copilot': ui.copilotOpen = !ui.copilotOpen; renderApp(); break;
+      case 'toggle-api': ui.copilotApiOpen = !ui.copilotApiOpen; renderApp(); break;
+      case 'clear-api': state.apiCfg = { baseUrl: '', apiKey: '', model: 'deepseek-chat' }; saveState(); renderApp(); toast('已切回本地引擎'); break;
+      case 'clear-ref': ui.copilotRefImg = null; ui.copilotRefImgName = ''; renderApp(); break;
+      case 'quick-cmd': executeCopilot(el.dataset.cmd); break;
+      case 'send-copilot': executeCopilot(ui.copilotInput); break;
+      case 'undo': popUndo(); break;
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.in === 'copilot' && (e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      executeCopilot(ui.copilotInput);
     }
   });
 
@@ -3595,12 +4646,26 @@ window.IO_ENGINES = (function () {
       CUR.ctx = E.normalize(state.product, CUR.roi);
       CUR.lib = E.buildTextLibrary(CUR.ctx, CUR.roi);
       CUR.slides = E.buildPptSlides(CUR.ctx, CUR.roi);
+      CUR.storeScreens = SC.buildStoreDetailScreens(CUR.ctx, CUR.roi, ui.storePlatform, state.storeOverrides);
       const pn = document.querySelector('.prod-name');
       if (pn) pn.textContent = CUR.ctx.brand + ' · ' + CUR.ctx.name;
       paintCanvases();
       return;
     }
+    if (el.dataset.sc) {
+      const pfId = ui.storePlatform;
+      const scIdx = CUR.storeScreens[ui.storeScreenIdx].idx;
+      if (!state.storeOverrides[pfId]) state.storeOverrides[pfId] = {};
+      const val = el.dataset.sc === 'points' ? el.value.split('\n').map((x) => x.trim()).filter(Boolean) : el.value;
+      state.storeOverrides[pfId][scIdx] = Object.assign({}, state.storeOverrides[pfId][scIdx] || {}, { [el.dataset.sc]: val });
+      saveState();
+      CUR.storeScreens = SC.buildStoreDetailScreens(CUR.ctx, CUR.roi, ui.storePlatform, state.storeOverrides);
+      paintCanvases();
+      return;
+    }
+    if (el.dataset.api) { state.apiCfg[el.dataset.api] = el.value.trim(); saveState(); return; }
     if (el.dataset.in === 'parser') { ui.parserText = el.value; return; }
+    if (el.dataset.in === 'copilot') { ui.copilotInput = el.value; return; }
     if (el.dataset.in === 'p-head') { ui.posterHeadline = el.value; paintCanvases(); return; }
     if (el.dataset.in === 'p-sub') { ui.posterSubline = el.value; paintCanvases(); return; }
     if (el.dataset.in === 'p-badge') { ui.posterBadge = el.value; paintCanvases(); return; }
@@ -3611,12 +4676,24 @@ window.IO_ENGINES = (function () {
     const el = e.target;
     if (el.id === 'posterImgFile' && el.files && el.files[0]) {
       const reader = new FileReader();
+      reader.onload = () => { const img = new Image(); img.onload = () => { ui.uploadedImg = img; renderApp(); toast('已嵌入产品实拍图'); }; img.src = reader.result; };
+      reader.readAsDataURL(el.files[0]);
+      return;
+    }
+    if (el.id === 'copilotRefFile' && el.files && el.files[0]) {
+      const file = el.files[0];
+      const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => { ui.uploadedImg = img; renderApp(); toast('已将产品图嵌入海报'); };
+        img.onload = () => {
+          ui.copilotRefImg = img;
+          ui.copilotRefImgName = file.name;
+          renderApp();
+          toast('已载入参考案例图，点「当场修改并直接产出」即可套用风格色');
+        };
         img.src = reader.result;
       };
-      reader.readAsDataURL(el.files[0]);
+      reader.readAsDataURL(file);
       return;
     }
     if (el.dataset.f === 't0') { state.product.t0 = el.value; saveState(); renderApp(); return; }
