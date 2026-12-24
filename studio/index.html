@@ -1,0 +1,3640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>营销创意生产工作台 · 海报 / PPT / 视频 / 文案 / 达人 / 物料</title>
+<style>
+:root {
+  --s-card: var(--card, #ffffff);
+  --s-soft: var(--secondary, #f6f5f2);
+  --s-muted-bg: var(--code-background, #f2f0eb);
+  --s-ink: var(--foreground, #141413);
+  --s-sub: var(--muted-foreground, #6f6e69);
+  --s-line: var(--border, rgba(20, 20, 19, 0.1));
+  --s-accent: #c94a29;
+  --s-accent-fg: #ffffff;
+  --s-accent-soft: rgba(201, 74, 41, 0.1);
+  --s-ok: var(--success, #16794c);
+  --s-ok-soft: rgba(22, 121, 76, 0.1);
+  --s-warn: var(--warning, #b45309);
+  --s-warn-soft: var(--warning-surface, rgba(180, 83, 9, 0.1));
+  --s-r: var(--radius, 12px);
+  --s-rs: 8px;
+  --s-font: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+  --s-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.standalone {
+  background: #f5f4f0;
+}
+html.standalone body {
+  padding: 24px 20px 56px;
+}
+@media (prefers-color-scheme: dark) {
+  html.standalone {
+    background: #111110;
+    --s-card: #1b1a18;
+    --s-soft: #242220;
+    --s-muted-bg: #171614;
+    --s-ink: #f4f3ef;
+    --s-sub: #a09d95;
+    --s-line: rgba(255, 255, 255, 0.11);
+  }
+}
+body {
+  margin: 0;
+  color: var(--s-ink);
+  font: 13.5px/1.55 var(--s-font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+
+.ws {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 顶部产品命令条 */
+.cmd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  margin-bottom: 12px;
+}
+.prod-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+  flex: 1;
+}
+.prod-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1c1917, #44403c);
+  color: #fafaf9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.prod-meta { min-width: 0; }
+.prod-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--s-sub);
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.prod-tags .dot { opacity: 0.4; }
+.cmd-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* 精致按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--s-rs);
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--s-line);
+  background: var(--s-card);
+  color: var(--s-ink);
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--s-sub); }
+.btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.btn-accent {
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  color: var(--s-accent-fg);
+}
+.btn-accent:hover { opacity: 0.92; border-color: var(--s-accent); }
+.btn-dark {
+  background: var(--s-ink);
+  border-color: var(--s-ink);
+  color: var(--s-card);
+}
+.btn-dark:hover { opacity: 0.88; }
+.btn-soft {
+  background: var(--s-soft);
+  border-color: transparent;
+}
+.btn-soft:hover { border-color: var(--s-line); }
+.btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+
+/* 六大类目主导航 */
+.cat-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.cat-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: var(--s-r);
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  color: var(--s-sub);
+  transition: all 0.15s ease;
+}
+.cat-tab:hover { color: var(--s-ink); border-color: var(--s-sub); }
+.cat-tab svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.cat-tab .ct-name { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.cat-tab .ct-sub { font-size: 10.5px; opacity: 0.72; line-height: 1.1; }
+.cat-tab.active {
+  background: var(--s-ink);
+  border-color: var(--s-ink);
+  color: var(--s-card);
+}
+.cat-tab.active .ct-sub { opacity: 0.78; }
+
+/* 产品输入折叠抽屉 */
+.input-drawer {
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sec-title { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
+.sec-sub { font-size: 12px; color: var(--s-sub); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.span-2 { grid-column: span 2; }
+
+.fld label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--s-sub);
+  margin-bottom: 4px;
+}
+.in, .ta {
+  width: 100%;
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-rs);
+  padding: 7px 10px;
+  font-size: 12.5px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.in:focus, .ta:focus { outline: none; border-color: var(--s-accent); background: var(--s-card); }
+.ta { min-height: 54px; resize: vertical; }
+
+/* 通用工作区卡片 */
+.card {
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.sub-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sub-tab {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--s-sub);
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+  transition: all 0.13s ease;
+}
+.sub-tab:hover { color: var(--s-ink); border-color: var(--s-sub); }
+.sub-tab.active {
+  background: var(--s-accent-soft);
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--s-soft);
+  color: var(--s-sub);
+  white-space: nowrap;
+}
+.badge.ok { background: var(--s-ok-soft); color: var(--s-ok); }
+.badge.accent { background: var(--s-accent-soft); color: var(--s-accent); }
+.badge.warn { background: var(--s-warn-soft); color: var(--s-warn); }
+
+/* 海报工坊布局 */
+.poster-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+.canvas-stage {
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+.canvas-stage canvas {
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  display: block;
+}
+.swatch-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--s-line);
+  background: var(--s-soft);
+  font-size: 12px;
+}
+.swatch.active { border-color: var(--s-ink); background: var(--s-card); font-weight: 600; }
+.swatch i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* PPT 工坊布局 */
+.slide-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--s-line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 30px;
+  background: #faf9f6;
+  color: #18181b;
+}
+.slide-stage.dark-slide {
+  background: linear-gradient(135deg, #141413 0%, #262320 100%);
+  color: #faf9f6;
+}
+.slide-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c94a29;
+}
+.slide-stage.dark-slide .slide-kicker { color: #f08c67; }
+.slide-h1 {
+  font-size: clamp(18px, 2.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 6px 0 8px;
+}
+.slide-sub { font-size: 13px; opacity: 0.72; max-width: 90%; }
+.slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 10px 0; }
+.slide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.slide-cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slide-cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sc-box {
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 19, 0.09);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.slide-stage.dark-slide .sc-box {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.sc-box .sc-t { font-size: 11px; font-weight: 600; color: #c94a29; margin-bottom: 3px; }
+.slide-stage.dark-slide .sc-box .sc-t { color: #f08c67; }
+.sc-box .sc-v { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.sc-box .sc-d { font-size: 11px; opacity: 0.7; margin-top: 3px; line-height: 1.4; }
+.slide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  opacity: 0.55;
+  padding-top: 8px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+.slide-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 2px;
+}
+.slide-thumb {
+  flex-shrink: 0;
+  width: 116px;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: var(--s-rs);
+  border: 1px solid var(--s-line);
+  background: var(--s-soft);
+  transition: all 0.13s ease;
+}
+.slide-thumb.active {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
+.slide-thumb .st-n { font-size: 10px; font-weight: 700; color: var(--s-accent); }
+.slide-thumb .st-t { font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+/* 视频工坊布局 */
+.video-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.phone-frame {
+  background: #09090b;
+  border-radius: 22px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+.phone-frame canvas {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  display: block;
+}
+.shot-card {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-rs);
+  margin-bottom: 8px;
+  background: var(--s-soft);
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+.shot-card.active {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
+.shot-time {
+  font-family: var(--s-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--s-accent);
+}
+.shot-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.shot-desc { font-size: 12px; color: var(--s-sub); line-height: 1.5; }
+
+/* 文案仿真卡片（小红书 / 微博） */
+.mock-split {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.xhs-mock {
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--s-card);
+}
+.xhs-cover {
+  aspect-ratio: 3 / 4;
+  padding: 20px 16px;
+  background: linear-gradient(155deg, #faf6f0 0%, #efe6da 100%);
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.xhs-cover .xc-tag { display: inline-block; background: #c94a29; color: #fff; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; font-weight: 600; align-self: flex-start; }
+.xhs-cover .xc-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.xhs-cover .xc-foot { font-size: 11px; opacity: 0.72; border-top: 1px solid rgba(0, 0, 0, 0.1); padding-top: 8px; }
+.xhs-meta { padding: 10px 12px; font-size: 12px; }
+
+/* 文档阅读区 */
+.doc-box {
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-rs);
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.doc-ta {
+  width: 100%;
+  min-height: 360px;
+  background: var(--s-muted-bg);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-rs);
+  padding: 12px 14px;
+  font-family: var(--s-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.doc-ta:focus { outline: none; border-color: var(--s-accent); }
+
+/* 表格与 KPI */
+.kpi {
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-rs);
+  padding: 10px 12px;
+}
+.kpi .kl { font-size: 11px; color: var(--s-sub); }
+.kpi .kv { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; line-height: 1.25; }
+.kpi .ks { font-size: 11px; color: var(--s-sub); margin-top: 2px; }
+
+.tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--s-line); border-radius: var(--s-rs); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.tbl th, table.tbl td { padding: 8px 10px; border-bottom: 1px solid var(--s-line); text-align: left; vertical-align: top; }
+table.tbl th { background: var(--s-soft); font-size: 11.5px; font-weight: 600; color: var(--s-sub); white-space: nowrap; }
+table.tbl tr:last-child td { border-bottom: 0; }
+table.tbl .num { text-align: right; white-space: nowrap; }
+.bar-t { height: 4px; background: var(--s-line); border-radius: 99px; overflow: hidden; margin-top: 4px; min-width: 60px; }
+.bar-t > i { display: block; height: 100%; background: var(--s-accent); border-radius: 99px; }
+.cell-in { width: 54px; padding: 2px 6px; border: 1px solid var(--s-line); border-radius: 6px; background: var(--s-card); text-align: right; font-size: 12px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: var(--s-ink); color: var(--s-card);
+  padding: 8px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 500;
+  z-index: 99; pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 700px) {
+  .cat-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .poster-layout, .video-layout, .mock-split { grid-template-columns: 1fr; }
+  .phone-frame { max-width: 260px; margin: 0 auto; }
+  .slide-stage { aspect-ratio: auto; min-height: 290px; padding: 18px; }
+  .slide-cards, .slide-cards.c4 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .cmd-actions { width: 100%; }
+  .cmd-actions .btn { flex: 1; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+  .slide-cards.c2 { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<script>if (window.self === window.top) document.documentElement.classList.add('standalone');</script>
+<div id="app"></div>
+<script>
+window.DATA = (function () {
+  const module = { exports: {} };
+// 营销宣发工作台 · 数据底座：全案主线 / 平面·视频·直播·达人专项流程 / 平台作战卡 / 达人细则 / 22 套 Brief 与文案模板 / ROI 投产比模型
+// offset = 相对首发日 T0 的天数（负数 = 首发前）
+
+const BRIEF_FIELDS = [
+  { key: 'name', label: '产品名称', type: 'input', ph: '例如：轻云 Pro 主动降噪耳机' },
+  { key: 'brand', label: '品牌名', type: 'input', ph: '例如：云舒' },
+  { key: 't0', label: '首发日 T0', type: 'date', ph: '选择首发日期' },
+  { key: 'audience', label: '目标人群画像', type: 'input', ph: '年龄/性别/职业/城市/消费习惯，如：22-35岁一二线通勤白领与学生' },
+  { key: 'painpoint', label: '用户核心痛点', type: 'textarea', ph: '具体场景下的强痛点，如：早高峰地铁轰鸣吵得听不清播客、戴久了耳朵胀痛' },
+  { key: 'positioning', label: '一句话定位', type: 'input', ph: '品类 + 差异化价值，如：通勤路上的无感降噪口袋' },
+  { key: 'sp1', label: '核心卖点 1（主钩子）', type: 'input', ph: '最适合前 3 秒/首图打出的卖点，如：-48dB 深度主动降噪' },
+  { key: 'sp2', label: '核心卖点 2（次卖点）', type: 'input', ph: '如：单耳仅 4.1g，云感佩戴 6 小时不胀耳' },
+  { key: 'sp3', label: '核心卖点 3（辅助卖点）', type: 'input', ph: '如：总续航 42 小时，充 10 分钟听 3 小时' },
+  { key: 'evidence', label: '核心证据 / 背书', type: 'textarea', ph: '权威检测报告、专利号、实验室实测数据、获奖认证、拆机对比……' },
+  { key: 'price', label: '价格体系（日常价 / 首发价）', type: 'input', ph: '例如：日常价 369 元，首发到手价 299 元' },
+  { key: 'promo', label: '首发促销机制与福利', type: 'textarea', ph: '例如：前 1000 名立减 70 + 赠定制保护套 + 30 天免费试听 + 1 年换新' },
+  { key: 'visual_tone', label: '视觉调性与色彩风格', type: 'input', ph: '供平面/视频参考，如：极简高级感、低饱和冷灰+活力橙点缀、自然光实拍' },
+  { key: 'hashtag', label: '主推话题词与核心搜索词', type: 'input', ph: '例如：#轻云降噪耳机 #通勤降噪神器 #平价降噪耳机推荐' },
+  { key: 'landing', label: '主转化阵地与承接路径', type: 'input', ph: '例如：天猫旗舰店 + 抖音小店（小红书引导回搜天猫，抖音直接挂车）' },
+  { key: 'competitor', label: '主要对标竞品与差异点', type: 'input', ph: '供内部与达人参考（不出镜），如：对标 X 品牌 599 元款，降噪持平但轻 30%' },
+  { key: 'kol_plan', label: '达人投放结构与数量', type: 'input', ph: '例如：头部 2 位 + 腰部 12 位 + 尾部 KOC 40 位 + 素人 100 位' },
+  { key: 'goal', label: '首发周期销量 / GMV 目标', type: 'input', ph: '例如：首发 30 天 GMV 100 万 / 90 天 300 万' },
+  { key: 'budget', label: '宣发总预算', type: 'input', ph: '例如：30 万元（含制作费、达人费、投流费）' },
+  { key: 'target_roi', label: '预计宣发投产比（ROI）目标', type: 'input', ph: '例如：全案综合 ROI ≥ 2.5，抖音千川/直播直投 ROI ≥ 3.2' },
+  { key: 'forbid', label: '合规禁区与审核红线', type: 'textarea', ph: '广告法极限词（最/第一/顶级）、功效夸大、禁止提竞品名、必须标数据来源……' }
+];
+
+const BRIEF_LABEL = {};
+BRIEF_FIELDS.forEach((f) => { BRIEF_LABEL[f.key] = f.label; });
+
+// ---------------------------------------------------------------- 全案营销推广主线（7 阶段）
+const STAGES = [
+  {
+    id: 's1', name: '策略定盘与预算 ROI', short: '策略定盘', range: 'T-60 至 T-45',
+    desc: '研发交付后第一步：锁定目标人群、核心卖点、平台主次、归因路径与预算 ROI 模型，避免盲目烧钱。',
+    tasks: [
+      { title: '完善产品营销信息卡（含卖点/机制/调性/禁区）', deliverable: '产品营销信息卡', offset: -60, owner: '产品策划', criteria: '21 项关键信息与研发、销售对齐无歧义', brief: true },
+      { title: '竞品近 90 天社媒营销拆解（小红书/抖音/微博）', deliverable: '竞品营销拆解表', offset: -57, owner: '产品策划', criteria: '拆清 3 个对手的爆文选题、投放结构、主力达人类型与差评痛点' },
+      { title: '制定宣发预算拆解与保本/目标投产比（ROI）模型', deliverable: '预算与 ROI 测算表', offset: -54, owner: '策划 / 投放', criteria: '明确毛利率、保本 ROI、各平台预算占比与制作费红线（≤15%）', roi: true },
+      { title: '明确平台矩阵角色与转化归因追踪方案', deliverable: '平台分工与归因表', offset: -52, owner: '产品策划', criteria: '定清种草平台与收割阵地，配齐 UTM/专属券码/回搜监测词' },
+      { title: '输出广告法与平台审核红线清单', deliverable: '合规红线清单', offset: -50, owner: '策划 / 法务', criteria: '覆盖小红书/抖音/微博/电商审核禁词、数据角标与资质要求' },
+      { title: '输出《全案整合营销推广方案》，三方确认签字', deliverable: '整合营销推广方案', offset: -46, owner: '产品策划', criteria: '研发确认卖点无夸大、销售确认价盘库存、老板批准预算与 ROI', tpl: 'plan' }
+    ]
+  },
+  {
+    id: 's2', name: '平面视觉与图文资产', short: '平面视觉', range: 'T-45 至 T-28',
+    desc: '先定视觉锤再铺内容：完成摄影、KV、电商主图详情页及各平台高点击封面模板。',
+    tasks: [
+      { title: '提炼核心卖点 FAB 与各平台沟通词库', deliverable: '卖点 FAB 与词库表', offset: -45, owner: '产品策划', criteria: '3 个卖点均配齐痛点翻译、场景好处与硬核证据', tpl: 'fab' },
+      { title: '输出《平面类视觉设计 Brief》与物料尺寸总表', deliverable: '平面设计 Brief', offset: -43, owner: '产品策划', criteria: '含 KV/主图/详情/红书/微博/直播贴片/线下尺寸及交稿排期', tpl: 'brief_graphic' },
+      { title: '产品静物精修图 + 场景大片拍摄与选片', deliverable: '精修图片素材库', offset: -39, owner: '摄影 / 策划', criteria: '色准与实物一致，含白底/微距/对比/场景/手持 5 类构图' },
+      { title: '品牌 KV 主视觉与电商 5 张主图（首图 3 版测点击）', deliverable: 'KV + 电商主图', offset: -35, owner: '视觉设计', criteria: '首图在手机缩略图下 1 秒看清产品与核心利益点' },
+      { title: '电商详情页 10 屏设计与卖点逻辑审校', deliverable: '详情页成稿', offset: -32, owner: '设计 / 策划', criteria: '首屏 3 秒讲清「是什么/解决什么/凭什么信」，无违禁词', tpl: 'detail' },
+      { title: '社媒平面套图（小红书封面模板/微博九宫格/倒计时海报）', deliverable: '社媒平面物料包', offset: -29, owner: '视觉设计', criteria: '适配 3:4、9:16、16:9、1:1，关键文字避开平台 UI 遮挡区', tpl: 'countdown' },
+      { title: '平面资产合规终审与统一命名入库', deliverable: '标准化平面素材库', offset: -28, owner: '产品策划', criteria: '按「平台_用途_尺寸_版本」归档，同步给投放与达人团队' }
+    ]
+  },
+  {
+    id: 's3', name: '视频内容与信息流素材', short: '视频素材', range: 'T-40 至 T-20',
+    desc: '视频是短视频平台与投流的核心弹药：主片立调性，拆条做赛马，用数据筛选爆款素材。',
+    tasks: [
+      { title: '输出《视频类拍摄制作 Brief》与分镜脚本', deliverable: '视频拍摄 Brief', offset: -40, owner: '产品策划', criteria: '覆盖品牌主片 + 痛点实测短片 + 信息流投流素材，精确到秒', tpl: 'brief_video' },
+      { title: '打磨抖音 30 秒爆款脚本（备足 5 套前 3 秒黄金钩子）', deliverable: '多钩子短视频脚本', offset: -37, owner: '编导 / 策划', criteria: '痛点/反常识/对比实验/价格利益/场景共鸣 5 个方向各备 1 版', tpl: 'douyin' },
+      { title: '演员、场地、实拍样机与对比实验道具筹备', deliverable: '拍摄筹备确认单', offset: -34, owner: '制片 / 策划', criteria: '实验演示效果提前实测稳定可复现，样机外观无划痕瑕疵' },
+      { title: '现场跟拍与双画幅素材验收（9:16 竖屏 + 16:9 横屏）', deliverable: '验收通过原片', offset: -30, owner: '导演 / 策划', criteria: '产品特写清晰、口播收音干净、预留上下安全区防字幕遮挡' },
+      { title: '粗剪控节奏 → 精剪包装（花字/音效/BGM 版权/合规）', deliverable: '首批视频成片', offset: -26, owner: '剪辑 / 策划', criteria: '前 3 秒有强视觉/听觉刺激，数据宣称均带合规角标' },
+      { title: '信息流拆条裂变（1 条主片拆 5-8 条测试变体）', deliverable: '信息流测品素材包', offset: -23, owner: '剪辑 / 投手', criteria: '排列组合不同前 3 秒开头、卖点顺序与结尾行动号召' },
+      { title: '小预算赛马测片（千川/聚光/薯条 500-2000 元/组）', deliverable: '素材赛马数据报告', offset: -20, owner: '投手 / 策划', criteria: '跑出 3s 完播率、CTR、CPC 达标的 Top3 潜力素材，淘汰尾部' }
+    ]
+  },
+  {
+    id: 's4', name: '达人合作建联与排期', short: '达人合作', range: 'T-35 至 T-10',
+    desc: '达人投放决定种草声量与转化效率：严筛排雷、锁死授权与保量条款、严审脚本成片。',
+    tasks: [
+      { title: '制定达人金字塔投放计划与单价红线', deliverable: '达人分层预算表', offset: -35, owner: '媒介 / 策划', criteria: '按头部/腰部/尾部/素人分预算，明确各层级 CPM/CPE 上限', tpl: 'kol' },
+      { title: '批量建联、数据排雷与候选名单定筛', deliverable: '初筛通过达人库', offset: -31, owner: '媒介', criteria: '核验近 30 天自然流、赞藏比、商单占比与粉丝画像，淘汰水号', tpl: 'kol_outreach' },
+      { title: '商务议价与合作细则签约（排他/授权/保量/结算）', deliverable: '达人签约明细表', offset: -27, owner: '媒介 / 法务', criteria: '写明素材二次投流授权 3-6 个月、不删帖、置顶/挂车及补量条款' },
+      { title: '统一寄样 + 按平台下发定制 Brief（红书/抖音/微博）', deliverable: '寄样追踪 + 分平台 Brief', offset: -24, owner: '媒介 / 策划', criteria: '签收 24h 内确认产品完好，1v1 对齐卖点避免同质化念稿', tpl: 'brief_xhs' },
+      { title: '达人脚本/大纲初审（核心卖点 + 真实感 + 合规）', deliverable: '初审定稿脚本', offset: -18, owner: '产品策划', criteria: '必含 ≥2 个核心卖点、无违禁词、植入自然有互动引导' },
+      { title: '达人成片/成图终审与修改验收', deliverable: '终审通过物料', offset: -13, owner: '产品策划', criteria: '产品露出清晰、品牌型号零错字、引导路径与组件测试无误' },
+      { title: '锁定分波次发布排期日历（铺垫 → 集中爆破 → 续热）', deliverable: '达人上线总排期表', offset: -10, owner: '媒介 / 策划', criteria: '错峰排期不扎堆，明确每篇上线后的投流加热与评赞维护责任人' }
+    ]
+  },
+  {
+    id: 's5', name: '多平台预热与种草蓄水', short: '平台预热', range: 'T-21 至 T-1',
+    desc: '小红书卡搜索、抖音蓄 A3、微博造声量、电商与私域备好承接，全渠道向 T0 蓄能。',
+    tasks: [
+      { title: '小红书首批 KOC/腰部种草上线 + 搜索关键词卡位', deliverable: '小红书首批种草矩阵', offset: -21, owner: '社媒运营', criteria: '覆盖痛点词/品类词/品牌词，同步维护评论区置顶与蓝词', tpl: 'xhs' },
+      { title: '抖音星图种草 + 官号日更 + A3 人群包蓄水', deliverable: '抖音预热内容矩阵', offset: -18, owner: '抖音运营', criteria: '挂小蓝词/吸顶词，千川加热高完播素材积累高意向人群', tpl: 'brief_douyin' },
+      { title: '微博话题预热：官微悬念 + 话题主持人 + 大 V 转发抽奖', deliverable: '微博话题与转发矩阵', offset: -14, owner: '微博/公关', criteria: '话题导语置顶装修完成，大 V 错峰转发引爆讨论与预约', tpl: 'brief_weibo' },
+      { title: '电商承接与私域预热就绪（预约加购/社群福利/FAQ）', deliverable: '承接页与私域预热', offset: -10, owner: '电商 / 私域', criteria: '优惠券/赠品配置无叠加漏洞，客服熟练掌握 10 大异议话术', tpl: 'private' },
+      { title: 'T-7 至 T-1 全渠道倒计时共振与精准投流加热', deliverable: '倒计时预热执行', offset: -7, owner: '全体运营', criteria: '全平台同步释放倒计时海报、直播预约短片与限时福利剧透', tpl: 'weibo_post' },
+      { title: 'T-3 全平台链接、组件、库存、审稿与舆情预案总联调', deliverable: '上线前联调验收单', offset: -3, owner: '产品策划', criteria: '逐条验证跳转链接、券码归因、客服排班与危机响应流程', tpl: 'faq' }
+    ]
+  },
+  {
+    id: 's6', name: '首发引爆与直播冲量', short: '首发直播', range: 'T0 至 T+7',
+    desc: '把前期种草蓄水集中变现：多平台官宣共振 + 首发直播大场 + 高光切片二次放量。',
+    tasks: [
+      { title: '输出《直播专场执行 Brief》：货盘排品 + 机制 + 投流信号', deliverable: '直播执行 Brief', offset: -7, owner: '直播运营 / 策划', criteria: '引流/主推/利润款结构清晰，锚定价格与每 15 分钟过品节奏', tpl: 'brief_live' },
+      { title: 'T-1 直播间场景搭建、贴片核对与全员带妆彩排', deliverable: '彩排验收记录', offset: -1, owner: '直播团队', criteria: '主播/助播/场控/投手协同走通 2 轮，应急预案明确', tpl: 'live' },
+      { title: 'T0 首发引爆：全平台官宣 + 头部达人齐发 + 微博冲话题', deliverable: '首发日全网声量', offset: 0, owner: '产品策划', criteria: '10:00 前全平台官宣物料准时上线，头部内容集中承接搜索' },
+      { title: 'T0 首发大场直播执行与千川实时投流放量', deliverable: '首发直播战绩', offset: 0, owner: '直播 / 投手', criteria: '每 15 分钟盯停留/GPM/ROI，承接稳定时及时拉高投流预算' },
+      { title: '直播高光切片 2 小时内快剪上线并挂车投流', deliverable: '直播切片投流素材', offset: 1, owner: '剪辑 / 投手', criteria: '截取成交峰值与实测高光片段，承接首发余热流量' },
+      { title: 'T+1 首日战报发布 + 评论区口碑引导 + 售后快速闭环', deliverable: '首日快报与战报图', offset: 1, owner: '策划 / 客服', criteria: '汇总各平台花费/GMV/ROI，物流与差评 2 小时内响应' },
+      { title: 'T+3 收集首批真实晒单反哺小红书、详情页与问大家', deliverable: '真实口碑素材库', offset: 3, owner: '运营 / 电商', criteria: '沉淀 ≥20 条带图真实好评，优化问大家高频顾虑回答' }
+    ]
+  },
+  {
+    id: 's7', name: '投流放量与投产比复盘', short: '放量复盘', range: 'T+7 至 T+90',
+    desc: '只给验证过 ROI 的素材和渠道加预算，沉淀红黑榜与可复用打法，拉升长尾复购。',
+    tasks: [
+      { title: 'T+7 首周全渠道漏斗与 ROI 复盘（关停亏损计划）', deliverable: '首周营销复盘报告', offset: 7, owner: '策划 / 投手', criteria: '砍掉 ROI 低于保本线且无外溢的计划，预算向 Top20% 素材倾斜', tpl: 'review' },
+      { title: '达人 7 日数据结案、ROI 核算与复投白名单建库', deliverable: '达人结案红黑榜', offset: 10, owner: '媒介 / 策划', criteria: '核算每位达人实际 CPM/CPE/ROI，不达标按合同触发补量' },
+      { title: '第二波内容接棒：深度对比测评 / 真实用户故事 / 场景衍生', deliverable: '第二波内容排期', offset: 14, owner: '产品策划', criteria: '针对首周差评与高频疑问定向出内容，拉升转化率' },
+      { title: '站内搜索收割优化 + 老客复购与私域裂变活动', deliverable: '复购与裂变方案', offset: 30, owner: '电商 / 私域', criteria: '老客专属复购券上线，邀请晒单返现持续产出口碑内容' },
+      { title: '月度 / 首发周期投产比（ROI）总复盘与方法论沉淀', deliverable: '宣发 ROI 结案报告', offset: 45, owner: '产品策划', criteria: '对比预计 ROI vs 实际 ROI，输出 3 条下一款新品复用铁律', tpl: 'roi_report' }
+    ]
+  }
+];
+
+STAGES.forEach((st, si) => {
+  st.index = si + 1;
+  st.tasks.forEach((t, i) => { t.id = st.id + '-' + i; });
+});
+
+// ---------------------------------------------------------------- 四大极细专项推广流程（平面 / 视频 / 直播 / 达人）
+const SPECIAL_FLOWS = {
+  graphic: {
+    name: '平面类推广流程',
+    subtitle: 'KV 主视觉 · 电商主图详情 · 小红书/微博图文 · 直播贴片 · 线下印刷',
+    summary: '平面物料决定用户第一眼点击率（CTR）和详情页转化率（CVR）。先出 Brief 定信息层级，再拍再修，最后按平台安全区适配并小预算测图。',
+    phases: [
+      {
+        id: 'gp1', name: '一、需求定调与拍摄筹备',
+        steps: [
+          { title: '明确视觉策略与情绪板（Moodboard）', owner: '产品策划', deliverable: '视觉调性参考板', criteria: '收集 6-10 张构图/光影/色调参考图，定清主色、辅色与禁用视觉元素' },
+          { title: '输出《平面类视觉设计 Brief》与全尺寸清单', owner: '产品策划', deliverable: '平面设计 Brief', criteria: '写清每张图的用途、尺寸、主副标题、必露卖点、交稿时间与合规红线', tpl: 'brief_graphic' },
+          { title: '产品摄影拍摄执行（静物 + 场景 + 细节）', owner: '摄影 / 策划', deliverable: '毛片选片清单', criteria: '拍齐 5 类镜头：纯白底、微距材质、核心功能演示、真人场景使用、对比道具' },
+          { title: '精修选片与实物色准校准', owner: '修图 / 策划', deliverable: '精修高清原图包', criteria: '产品颜色与实物误差可控，去除灰尘反光，保留真实质感不过度假P' }
+        ]
+      },
+      {
+        id: 'gp2', name: '二、核心视觉与电商转化套图',
+        steps: [
+          { title: '品牌主视觉 KV 定稿（多构图延展基准）', owner: '视觉设计', deliverable: 'KV 源文件（PSD/AI）', criteria: '主标题+核心卖点+产品主体构成清晰视觉中心，横竖版均易延展' },
+          { title: '电商 5 张主图制作（首图必出 3 版测点击）', owner: '视觉设计', deliverable: '电商主图包（800×800 / 3:4）', criteria: '首图备「痛点对比版 / 机制利益版 / 质感大片版」3 版；2-5 张讲核心卖点与背书' },
+          { title: '电商详情页 10 屏结构设计与信息层级审校', owner: '设计 / 策划', deliverable: '详情页切片（宽 750/790px）', criteria: '手机端字体 ≥28px 易读；首屏 3 秒讲清价值；参数表与售后保障无遗漏', tpl: 'detail' }
+        ]
+      },
+      {
+        id: 'gp3', name: '三、社媒平台与直播平面物料',
+        steps: [
+          { title: '小红书高点击封面与多图模板（3:4 竖版）', owner: '设计 / 运营', deliverable: '小红书图文模板包', criteria: '首图 1242×1660px，大字标题醒目、痛点/对比直观；内页配干货测评卡与参数图' },
+          { title: '微博宣发平面套图（九宫格 / 话题头图 / 一图流长图）', owner: '视觉设计', deliverable: '微博视觉物料包', criteria: '话题页头图 1920×600px；九宫格兼顾单图清晰与拼图美感；一图流适合转发收藏' },
+          { title: '倒计时海报、战报海报与直播间视觉贴片', owner: '视觉设计', deliverable: '倒计时/直播视觉包', criteria: 'T-7/T-3/T-1/T0 倒计时成套；直播背景与利益点贴片避开评论区与购物车遮挡', tpl: 'countdown' }
+        ]
+      },
+      {
+        id: 'gp4', name: '四、线下规范、合规终审与 A/B 测图',
+        steps: [
+          { title: '线下印刷物料适配（易拉宝/海报/陈列价签/折页）', owner: '视觉设计', deliverable: '印刷 PDF 文件', criteria: 'CMYK 色彩模式、分辨率 ≥300dpi、四边留 3mm 出血、文字转曲后打样确认' },
+          { title: '广告法终审、规范归档与首图 A/B 测点击率', owner: '策划 / 投手', deliverable: '平面素材库 + 测图结论', criteria: '去除极限词并补全数据来源小字；小预算跑 3 版首图，保留 CTR 最高版本放量' }
+        ]
+      }
+    ]
+  },
+  video: {
+    name: '视频类推广流程',
+    subtitle: '品牌宣传片 TVC · 抖音/小红书种草短片 · 痛点实测 · 信息流投流拆条',
+    summary: '短视频推广的核心是「前 3 秒留人 + 可视化实测证明 + 拆条赛马」。绝不把预算押在单条视频上，用 1 条主拍裂变出多条测试素材，让数据决定给谁加投。',
+    phases: [
+      {
+        id: 'vp1', name: '一、视频矩阵与脚本钩子设计',
+        steps: [
+          { title: '规划视频素材矩阵（立调性 + 强种草 + 跑投流）', owner: '产品策划', deliverable: '视频矩阵规划表', criteria: '标配：1 条品牌宣传片（60s）+ 3-5 条痛点实测（30s）+ 10 条信息流短片（15-25s）' },
+          { title: '打磨「黄金前 3 秒」钩子方案（至少 5 套开头）', owner: '编导 / 策划', deliverable: '前 3 秒钩子脚本库', criteria: '覆盖强痛点吐槽、反常识悬念、暴力实测对比、价格震撼、人群点名 5 类钩子', tpl: 'douyin' },
+          { title: '输出《视频类拍摄制作 Brief》与逐秒分镜表', owner: '产品策划', deliverable: '视频拍摄 Brief + 分镜表', criteria: '逐镜写明时长、景别、画面动作、口播台词、重点花字、音效与所需道具', tpl: 'brief_video' }
+        ]
+      },
+      {
+        id: 'vp2', name: '二、筹备试拍与现场验收',
+        steps: [
+          { title: '演员选角、场地置景与对比实验道具试拍', owner: '制片 / 策划', deliverable: '试拍确认视频', criteria: '演员气质贴合目标人群；功能演示/对比实验提前实测一次，确保镜头直观有冲击力' },
+          { title: '现场拍摄与双画幅/收音/细节素材验收', owner: '导演 / 策划', deliverable: '拍摄验收单', criteria: '竖屏 9:16 主拍（兼顾横屏安全区）；补拍足量产品 4K 特写空镜供后期拆条；人声无底噪' }
+        ]
+      },
+      {
+        id: 'vp3', name: '三、剪辑包装、合规审核与拆条裂变',
+        steps: [
+          { title: '粗剪审核：卡死前 3 秒节奏与卖点完整度', owner: '剪辑 / 策划', deliverable: '粗剪确认版', criteria: '删掉一切拖沓铺垫，10 秒内必须见产品，20 秒内必须有可视化证明' },
+          { title: '精剪包装：花字安全区、音效卡点、调色与正版 BGM', owner: '剪辑师', deliverable: '精剪成片', criteria: '花字放在屏幕中下部安全区（避开抖音右侧图标与底部文案）；BGM 有商用授权' },
+          { title: '广告法与平台审核红线终审', owner: '产品策划', deliverable: '合规审片记录', criteria: '口播/字幕无极限词与违规功效宣称；实验数据标明测试条件；无竞品可识别 Logo' },
+          { title: '信息流「裂变拆条」扩充测试素材库', owner: '剪辑 / 投手', deliverable: '5-8 条测试变体', criteria: '保留高转化中段，替换 5 个前 3 秒开头 + 2 个结尾 CTA/价格贴片，低成本出多条素材' }
+        ]
+      },
+      {
+        id: 'vp4', name: '四、多平台规格输出、赛马测试与迭代',
+        steps: [
+          { title: '多平台成片规格导出与高点击封面帧制作', owner: '剪辑 / 设计', deliverable: '全平台分发成片包', criteria: '抖音 1080×1920 60fps；小红书配 3:4 封面图；电商主图视频 15s 静音可读；微博双画幅' },
+          { title: '小预算赛马测试（筛选高 CTR / 高完播素材）', owner: '投手', deliverable: '视频赛马数据表', criteria: '单条测试 300-1000 元，看 3s 完播（≥40%）、CTR（≥3%）、转化成本决定去留' },
+          { title: '爆款放量与衰减前 48 小时新素材接棒', owner: '投手 / 剪辑', deliverable: '周度素材迭代计划', criteria: '单条信息流素材衰退周期约 3-7 天，消耗下滑前立即上新钩子变体续命' }
+        ]
+      }
+    ]
+  },
+  live: {
+    name: '直播类推广流程',
+    subtitle: '品牌自播首发大场 · 日常自播 · 达人专场/混播 · 短直联动投流',
+    summary: '直播是流量收割的临门一脚：播前拼货盘机制与预约蓄水，播中拼每 15 分钟过品节奏与投流协同，播后拼高光切片二次变现与复盘迭代。',
+    phases: [
+      {
+        id: 'lp1', name: '一、播前策略、货盘与机制锁死（T-14 至 T-3）',
+        steps: [
+          { title: '明确场次目标与 GMV 公式拆解', owner: '直播运营 / 策划', deliverable: '直播目标拆解表', criteria: '拆清 目标GMV = 曝光 × 进入率 × 转化率 × 客单价，确定付费流与自然流目标占比' },
+          { title: '货盘排品结构与全渠道价盘对齐', owner: '策划 / 运营', deliverable: '直播排品机制表', criteria: '引流福利款 10% + 主推爆款 60% + 利润组合款 20% + 赠品 10%；严守全网价盘底线' },
+          { title: '输出《直播专场执行 Brief》与逐字话术脚本', owner: '产品策划', deliverable: '直播执行 Brief + 话术', criteria: '写清开场留人、痛点演示、价值对比、价格锚点、憋单逼单与售后兜底全话术', tpl: 'brief_live' },
+          { title: '直播间场景搭建、灯光色准与视觉贴片配置', owner: '运营 / 设计', deliverable: '直播间画面验收', criteria: '手机端预览画面干净通透、产品不偏色；顶部/底部贴片核心利益点一眼看清' },
+          { title: '播前短视频引流预热与预约蓄水（T-3 至 T-1）', owner: '短视频 / 投手', deliverable: '直播预热视频 + 预约计划', criteria: '发 3-5 条直播福利剧透短片挂预约组件；私域社群/企微/短信同步提醒预约' }
+        ]
+      },
+      {
+        id: 'lp2', name: '二、全员彩排与上线前核验（T-1）',
+        steps: [
+          { title: '主播/助播/场控/运营/投手 5 方带妆联排', owner: '直播负责人', deliverable: '彩排问题清单', criteria: '完整走通起号+主推过品+逼单节奏；核对违禁词替代话术；检查手卡与道具摆放', tpl: 'live' },
+          { title: '挂车链接、库存、优惠券与赠品规则压测', owner: '场控 / 运营', deliverable: '后台配置检查单', criteria: '模拟下单测试券叠加逻辑，防止算错价破产或库存超卖；准备 2 条备用商品链' }
+        ]
+      },
+      {
+        id: 'lp3', name: '三、播中执行、实时盯盘与投流协同（T0）',
+        steps: [
+          { title: '开播前 30 分钟起号拉停留（撬动自然流）', owner: '主播 / 场控', deliverable: '起号数据达标', criteria: '用高感知福利/福袋/互动问答拉高停留（≥60s）与互动率，快速打精准标签' },
+          { title: '每 15 分钟循环过品与憋单逼单 SOP', owner: '主播 / 助播', deliverable: '节奏把控表', criteria: '每轮完整走「痛点→现场演示→对比背书→放福利价→倒计时催单」；场控同步控评答疑' },
+          { title: '每 15 分钟实时盯盘与千川投流协同放量', owner: '投手 / 运营', deliverable: '播中盯盘记录', criteria: '盯进入率、停留、转粉、GPM、投流 ROI；自然流起势且承接稳时立即加预算放大' },
+          { title: '播中突发状况应急响应', owner: '直播负责人', deliverable: '应急处置记录', criteria: '流速掉→切福利品拉互动；链接挂→1分钟切备用链；刷恶评→拉黑并用正向体验覆盖' }
+        ]
+      },
+      {
+        id: 'lp4', name: '四、播后高光切片与 24 小时复盘（T+1）',
+        steps: [
+          { title: '播后 2 小时内快剪直播高光切片挂车投流', owner: '剪辑 / 投手', deliverable: '3-5 条直播切片', criteria: '截取成交最高峰与核心实测演示片段，立即投放信息流承接二次转化' },
+          { title: '24 小时全链路复盘（流量结构 / 流失节点 / 话术优化）', owner: '直播运营 / 策划', deliverable: '直播复盘报告', criteria: '对比计划 ROI vs 实际 ROI，找出掉人最多的时间点，输出下场 3 条具体改动' }
+        ]
+      }
+    ]
+  },
+  kol: {
+    name: '达人合作全流程',
+    subtitle: '分层配比 · 筛选排雷 · 商务协议细则 · Brief 审稿 · 投流加热 · 结案红黑榜',
+    summary: '达人合作最容易踩的坑是「选到水号、内容念稿太硬、忘记要投流授权、发完不管评论区」。把这 12 步跑死，种草效率至少翻倍。',
+    phases: [
+      {
+        id: 'kp1', name: '一、分层规划、建联与排雷（T-35 至 T-28）',
+        steps: [
+          { title: '制定达人金字塔分层与预算配比', owner: '策划 / 媒介', deliverable: '达人分层投放表', criteria: '头部 20-30% 背书破圈 / 腰部 40% 中坚转化 / 尾部 KOC 25% 铺量卡搜索 / 素人 5-10% 造氛围', tpl: 'kol' },
+          { title: '多渠道批量建联与 1:5 冗余建库', owner: '媒介', deliverable: '候选达人初选池', criteria: '通过蒲公英/星图/微任务/MCN/私信建联，按实际投放量的 3-5 倍建候选池', tpl: 'kol_outreach' },
+          { title: '达人数据深度排雷（杜绝刷量水号）', owner: '媒介 / 策划', deliverable: '排雷通过名单', criteria: '核查近 30 天自然流阅读中位数、赞藏比、商单占比 ≤30%、粉丝画像匹配度与评论区真实性' }
+        ]
+      },
+      {
+        id: 'kp2', name: '二、商务议价与合作细则签约（T-27 至 T-24）',
+        steps: [
+          { title: '按 CPM/CPE 基准议价并争取增值权益', owner: '媒介', deliverable: '议价确认表', criteria: '核算预估 CPM/CPE 在目标红线内；争取置顶评论、挂车/小蓝词、多平台同步分发等权益' },
+          { title: '签署合作协议并锁死 6 大核心条款', owner: '媒介 / 法务', deliverable: '签约合同/确认函', criteria: '明确：排他期 15-30 天、肖像与素材二次投流授权 3-6 月、保留不删帖、保量补量、违约扣款与结算节点' },
+          { title: '精准寄样与签收确认', owner: '媒介', deliverable: '寄样物流追踪表', criteria: '随箱放《核心卖点卡片+使用指南》；签收 24h 内回访确认无破损并约定体验反馈时间' }
+        ]
+      },
+      {
+        id: 'kp3', name: '三、Brief 宣贯、初审与终审（T-24 至 T-12）',
+        steps: [
+          { title: '按平台下发专属 Brief 并 1v1 沟通方向', owner: '产品策划', deliverable: '定制化达人 Brief', criteria: '小红书/抖音/微博分模板下发，给每位达人定差异化切入角度，避免全网千篇一律', tpl: 'brief_xhs' },
+          { title: '脚本/图文大纲初审（把控真实感与合规）', owner: '产品策划', deliverable: '初审定稿记录', criteria: '核心卖点 ≥2 个且表述准确；痛点贴合达人原风格；无违禁词；埋好评论区互动钩子' },
+          { title: '成片/成图终审（最多 2 轮修改）', owner: '产品策划', deliverable: '终审上线准许', criteria: '产品外观清晰露出 ≥3 秒、品牌名型号零错字、字幕音效合规、预约/购买引导无误' }
+        ]
+      },
+      {
+        id: 'kp4', name: '四、卡点上线、投流放大与结案复盘（T-10 至 T+14）',
+        steps: [
+          { title: '排期卡点发布与上线 15 分钟内巡检', owner: '媒介 / 运营', deliverable: '上线巡检清单', criteria: '核对发布时间、#话题词、@官号、组件/挂车/小蓝词与置顶评论是否生效' },
+          { title: '评论区神评维护 + 爆文及时投流加热', owner: '运营 / 投手', deliverable: '投流加热记录', criteria: '上线 1h 内做自然问答互动；2-6h 跑出高互动率内容立即用聚光/千川/粉条放大' },
+          { title: '24h/72h/7d 数据回收与 ROI 红黑榜结案', owner: '媒介 / 策划', deliverable: '达人结案复盘表', criteria: '核算每位达人实际曝光/互动/点击/回搜/GMV 与 ROI；优质达人入复投白名单，未达标按约补量' }
+        ]
+      }
+    ]
+  }
+};
+
+// ---------------------------------------------------------------- 平台作战卡 & 达人合作细则 & 线下打通
+const CHANNELS = {
+  online: [
+    {
+      id: 'xhs', name: '小红书', role: '核心种草 · 搜索卡位 · 高净值拉新',
+      goal: '打透「精准痛点人群种草 + 搜索词占坑」，用 KFS 模型（KOL/KOC 内容 + Feeds 信息流 + Search 搜索竞价）持续沉淀口碑并向电商外溢回搜。',
+      metrics: '参考基准：自然流首图 CTR ≥ 8%-12% · 互动率 ≥ 3%-5% · 收藏率 ≥ 2% · 蒲公英/聚光 CPE 3-15 元 · 品牌搜索指数环比提升',
+      materials: [
+        '关键词矩阵表（核心品类词 / 场景痛点词 / 竞品拦截词 / 品牌词）',
+        '分层笔记规划：痛点共鸣型 + 实测对比型 + 干货攻略型 + 开箱晒单型',
+        '达人合作排期（蒲公英报备 30% 保投流 + 优质 KOC 70% 铺搜索）',
+        '3:4 竖版高点击封面规范与自查清单',
+        '评论区置顶引导话术、蓝词/搜索词维护清单与反黑应对库',
+        '聚光（信息流+搜索）与薯条小预算加热测试方案'
+      ],
+      sop: [
+        'T-30 建好关键词库与品牌企业号，发首批 3-5 篇高质感官方/素人测试笔记摸清点击率',
+        'T-25 批量寄样并下发《小红书达人 Brief》，约定报备与非报备配比及差异化切入角度',
+        'T-21 首批 KOC 铺量卡位核心痛点词与品类词，确保用户搜相关词首页有内容可看',
+        'T-14 盯 24h 自然流数据：CTR ≥ 10% 且互动率高的笔记，立即上聚光/薯条放大测试',
+        'T-7 腰部/头部达人集中释出 + 搜索竞价卡位 Top3，评论区埋好「哪里买/型号」自然引导',
+        'T0 起同步引导站内买手/店铺成交及天猫/京东回搜，每日监控品牌词与差评舆情'
+      ],
+      pitfalls: [
+        '严禁硬广式自夸和生硬留微信/外部链接（极易限流判违规），引导用「评论区置顶/蓝词/自然回搜」',
+        '未报备笔记无法直接投聚光放量，计划重点投流的腰头部合作必须走蒲公英报备并签素材授权',
+        '警惕低粉高赞「互赞水号」：重点看近 30 天阅读中位数与真实评论质量，别只看主页爆文'
+      ]
+    },
+    {
+      id: 'douyin', name: '抖音', role: '短视频破圈 · 千川投流 · 直播闭环',
+      goal: '用「强痛点/强演示短视频」快速拉新并蓄水 A3 种草人群，通过星图达人 + 千川信息流赛马 + 自播/达播形成站内成交闭环。',
+      metrics: '参考基准：3s 完播率 ≥ 35%-45% · 整体完播 ≥ 12%-20% · 千川素材 CTR ≥ 2.5%-4% · 直播间 GPM ≥ 800-2000+ · 直投 ROI ≥ 保本线 × 1.2',
+      materials: [
+        '多钩子短视频素材包（1 条主片拆 5 套前 3 秒开头用于千川赛马）',
+        '星图种草达人清单 + 精选联盟纯佣带货达人池',
+        '评论区吸顶词 / 小蓝词与商品锚点配置清单',
+        '品牌自播间货盘、福利机制、贴片视觉与逐字话术脚本',
+        '千川/随心推分阶段投放计划（测素材 → 蓄 A3 → 直播放量）',
+        '直播高光切片快剪与二次挂车投放 SOP'
+      ],
+      sop: [
+        'T-25 完成首批短视频拍摄与拆条，官号日更起号并同步开通精选联盟高佣吸引野生达人',
+        'T-20 启动小预算赛马（300-1000 元/条）筛选 3s 完播率与点击率达标的爆款潜力素材',
+        'T-15 星图垂类达人陆续上线种草短片（挂小蓝词/吸顶词），用云图/千川沉淀 A3 高意向人群',
+        'T-3 发布直播预约预热短视频，跑直播预约计划蓄水首批进场观众',
+        'T0 首发大场自播 + 头部/腰部达播混场，千川按 15 分钟节奏紧盯 GPM 与 ROI 放量',
+        'T+1 将直播高光片段 2 小时内快剪成切片挂车投放，持续 7 天收割长尾并每周迭代新素材'
+      ],
+      pitfalls: [
+        '前 3 秒不抓人等于白拍：切忌慢节奏品牌 Logo 开场，前 3 秒必须给视觉冲突、强痛点或直观结果',
+        '短视频与直播承接脱节：投流素材承诺的赠品/价格必须在直播间贴片与首屏一眼看到，否则秒退拉低权重',
+        '信息流素材衰减极快（通常 3-7 天），必须保持每周至少补充 5-10 条新开头变体'
+      ]
+    },
+    {
+      id: 'weibo', name: '微博', role: '话题造势 · 权威背书 · 事件破圈与舆情阵地',
+      goal: '制造新品上市「大事件感」与公共讨论热度：通过 #话题词# 运营 + 蓝 V/大 V 矩阵转发 + 抽奖裂变破圈，并守好品牌公关舆情门户。',
+      metrics: '参考基准：话题总阅读量 & 讨论量 · 互动成本 CPE 1-5 元 · 大 V 博文转评赞比 · 垂类榜单/热搜上榜 · 正面口碑占比 ≥ 90%',
+      materials: [
+        '核心主话题 + 副话题清单（申请并绑定官微主持人）',
+        '话题页头图、导语、置顶官宣博文与投票/打卡活动配置',
+        '大 V 矩阵名单（垂类评测权威 + 泛娱乐/段子/好物号 + 蓝 V 跨界联动）',
+        '官微悬念预热、T0 官宣九宫格/视频、转发抽奖文案包',
+        '粉丝通 / 粉条精准定向加热计划（定向竞品粉/兴趣人群）',
+        '微博舆情监控关键词清单与负面公关分级回应预案'
+      ],
+      sop: [
+        'T-18 锁定主话题词（短平快、易记忆、带悬念或痛点），官微申请话题主持人并完成页面装修',
+        'T-14 官微发悬念倒计时/盲猜有奖预热，联动 2-3 个互补品牌蓝 V 互动造势',
+        'T-7 下发《微博大 V 宣发 Brief》，提前审定九宫格/视频与转发语，避免文案雷同被折叠',
+        'T0 10:00 官微正式发布首发大片 + 转发抽奖；10:05-12:00 垂类大 V 与破圈大号分两波集中扩散',
+        'T0 下午针对互动最高的 2-3 条大 V 博文追加粉条/粉丝通定向加热，冲垂类话题榜/热搜',
+        'T+1 至 T+7 持续收集晒单翻牌互动，每日 2 次巡查实时广场词条，遇吐槽 2 小时内妥善响应'
+      ],
+      pitfalls: [
+        '微博极其看重「广场净度」：大 V 集中发博前务必先用官微与优质内容占好话题实时广场前排',
+        '严禁所有大 V 同一分钟发一字不差的通稿（会被系统判定营销刷屏限流甚至炸词条）',
+        '带外链/淘宝口令会严重降权，购买链接放评论区置顶或使用官方电商卡片组件'
+      ]
+    },
+    {
+      id: 'wechat', name: '微信生态（视频号 / 公众号 / 企微私域）', role: '深度信任 · 熟人社交转化 · 复购池',
+      goal: '公众号做深度背书与微信搜一搜占位，视频号借社交推荐承接中高端转化，企微社群承接首发预约、老客复购与种子 KOC 孵化。',
+      metrics: '参考基准：公众号打开率 ≥ 3%-8% · 企微加粉通过率 ≥ 45% · 社群首发转化率 ≥ 8%-15% · 老客复购率 ≥ 20%',
+      materials: [
+        '公众号深度新品发布推文（长图/实测故事）与搜一搜关键词',
+        '视频号挂车短视频与首发直播预约海报',
+        '企微活码、自动欢迎语、用户分层标签体系',
+        '社群 7 天预热日历、首发专属券与老带新裂变海报',
+        '售后 1v1 关怀与晒单返现话术'
+      ],
+      sop: [
+        'T-21 搭建企微活码与标签，把小红书/微博/线下留资人群导进「新品首发内测群」',
+        'T-10 公众号发布品牌研发故事或痛点深度测评长文，供全网搜索查证背书',
+        'T-5 社群内剧透首发价与群友专属加赠，发起投票/晒痛点抽奖激活群活跃度',
+        'T0 同步开启公众号新品推文 + 视频号首发直播 + 社群抢先购链接',
+        'T+14 筛选群内高满意用户，邀请写小红书/电商真实晒单并发展为品牌 KOC'
+      ],
+      pitfalls: [
+        '企微群不要一进群就狂发硬广，前 3 天用干货/内测剧透/小红包养活群氛围，T0 再集中收割'
+      ]
+    },
+    {
+      id: 'shop', name: '电商站内（天猫 / 京东 / 抖店 / 小红书店）', role: '全域流量收割 · 最终成交阵地',
+      goal: '承接小红书、抖音、微博全网种草带来的回搜流量，把「被种草的人」高效变成订单，守住高转化率与高好评率。',
+      metrics: '参考基准：手淘/搜索转化率 ≥ 类目均值 1.2 倍 · 站内付费推广（直通车/万相台）ROI ≥ 3.5-5.0 · DSR 评分 ≥ 4.8',
+      materials: [
+        '经过赛马测试的 5 张高点击主图 + 15 秒无声可读主图视频',
+        '10 屏高转化详情页（首屏直击核心痛点与首发机制）',
+        'SKU 定价结构、满减/跨店券、赠品自动关联配置',
+        '品牌专区 / 品牌词与核心痛点词搜索竞价计划',
+        '首批真实晒单规划、「问大家」预设回复与客服快捷短语'
+      ],
+      sop: [
+        'T-28 完成商品上架审核（资质、类目、禁用词全面自查）与详情页装修',
+        'T-14 开放预约/收藏加购，同步开启品牌词保护防竞品截流',
+        'T-7 开启直通车/万相台小额测图测词，确认转化率最高的主图与落地 SKU',
+        'T0 准时切换首发价与福利机制，配合全网宣发放大搜索收割预算',
+        'T+3 重点盯首批签收买家评价与「问大家」，24 小时内跟进解决中差评隐患'
+      ],
+      pitfalls: [
+        '外围小红书/抖音种草声量起来后，若站内没买品牌词保护，流量会被竞品直通车白白截胡！'
+      ]
+    }
+  ],
+  kol: [
+    {
+      id: 'kol_pyramid', name: '达人金字塔分层与预算配比细则', role: '预算分配指南',
+      goal: '避免把钱全砸给 1 个超头赌运气，也避免全是素人没信任背书。用金字塔结构兼顾「声量背书 + 精准转化 + 搜索铺量」。',
+      metrics: '建议配比：头部/超头 20%-30% · 腰部中坚 35%-45% · 尾部 KOC 20%-30% · 素人铺量 5%-10%',
+      materials: [
+        '超头 / 头部（50W+ 粉，占预算 20-30%）：作用是品牌定调、权威背书、冲击热搜与信任破冰；重点看曝光量、品牌声量与背书切片二次使用权',
+        '腰部垂类（5W-50W 粉，占预算 35-45%）：作用是核心种草与直接转化主力；重点看粉丝精准度、CPE、商品点击率、回搜与挂车 ROI',
+        '尾部 KOC（5K-5W 粉，占预算 20-30%）：作用是铺满小红书/抖音搜索首页、覆盖细分场景痛点；重点看内容真实感、收录率与批量跑出自然爆文概率',
+        '素人 / 体验官（5K 粉以下，占预算 5-10% 或置换）：作用是营造全网都在用的从众氛围、占领关键词长尾；控制单篇成本，重数量与晒单真实性',
+        '纯佣带货 / 团长（0 坑位费，高佣金 15%-30%）：适合抖音精选联盟与快团团，无固定前置风险，用高佣与爆款素材撬动增量 GMV'
+      ],
+      sop: [
+        '冷启动新品优先走「先铺 KOC 测出高互动选题 → 再找腰部放大同款选题 → 最后 T0 头部引爆」的逆向安全路径',
+        '同一平台单个达人单笔合作费尽量不超过该平台总预算的 20%，分散踩雷风险'
+      ]
+    },
+    {
+      id: 'kol_screen', name: '达人筛选与数据排雷 10 条硬标准', role: '防踩坑红线',
+      goal: '宁缺毋滥：选对达人成功 70%。签约前必须由媒介和策划双人核查以下 10 项数据，任一红线不达标直接淘汰。',
+      metrics: '核心红线：近 30 天自然流阅读 ≥ 粉丝数 15% · 商单占比 ≤ 30% · 目标人群匹配度 ≥ 65%',
+      materials: [
+        '① 看近 30 天自然流中位数（剔除置顶爆文与投流数据），判断真实基础流量池',
+        '② 看互动结构：小红书赞藏比尽量在 1:0.3–1:1（收藏极低往往是泛娱乐或水赞）',
+        '③ 看评论区真实性：点开近 5 篇评论，若全是「好看/支持/已赞」无具体产品提问，直接判定互赞水号',
+        '④ 看商业内容占比：近 15 篇里软硬广超过 30%-40% 的「纯广告号」粉丝已麻木，转化极差',
+        '⑤ 看历史竞品/同品类表现：查达人发过类似品类的赞评数据，是否曾带火过同类产品',
+        '⑥ 看粉丝画像后台截图（蒲公英/星图/新榜）：核对性别、年龄、一二线城市占比与目标人群重合度',
+        '⑦ 看内容原生风格与调性：画质是否清晰、镜头语言是否自然、口播有没有感染力',
+        '⑧ 看配合度与档期响应：建联回复拖沓、拒绝改稿、不给看后台数据截图的一律慎选',
+        '⑨ 看账号健康度与违规史：近期有无断更、限流、违规处罚或负面翻车争议',
+        '⑩ 算预估 CPM / CPE：按历史自然流中位数估算，超出预算基准线 30% 以上必须砍价或替换'
+      ],
+      sop: []
+    },
+    {
+      id: 'kol_contract', name: '商务谈判与合作细则签约条款清单', role: '合同与权益保障',
+      goal: '口头承诺不算数！下单或签约前必须在合作确认函/合同里逐条锁死以下权益，避免上线后扯皮。',
+      metrics: '必争 3 大核心权益：信息流二次投流授权 + 排他期 + 不删帖与保量补量条款',
+      materials: [
+        '报价口径明确：含税/不含税、是否含平台服务费（蒲公英 10% / 星图 5%）、报备还是非报备',
+        '竞品排他期：发布前后至少 15-30 天内不得接同品类直接竞品广告（头部争取 60 天）',
+        '素材与肖像权授权：明确品牌方拥有 3-6 个月的信息流投流授权（聚光/千川/粉条）、官号转发及电商详情页截图引用权',
+        '组件与引导权益：明确是否免费挂车/小蓝词/品牌话题/@官号/评论区置顶品牌指定文案',
+        '内容保留期限：承诺至少保留 6-12 个月不删除、不隐藏、不设为仅自己可见，否则退还全款',
+        '修改轮次与节点：约定大纲/脚本初审（24h 内反馈）+ 成片终审（含 2 次免费修改），明确最晚发布日期',
+        '保量 / 补量 / 对赌条款（适用于腰头部）：约定上线 72h 未达保底阅读/播放量时，由达人自费投流补量或按比例扣款',
+        '延期与违约责任：未经同意擅自改词、漏露产品、延期超 24h 或提前泄露机密信息的扣款比例（通常 20%-50%）',
+        '结算与开票节点：建议 30% 定金 + 70% 发布满 7 天且回传完整数据截图、收到合规发票后 15 个工作日内结清（平台担保走官方流程）'
+      ],
+      sop: []
+    },
+    {
+      id: 'kol_qa', name: '达人审稿与上线验收 10 项清单', role: '内容质检 SOP',
+      goal: '审稿不是把达人改成广告机器，而是守住「卖点不偏、画面不丑、合规不踩雷、路径不错」。',
+      metrics: '验收时效：上线后 15 分钟内完成首检 · 24h/72h/7d 三节点回传数据截图',
+      materials: [
+        '① 痛点与场景自然：开头 3 秒/首图贴合达人原生态人设，不生硬背诵说明书',
+        '② 核心卖点准确：完整传达 Brief 指定的 ≥2 个核心卖点，技术参数与价格机制零错误',
+        '③ 产品视觉露出：视频产品清晰露出 ≥3 秒（含特写与使用画面）；图文首图或前 3 张见产品主体',
+        '④ 品牌名与型号核对：标题、口播、花字、正文里的品牌名与产品全称零错别字',
+        '⑤ 广告法与平台合规：严查「最/第一/绝对/根治/100%」等极限词与未授权医疗/功效宣称',
+        '⑥ 竞品规避：画面背景、口播与字幕中不得出现竞品可识别商标或恶意贬低',
+        '⑦ 转化路径核验：话题词、@官号、挂车链接、小蓝词、置顶评论均准确可点',
+        '⑧ 评论区互动预埋：正文结尾有开放性提问钩子；发布后 1 小时内配合回复粉丝「链接/型号」咨询',
+        '⑨ 投流就绪状态：确认报备状态正常、无违规限流提示，随时可拉入聚光/千川加热',
+        '⑩ 数据回收闭环：按时回收 24h / 72h / 7d 后台全量数据截图（曝光/阅读/互动/点击/进店/GMV）'
+      ],
+      sop: []
+    }
+  ],
+  offline: [
+    {
+      id: 'dealer', name: '经销商 / 门店 / 商超陈列', role: '线下体验 · 信任转化',
+      goal: '承接线上种草人群的线下体验需求，让用户看得到、摸得到、导购 30 秒讲得清。',
+      materials: [
+        '门店陈列方案图、价签、POP 与海报（与线上 KV 视觉统一）',
+        '导购 30 秒速记话术手册 + 常见异议 FAQ 卡',
+        '样机 / 试用装与体验指引台卡',
+        '门店专属企微扫码领券立牌（把线下客流沉淀入私域）'
+      ],
+      sop: [
+        'T-35 下发统一视觉物料与首批铺货/陈列政策',
+        'T-21 完成门店导购话术培训与抽查考核',
+        'T-7 巡检物料到位与样机状态',
+        'T0 同步开售，T+7 回收首周动销与顾客高频疑问'
+      ]
+    },
+    {
+      id: 'event', name: '发布会 / 展会 / 快闪活动', role: '线下事件 · 素材反哺线上',
+      goal: '用线下快闪/发布会制造打卡大事件，反哺小红书/抖音/微博二次传播素材，并回收精准线索。',
+      materials: [
+        '高颜值打卡装置（专为拍小红书/抖音出片设计）',
+        '发布会 Run-down、媒体/达人邀约名单与现场实拍团队',
+        '扫码打卡领体验装/优惠券入口（带渠道追踪参数）',
+        '现场即拍即出快剪短视频，活动当天发微博与抖音'
+      ],
+      sop: [
+        'T-30 定场地、打卡视觉与本地达人邀约名单',
+        'T-7 物料搭建验收与全流程彩排',
+        '活动当天引导参与者带主话题发小红书/微博领伴手礼',
+        'T+1 汇总线索与 UGC 打卡笔记，剪辑活动回顾片二次分发'
+      ]
+    },
+    {
+      id: 'link', name: '全域打通与归因追踪清单', role: '防止左右互搏',
+      goal: '让小红书、抖音、微博、电商与线下形成合力，而不是互相抢客、互相破价。',
+      materials: [
+        '价盘统一表：线上各平台与线下门店到手价、赠品折算价值提前锁死，杜绝恶性破价',
+        '归因追踪体系：不同平台/头部达人配置独立券码、专属口令或 UTM 参数，算清真实 ROI',
+        '素材库单一信源：所有平面、视频、卖点话术与合规禁区从同一套信息卡产出',
+        '全域线索池：线下扫码、微博抽奖、小红书留资统一沉淀至企微私域做二次转化',
+        '舆情与客服联动：全平台评论区负面与电商客服差评每日汇总，24 小时内同步调整话术'
+      ],
+      sop: []
+    }
+  ]
+};
+
+// ---------------------------------------------------------------- 文案与专业 Brief 模板（22 套，全联动产品信息卡）
+// 占位符 {key} 全部严格对应 BRIEF_FIELDS
+const TEMPLATES = [
+  // ---- 全案策略
+  {
+    id: 'plan', group: '全案策略', title: '全案整合营销推广方案（一页纸定盘）', channel: '全渠道',
+    desc: '研发、销售、营销三方签字对齐的核心总纲',
+    body: `【{brand} {name} · 全案整合营销推广方案】
+
+一、核心目标与投产比
+· 首发日（T0）：{t0}
+· 销量 / GMV 目标：{goal}
+· 宣发总预算：{budget}
+· 目标投产比（ROI）：{target_roi}
+
+二、目标人群与产品定位
+· 目标人群：{audience}
+· 核心痛点：{painpoint}
+· 一句话定位：{positioning}
+· 核心卖点：① {sp1} ｜ ② {sp2} ｜ ③ {sp3}
+· 证据 / 背书：{evidence}
+· 对标参考（仅内部）：{competitor}
+
+三、价格与首发机制
+· 价格体系：{price}
+· 首发福利：{promo}
+· 转化承接阵地：{landing}
+
+四、平台矩阵分工（品效协同）
+· 小红书（种草+搜）：KFS 模型卡搜索词，达人分层：{kol_plan}
+· 抖音（破圈+成交）：多钩子短视频赛马 + 千川投流 + 自播/达播闭环
+· 微博（声量+公关）：主话题 {hashtag} + 官微/大 V 矩阵造势 + 抽奖裂变
+· 微信/私域（复购）：企微蓄水预约 + 社群首发抢先购 + 晒单裂变
+· 电商站内（收割）：品牌词保护 + 10 屏详情页 + 搜索承接
+
+五、内容与视觉底座
+· 视觉调性：{visual_tone}
+· 平面资产：KV 主视觉 / 电商 5 主图(3版测图) / 10 屏详情 / 红书封面 / 微博九宫格 / 倒计时
+· 视频资产：品牌主片 + 痛点实测短片 + 信息流裂变拆条 + 直播切片
+
+六、推广节奏
+· T-45~T-28：视觉平面与视频主片生产、素材赛马测品
+· T-35~T-10：达人筛选排雷、签约寄样、脚本/成片终审
+· T-21~T-1 ：小红书卡搜索 + 抖音蓄 A3 + 微博话题预热 + 直播预约
+· T0~T+7  ：全平台官宣 + 头部齐发 + 首发直播冲量 + 高光切片投流
+· T+7~T+90 ：关停亏损计划、爆款素材放量、达人结案红黑榜、复购拉升
+
+七、合规红线与风控
+· 合规禁区：{forbid}
+· 应急预案：库存预警 / 价盘监控 / 评论区控评 / 物流售后 2 小时响应
+
+八、三方确认签字
+研发确认：________   销售/电商确认：________   营销策划：________`
+  },
+  {
+    id: 'fab', group: '全案策略', title: '核心卖点 FAB 与平台翻译表', channel: '全渠道',
+    desc: '把研发参数翻译成小红书/抖音/微博听得懂的人话',
+    body: `【{brand} {name} · 核心卖点 FAB 与平台话术表】
+定位：{positioning} ｜ 人群：{audience} ｜ 视觉调性：{visual_tone}
+
+━━ 卖点 1（主钩子）：{sp1} ━━
+· F 特性（产品做了什么）：（填写具体技术/材质/工艺）
+· A 优势（比常见竞品强在哪）：参考 {competitor}
+· B 好处（给用户带来什么爽感）：直接解决「{painpoint}」
+· E 证据（凭什么相信）：{evidence}
+· 抖音前 3 秒钩子话术：「还在忍受 {painpoint}？试试 {sp1}！」
+· 小红书种草翻译：「打工人/学生党救星，亲测 {sp1} 真香…」
+
+━━ 卖点 2（次核心）：{sp2} ━━
+· F 特性：
+· A 优势：
+· B 好处：
+· E 证据：
+· 可视化演示画面：（拍摄/平面怎么一眼看出来？）
+
+━━ 卖点 3（辅助信任）：{sp3} ━━
+· F 特性：
+· A 优势：
+· B 好处：
+· E 证据：
+· 可视化演示画面：
+
+合规提醒（全渠道严禁出现）：{forbid}`
+  },
+
+  // ---- 平台宣发 Brief
+  {
+    id: 'brief_xhs', group: '平台宣发 Brief', title: '小红书达人合作 Brief（图文/视频极细版）', channel: '小红书',
+    desc: '含切入角度、必露画面、搜索关键词、置顶引导、审稿节点与验收标准',
+    body: `【{brand} {name} · 小红书达人合作 Brief】
+
+一、合作基础信息
+· 品牌 / 产品：{brand} {name}
+· 合作形式：□ 图文（≥6 张，3:4 竖版）  □ 视频（30-60 秒，带 3:4 封面）
+· 是否蒲公英报备：□ 是（需开聚光投流授权）  □ 否（非报备自然种草）
+· 预计发布时间：________（需在 T-14 至 T0 波次内）
+· 合作费用与结算：________（含 3 个月聚光投流及官号转发授权）
+
+二、产品核心资料
+· 一句话定位：{positioning}
+· 目标人群：{audience}
+· 核心痛点：{painpoint}
+· 必提核心卖点（请自然融入 ≥2 个，优先讲透第 1 个）：
+  1. {sp1}
+  2. {sp2}
+  3. {sp3}
+· 可引用背书：{evidence}
+· 价格与首发福利：{price}；{promo}
+
+三、内容创作方向（为防同质化，本次指定方向：□ 痛点实测  □ 对比攻略  □ 场景开箱  □ 沉浸体验）
+1. 封面要求（最核心！决定点击率）：
+   · 画面干净真实、色调贴合 {visual_tone}，建议采用「痛点对比 / 真人手持实拍 / 细节质感」构图
+   · 封面花字不超过 10 个字，一眼看懂解决什么痛点
+2. 正文结构建议：
+   · 开头：抛出身边真实痛点（{painpoint}），引起同类人群共鸣
+   · 中段：结合具体生活场景展示 {name}，讲清体验前后变化 + 硬核细节（{sp1} / {sp2}）
+   · 结尾：自然给出适用人群建议 + 引导评论区互动（例如：「你们平时怎么解决这类困扰？」）
+3. 画面硬性要求：
+   · 图文：前 3 张必须清晰露出产品外观与使用场景，含 1 张细节特写，拒绝脏乱背景
+   · 视频：产品清晰特写镜头累计 ≥5 秒，光线柔和、口播自然不念稿
+
+四、搜索占位与引流规范
+· 必带话题词：{hashtag}
+· 正文自然埋入搜索词（至少出现 2 次）：{name}、________
+· 引导路径：{landing}（切勿在正文硬留外链/微信，以免限流！价格福利可放在评论区置顶或答复粉丝提问）
+
+五、严禁红线（踩线必改！）
+· 合规禁区：{forbid}
+· 不得贬低或出镜任何竞品品牌/Logo（参考差异点仅作内部理解：{competitor}）
+· 品牌名「{brand}」与产品名「{name}」不可写错字
+
+六、时间节点与数据验收
+· 寄样签收后 3 日内提交大纲/脚本初审；发布前 2 天提交成片/成图终审（最多配合 2 轮修改）
+· 发布后 1 小时内配合维护评论区（置顶互动/回复粉丝提问），至少保留 6 个月不删不藏
+· 发布后 24h / 72h / 7d 分别提供后台完整数据截图（曝光/阅读/赞藏评/组件点击）`
+  },
+  {
+    id: 'brief_douyin', group: '平台宣发 Brief', title: '抖音星图 / 短视频达人 Brief（含投流授权）', channel: '抖音',
+    desc: '强 3 秒钩子、实测演示、小蓝词/挂车规范与千川二次投流要求',
+    body: `【{brand} {name} · 抖音短视频 / 星图达人合作 Brief】
+
+一、合作基础信息
+· 品牌 / 产品：{brand} {name}
+· 合作路径：□ 星图种草（A3 蓄水+小蓝词）  □ 星图挂车  □ 精选联盟纯佣（佣金 ___%）
+· 视频规格：竖屏 9:16，1080×1920，时长 25-45 秒
+· 发布时间：________
+· 投流授权：□ 需提供星图/千川素材授权码（授权期 90 天，支持品牌方追投加热）
+
+二、产品与转化核心
+· 一句话定位：{positioning}
+· 目标受众：{audience}
+· 核心痛点：{painpoint}
+· 核心卖点：① {sp1}  ② {sp2}  ③ {sp3}
+· 硬核背书：{evidence}
+· 价格与钩子福利：{price}（{promo}）
+· 转化承接：{landing}
+
+三、爆款脚本结构指引（强完播 + 强转化）
+· 0-3 秒【黄金钩子 — 决定生死】：
+  直接抛强痛点（{painpoint}）或反常识画面/实验结果，必须有强动作或大字贴片，严禁慢吞吞寒暄！
+· 3-10 秒【引出产品】：
+  自然亮出 {brand} {name}，一句话说清它是干嘛的（{positioning}）
+· 10-25 秒【可视化实测证明】：
+  用镜头直观展示 {sp1} 与 {sp2}（能做对比测试/细节演示绝不纯靠嘴说），顺带提及 {sp3} 与 {evidence}
+· 25-35 秒【临门一脚转化】：
+  点出 {price} 与首发福利（{promo}），口播+手势引导点击左下角小黄车 / 评论区吸顶词
+
+四、拍摄与画面验收规范
+· 视觉风格贴合：{visual_tone}；产品特写镜头稳定清晰 ≥4 秒
+· 字幕花字放在屏幕中下部安全区，切勿被抖音右侧点赞栏与底部文案遮挡
+· BGM 必须使用抖音商用版权音乐库曲目，避免投流审核被拒
+
+五、组件与评论区要求
+· 必带话题：{hashtag}  必 @ 官号：________
+· 挂件要求：□ 挂指定商品链接  □ 挂搜索小蓝词「{name}」
+· 评论区：发布后 10 分钟内配合置顶品牌指定福利/引导评论
+
+六、合规禁区与排期验收
+· 严禁出现：{forbid}（抖音机审极严，口播与字幕均不得出现极限词/违规功效词）
+· 脚本初审节点：________ ｜ 成片终审节点：________ ｜ 保留期 ≥6 个月
+· 数据回传：发布后 24h / 72h / 7d 回传星图/抖店后台播放、3s 完播、点击、成交数据`
+  },
+  {
+    id: 'brief_weibo', group: '平台宣发 Brief', title: '微博大 V / 话题宣发 Brief（声量矩阵版）', channel: '微博',
+    desc: '话题词占位、差异化视角、九宫格/视频规范、卡点发布与粉条加热',
+    body: `【{brand} {name} · 微博大 V / 话题宣发 Brief】
+
+一、合作基础信息
+· 品牌 / 产品：{brand} {name}
+· 达人层级角色：□ 权威垂类评测  □ 破圈娱乐/好物大号  □ 颜值/生活方式 KOL
+· 发布形式：□ 原创九宫格图文  □ 原创短视频（30-60s）  □ 带评转发官微 + 抽奖
+· 精准上线时间：________（需严格卡点，配合全网话题冲榜！）
+· 加热授权：同意品牌方使用粉条 / 超级粉丝通对该博文进行正向定向加热
+
+二、话题与传播主旨
+· 必带主话题：{hashtag}（请放在文案开头或显眼位置）
+· 必 @ 官微：@{brand}官方微博
+· 传播主旨：{positioning}，首发日 {t0}
+· 差异化切入方向（请用自身语感重写，严禁照抄通稿防系统折叠）：
+  - 痛点共鸣：{painpoint}
+  - 核心亮点：{sp1} / {sp2} / {sp3}
+  - 信任背书：{evidence}
+  - 价格福利：{price}，{promo}
+
+三、配图 / 视频与转化引导规范
+· 九宫格配图：第 1、5、9 张放高颜值主视觉/实拍特写，中间穿插细节对比与场景图，整体调性贴合 {visual_tone}
+· 严禁在正文直接放淘宝口令或第三方外链（会严重降权！），转化路径「{landing}」统一放在评论区第一条置顶或使用微博官方商品卡
+· 若含抽奖：明确开奖时间、奖品数量与参与条件（转发+评论，拉高互动权重）
+
+四、合规与交付要求
+· 合规禁区：{forbid}
+· 审稿节点：发布前 24 小时提交图文/视频终审；发布后至少保留 6 个月不删不改
+· 数据回收：发布后 24h / 72h 截图回传阅读量、互动量（转/评/赞）及评论区点击数据`
+  },
+  {
+    id: 'xhs', group: '平台宣发 Brief', title: '小红书爆款种草笔记文案模板（3 套角度）', channel: '小红书',
+    desc: '痛点实测型 / 对比攻略型 / 开箱体验型，直接套用',
+    body: `【{brand} {name} · 小红书爆款笔记文案库】
+
+━━ 角度 1：强痛点实测型（最易出爆文） ━━
+标题备选：
+1. {painpoint}？挖到这个 {name} 我直接真香了！
+2. 劝退还是真香？实测 {name} 一周，说点大实话
+3. {audience} 闭眼看！{sp1} 到底有多爽？
+
+正文：
+之前一直被「{painpoint}」折磨到崩溃，试过好几个办法都不太行。
+最近入手了 {brand} 新出的 {name}，连续用了一周来交作业：
+✅ 最惊艳的是 {sp1}（写一个具体使用瞬间）
+✅ 其次是 {sp2}（对比以前用过的痛点）
+✅ 细节也很加分：{sp3}
+查了下还有 {evidence}，确实不是智商税。
+首发 {price}（{promo}），{t0} 正式上，适合 {audience} 冲！
+你们平时遇到类似问题怎么解决？评论区聊聊～
+
+━━ 角度 2：干货对比攻略型（高收藏率） ━━
+标题：挑花眼？{audience} 怎么选不踩坑，核心看这 3 点！
+结构：列 3 条选购硬标准（分别对应 {sp1} / {sp2} / {sp3}）→ 带出 {name} 实测表现与 {evidence} → 总结性价比 {price}。
+
+━━ 标签与配图规范 ━━
+· 标签：{hashtag} #{brand} #{name} #好物分享 #新品测评
+· 配图（3:4 竖版）：P1 痛点/高颜值封面 → P2 细节特写 → P3 实测对比 → P4 场景图 → P5 参数总结卡
+· 合规禁区：{forbid}`
+  },
+  {
+    id: 'weibo_post', group: '平台宣发 Brief', title: '微博官宣 / 悬念预热 / 转发抽奖文案包', channel: '微博',
+    desc: '覆盖 T-7 悬念、T-3 卖点剧透、T0 官宣抽奖全套官微文案',
+    body: `【{brand} {name} · 微博官微宣发文案包】
+
+1. T-7 悬念预热（引发猜测与转发）
+{hashtag} {painpoint}？有没有可能，换一种方式彻底告别它？
+距离 {brand} 年度新品亮相还有 7 天，评论区盲猜它的三大隐藏大招，抽 3 位送新品抢先体验名额！{t0}，敬请期待。
+
+2. T-3 卖点解密（配产品局部微距大图）
+{hashtag} 答案揭晓一半：
+当 {sp1} 遇上 {sp2}，会发生什么？
+我们用 {evidence} 交出答卷。距离 {t0} 首发仅剩 3 天，点击评论区预约，锁定 {promo}！
+
+3. T0 首发官宣 + 转发抽奖（配品牌大片 + 九宫格）
+{hashtag} 正式登场！今天，向大家介绍 {brand} {name} —— {positioning}！
+✨ {sp1}
+✨ {sp2}
+✨ {sp3}
+🔬 权威背书：{evidence}
+💰 首发价 {price}，{promo}！
+🎁 【转评抽奖】关注 @{brand} 并转发本条微博，说说你最心动哪个卖点，____月____日抽 ___ 位直接送出 {name} 一台！
+👉 首发直达见评论区置顶（{landing}）
+
+合规红线：{forbid}`
+  },
+
+  // ---- 平面 / 视频 / 直播 Brief
+  {
+    id: 'brief_graphic', group: '平面/视频/直播 Brief', title: '平面类视觉设计 Brief（全渠道物料规范）', channel: '平面设计/摄影',
+    desc: '发给设计师/摄影师的完整需求单：调性、尺寸表、主图测图与排期',
+    body: `【{brand} {name} · 平面类视觉设计 Brief】
+
+一、项目背景与视觉定位
+· 产品：{brand} {name}（{positioning}）
+· 目标人群：{audience}
+· 视觉调性与色调：{visual_tone}
+· 希望用户第一眼感受到的关键词：________（如：高级 / 科技感 / 清爽 / 强性价比）
+· 视觉雷区（绝对不要）：廉价微商风、文字堆砌、产品偏色、________
+
+二、必须传达的信息层级
+· 一级信息（最大字号/视觉中心）：{name} + {sp1}
+· 二级信息（副标题/利益角标）：{sp2} / {sp3} / {price}
+· 三级信息（信任角标）：{evidence}
+· 促销角标：{promo}（首发日 {t0}）
+
+三、交付物料与尺寸清单（请在交付前逐项核对安全区）
+1. 品牌主视觉 KV：横版 1920×1080px + 竖版 1080×1920px（分层源文件 PSD/AI）
+2. 电商 5 张主图（800×800px + 3:4 竖版主图）：
+   · 首图必须提供 3 版用于测点击率：① 痛点对比版 ② 利益价格版 ③ 高级质感版
+   · 第 2-5 张分别呈现：{sp1}、{sp2}+{sp3}、{evidence}、{promo}
+3. 电商详情页（宽 750/790px，共 10 屏）：结构见《电商详情页脚本》
+4. 小红书封面与内页模板（3:4，1242×1660px）：至少 3 套高点击首图模板 + 1 张参数对比卡
+5. 微博宣发套图：话题头图 1920×600px + 官宣九宫格（1:1）+ 一图流测评长图
+6. 倒计时与战报海报（9:16 竖版）：T-7 / T-3 / T-1 / T0 四张 + 首日战报模板
+7. 直播间视觉：背景图 1080×1920px + 顶部/底部利益点贴片 PNG（透明底，避开评论与购物车遮挡）
+8. 线下印刷物料（CMYK / 300dpi / 3mm 出血）：易拉宝 80×200cm / 台卡价签 / 产品折页
+
+四、合规红线与交付排期
+· 合规禁区：{forbid}（所有数据引用必须配角标来源小字）
+· 拍摄选片日：________ ｜ 初稿提交日：________ ｜ 终稿入库日：________
+· 命名规范：产品名_平台_用途_尺寸_日期_版本号（如：轻云_小红书_封面A_3比4_0501_v2.jpg）`
+  },
+  {
+    id: 'brief_video', group: '平面/视频/直播 Brief', title: '视频类拍摄制作 Brief（TVC + 信息流短片）', channel: '视频拍摄/剪辑',
+    desc: '发给导演/拍摄/剪辑团队：片单结构、画幅、3s 钩子与分镜要求',
+    body: `【{brand} {name} · 视频类拍摄制作 Brief】
+
+一、项目目标与片单清单
+· 产品：{brand} {name}（{positioning}）
+· 目标受众：{audience} ｜ 视觉基调：{visual_tone}
+· 本次需交付片单：
+  1. 品牌主宣片 / 详情主视频（横竖双版，45-60 秒）：立调性、讲透三大卖点与背书
+  2. 痛点实测种草片（3 条，竖屏 9:16，25-35 秒）：面向小红书/抖音自然流种草
+  3. 信息流测品拆条包（5-8 条，竖屏 9:16，15-25 秒）：同一中段配 5 套不同「前 3 秒钩子」用于千川/聚光赛马
+  4. 电商主图静音视频（1 条，1:1 或 3:4，15 秒）：不听声音靠大字幕也能看懂卖点
+
+二、核心脚本逻辑与卖点必拍画面
+· 核心痛点（前 3 秒必须演出来）：{painpoint}
+· 卖点 1 必拍演示：{sp1} ——（用什么直观实验/对比画面证明？）
+· 卖点 2 必拍演示：{sp2} ——（特写/慢动作/对比道具）
+· 卖点 3 必拍演示：{sp3} ——（使用场景展示）
+· 证据背书露出：{evidence}（字幕+角标数据来源）
+· 结尾转化 CTA：{price}，{promo}，{t0} 首发（引导 {landing}）
+
+三、拍摄与后期硬性技术标准
+· 分辨率与画幅：4K 拍摄，输出 1080×1920（9:16 竖屏）与 1920×1080（16:9 横屏），帧率 30/60fps
+· 安全区规范：关键人物、产品特写与大花字居中偏上，严格避开抖音/小红书右侧按钮与底部 20% 文案区
+· 音频与版权：人声收音清晰无杂音，BGM 与字体必须具备商业授权，支持千川/聚光/粉丝通广告投放
+· 空镜储备：额外交付 15-20 条无字幕产品特写/使用空镜原片，方便后续投放团队自主二次混剪
+
+四、合规红线与交付节点
+· 合规禁区：{forbid}
+· 分镜脚本定稿：________ ｜ 拍摄日：________ ｜ 粗剪审片：________ ｜ 精剪及拆条交付：________
+· 修改机制：粗剪定节奏（1 轮），精剪定包装调色（含 2 轮免费修改）`
+  },
+  {
+    id: 'brief_live', group: '平面/视频/直播 Brief', title: '直播专场执行 Brief（货盘 + 机制 + 投流协同）', channel: '直播专场',
+    desc: '自播大场与达播专场通用：目标拆解、排品表、过品节奏与投流信号',
+    body: `【{brand} {name} · 直播专场执行 Brief】
+
+一、场次定位与核心目标
+· 直播日期 / 时段：{t0}（____:____ 至 ____:____，共 ___ 小时）
+· 直播类型：□ 品牌自播首发大场  □ 头部/腰部达人专场  □ 达人混播坑位
+· 承接阵地：{landing}
+· 场次目标：总 GMV ________ ｜ 目标投流 ROI：{target_roi} ｜ 场观 ________ ｜ GPM ≥ ________
+
+二、货盘排品与机制表（价盘严守，绝不穿帮）
+1. 引流福利款（占 10%，拉停留起号）：________ ｜ 直播价 ____ 元 ｜ 限量 ____ 件
+2. 首发主推款（占 60%，核心冲量）：{brand} {name} ｜ 日常/首发价：{price} ｜ 专属机制：{promo}
+3. 利润组合款（占 20%，拉高客单价）：________（如双件装/礼盒装）｜ 机制：________
+4. 整点福袋 / 抽奖品（拉互动转粉）：每 30 分钟发 1 轮，奖品：________
+
+三、核心演示道具与视觉准备
+· 现场演示必做实验：围绕「{sp1}」准备直观对比道具（提前彩排确保 100% 成功）
+· 视觉贴片：顶部挂「{brand} {name} 首发」，底部挂「{price} · {promo}」，手卡写清三大卖点
+· 权威证明展示：{evidence}（打印高清展板或大屏轮播）
+
+四、播中节奏与投流协同信号
+· 00:00-00:30 起号期：高频发福利品+福袋拉停留（目标 ≥60s），不急于大力投成交，先稳互动率
+· 过品循环（每 15 分钟一轮）：痛点引入({painpoint}) → 实测演示({sp1}/{sp2}/{sp3}) → 价值锚点 → 放单逼单 → 售后兜底
+· 投流加仓信号：在线人数稳步爬升 + 实时 GPM 达标 + 千川 ROI ≥ 目标线 → 投手立即梯度加预算
+· 预警止损信号：连续 15 分钟停留 <35s 或转化率腰斩 → 场控提醒切福利品/调整话术，投手收紧计划
+
+五、人员分工与合规底线
+· 主播：________ ｜ 助播：________ ｜ 场控：________ ｜ 投手：________ ｜ 客服兜底：________
+· 直播间严禁话术：{forbid}（严禁虚构原价、极限词与虚假倒计时）`
+  },
+  {
+    id: 'detail', group: '平面/视频/直播 Brief', title: '电商详情页 10 屏结构脚本', channel: '电商 / 官网',
+    desc: '从首屏 3 秒抓人到售后兜底的完整转化路径',
+    body: `【{brand} {name} · 电商详情页 10 屏结构脚本】
+
+1. 首屏主视觉（3 秒定生死）：{brand} {name} —— {positioning} + 首发价 {price} + 核心福利 {promo}
+2. 痛点共鸣屏：直击 {audience} 的真实困扰 ——「{painpoint}」
+3. 核心卖点 ①：{sp1}（大图实测 + 一句话好处 + 权威数据支撑）
+4. 核心卖点 ②：{sp2}（场景对比图 + 细节微距）
+5. 核心卖点 ③：{sp3}（量化数字呈现，降低理解门槛）
+6. 竞品/旧款对比表：仅展示可证明的优势项（参考差异：{competitor}，不直接点名竞品）
+7. 权威证据与背书屏：{evidence}（证书/检测报告/媒体与达人实测评价）
+8. 典型使用场景屏：{audience} 的 3 个高频使用时刻
+9. 真实口碑与晒单屏：精选首批用户带图好评 + 达人金句
+10. 参数规格 + 高频 FAQ + 售后保障 + 行动召唤（{price}，{promo}，{t0} 首发）
+
+合规红线：{forbid}`
+  },
+  {
+    id: 'douyin', group: '平面/视频/直播 Brief', title: '抖音 30 秒爆款短视频脚本（含 5 套前 3 秒钩子）', channel: '抖音',
+    desc: '直接给编导和拍摄用的赛马脚本，1 条中段配 5 个开头',
+    body: `【{brand} {name} · 抖音 30 秒爆款脚本（竖屏 9:16）】
+
+━━ 5 套「前 3 秒黄金钩子」备选（用于拆条赛马测试！） ━━
+· 钩子 A（强痛点吐槽）：「每次 {painpoint} 的时候，真想把它扔了！」
+· 钩子 B（人群精准点名）：「所有 {audience} 先别划走，这个痛点终于被解决了！」
+· 钩子 C（视觉结果前置）：直接上「{sp1}」最震撼的实测对比画面 + 大字幕！
+· 钩子 D（反常识悬念）：「花五六百买的居然还没这个 {price} 的好用？」
+· 钩子 E（福利利益直给）：「{t0} 首发 {promo}，{name} 这次真把价格打下来了！」
+
+━━ 统一中后段脚本（3–30 秒） ━━
+· 03–08s【亮出产品】：主角掏出 {brand} {name} ——「{positioning}」
+· 08–20s【三大卖点可视化演示】：
+  ① {sp1}（现场实测/对比特写，配大花字）
+  ② {sp2}（上手体验/细节特写）
+  ③ {sp3}（直观数字呈现）
+· 20–25s【信任背书】：「不是瞎吹，有 {evidence} 摆在这！」
+· 25–30s【行动号召】：「现在首发 {price}，还享 {promo}，点击左下角/评论区马上锁单！」
+
+拍摄清单：痛点表演 / 产品 4K 特写 / 对比实验 / 人物惊喜反应 / 结尾价格定格
+合规禁区：{forbid}`
+  },
+  {
+    id: 'live', group: '平面/视频/直播 Brief', title: '直播间全流程逐字话术脚本', channel: '抖音 / 电商直播',
+    desc: '起号留人、痛点演示、价值锚点、憋单逼单与场控配合',
+    body: `【{brand} {name} · 直播间全流程话术脚本】
+
+一、开场起号留人（前 3 分钟）
+「欢迎新进直播间的宝子们！今天是 {brand} {name} 首发大场，专治 {painpoint}！刚进来的扣个 1，左上角领完福袋别走，5 分钟后直接炸首发机制！」
+
+二、过品核心讲解（每轮 10-15 分钟）
+1. 戳痛点：「是不是经常遇到 {painpoint}？今天 {name} 就是专门为 {audience} 做的——{positioning}！」
+2. 强演示：
+   · 第一大杀手锏：{sp1}（镜头拉近现场演示！助播同步举手卡）
+   · 第二大惊喜：{sp2}（真人上身/上手展示细节）
+   · 第三大底气：{sp3}，而且有 {evidence} 撑腰！
+3. 造价值锚点：「同类配置外面动辄卖到 ____ 元，我们日常价也要 ____，但今天 {t0} 首发……」
+
+三、放单与逼单话术
+「今天首发价只要 {price}！而且直播间专属福利：{promo}！库存只锁了 ____ 单，抢完立刻恢复原价！拍完的宝子公屏打『已拍』优先安排发货！」
+
+四、场控与合规提醒
+· 场控每 5 分钟弹一次利益点公告，实时把高频问题抄板递给主播
+· 严禁话术：{forbid}`
+  },
+  {
+    id: 'countdown', group: '平面/视频/直播 Brief', title: '全平台倒计时与首日战报海报文案', channel: '全渠道',
+    desc: 'T-7 / T-3 / T-1 / T0 倒计时 + 首日战报模板',
+    body: `【{brand} {name} · 倒计时与战报海报文案】
+
+· T-7 倒计时：还有 7 天 ｜ {positioning}
+  副文案：告别 {painpoint}，{name} 即将登场。预约锁定 {promo}。
+
+· T-3 倒计时：还有 3 天 ｜ {sp1}
+  副文案：{sp2} · {sp3} · {evidence}。实力看得见。
+
+· T-1 倒计时：就在明天 ｜ {name} 正式首发
+  副文案：首发价 {price}，{promo}。定好闹钟，限量先到先得！
+
+· T0 首发当天：今天开售 ｜ {brand} {name}
+  副文案：{positioning}。{price}，立即前往 {landing} 抢购！
+
+· T+1 首日战报海报：
+  主标题：感谢 ____ 位 {audience} 的选择！
+  副标题：{brand} {name} 首发 ____ 小时成交突破 ____ 件 / GMV 突破 ____ 元！
+  底部标注：数据统计时间及来源（严守合规：{forbid}）`
+  },
+
+  // ---- 达人合作细则
+  {
+    id: 'kol', group: '达人合作细则', title: '达人合作商务细则与签约条款确认单', channel: '全平台达人',
+    desc: '下单/签约前逐条确认：报价、排他、投流授权、保量补量与结算',
+    body: `【{brand} {name} · 达人合作商务细则确认单】
+
+1. 合作基础
+· 品牌 / 产品：{brand} {name}（总体达人规划：{kol_plan}）
+· 达人昵称 / 平台 / ID：________ ｜ □ 小红书  □ 抖音  □ 微博
+· 合作形式：□ 图文  □ 短视频  □ 直播坑位  □ 专场
+· 合作报价：____ 元（□ 含税含平台费  □ 净价）｜ 是否报备：□ 是  □ 否
+
+2. 排他与内容保留
+· 同品类排他期：发布前后 ___ 天（建议 15-30 天，头部 60 天）内不接直接竞品推广
+· 内容保留期：发布后至少保留 ___ 个月（建议 ≥6 个月）不删除、不隐藏、不限流自删
+
+3. 肖像权与二次投流授权（极其重要！）
+· 达人授权品牌方在发布后 ___ 天内（建议 90-180 天）使用本条内容进行：
+  □ 小红书聚光/薯条投流  □ 抖音千川/随心推投流  □ 微博粉条/粉丝通加热
+  □ 品牌官号转发  □ 电商详情页/社媒战报非恶意引用
+
+4. 权益与交付节点
+· 免费配套权益：必带话题 {hashtag}、@官号、挂车/小蓝词、评论区置顶文案
+· 时间节点：寄样 ____ → 初审脚本 ____ → 终审成片 ____ → 准时发布 ____
+· 修改次数：脚本与成片各含 2 次免费修改，审定后未经同意不得擅自改动
+
+5. 保量 / 违约 / 结算条款
+· 保量约定（腰头部适用）：上线 72 小时自然阅读/播放未达 ____ 时，由达人自费加热补量或按比例扣款 ___%
+· 违约条款：出现合规禁区（{forbid}）、错漏产品信息或无故逾期超 24 小时，扣除费用 20%-50%
+· 结算方式：发布满 7 天、回传 24h/72h/7d 完整数据截图并开具合规发票后 15 个工作日内结算`
+  },
+  {
+    id: 'kol_outreach', group: '达人合作细则', title: '达人建联邀约话术模板（3 个层级）', channel: '小红书 / 抖音 / 微博',
+    desc: '提高回复率的建联开场白：头部商务 / 腰部精准 / KOC 置换',
+    body: `【{brand} {name} · 达人建联邀约话术】
+
+1. 联系头部 / 机构 MCN（专业、直接、给足信息）
+「您好！我是 {brand} 品牌方营销策划，我们即将在 {t0} 推出年度新品 {name}（{positioning}，主打 {sp1}）。非常认可老师近期在【具体某篇爆文方向】的评测深度，希望洽谈一条【小红书蒲公英 / 抖音星图 / 微博】定制合作。麻烦发下老师最新刊例、近 30 天后台画像及档期，我们预算明确、流程快，期待合作！」
+
+2. 联系腰部垂类达人（真诚夸细节 + 谈高匹配度）
+「哈喽老师～一直有看你的内容，尤其喜欢你之前讲【某痛点】那篇特别实在！我们 {brand} 新出的 {name} 专门解决 {painpoint}，核心是 {sp1}，有 {evidence}。想邀请老师做一期真实体验分享（可灵活按你的风格来，不硬念稿），如果方便可以加下商务微信详聊报价和寄样吗？」
+
+3. 批量招募尾部 KOC / 体验官（高效率、明确机制）
+「哈喽宝子～{brand} 新品 {name} 正在招募首批体验官啦！产品主打 {sp1}、{sp2}，首发价 {price}。这次提供【免费正装寄样 + 优质笔记稿费/投流曝光扶持】，要求近 30 天正常更新、画质清晰。感兴趣的话麻烦发下主页链接+近期报价，合适我马上安排寄样～」`
+  },
+
+  // ---- 转化承接与线下
+  {
+    id: 'private', group: '转化承接与线下', title: '私域欢迎语与社群首发裂变话术', channel: '微信 / 私域',
+    desc: '公域引流承接、社群预热、首发抢先购与晒单返现',
+    body: `【{brand} {name} · 私域承接与裂变话术】
+
+1. 企微加粉欢迎语：
+「嗨！欢迎找到 {brand} 产品顾问～我们的新品 {name}（{positioning}）将于 {t0} 首发！进内测福利群可以提前看实测对比，还能领群友专属福利：{promo} 👇」
+
+2. 社群首发公告：
+「🎉 {brand} {name} 今日正式开售！
+专为解决 {painpoint} 而来：{sp1} + {sp2} + {sp3}！
+群友首发到手价：{price}，叠享 {promo}！
+👉 直达通道：{landing}（下单后截图发群，前 20 名额外加赠 ______）」
+
+3. 签收后晒单裂变话术（反哺小红书与电商）：
+「哈喽～看到你的 {name} 已签收啦！用着感觉怎么样？现在带话题 {hashtag} 在小红书/电商晒出真实体验图，截图发我立返 ____ 元红包/赠品哦～」`
+  },
+  {
+    id: 'faq', group: '转化承接与线下', title: '客服与评论区控评 FAQ（含公关回复）', channel: '全平台评论区 / 客服',
+    desc: '高频异议应答 + 评论区防黑控评规范',
+    body: `【{brand} {name} · 全平台客服与评论区 FAQ】
+
+1. 这款产品适合什么人？
+   主要针对 {audience}，专门解决 {painpoint}。
+2. 核心优势是什么？
+   三大亮点：① {sp1} ② {sp2} ③ {sp3}，并有 {evidence}。
+3. 价格和首发优惠？
+   {price}，首发期间享 {promo}，购买渠道：{landing}。
+4. 为什么比市面上几十块的贵 / 和大牌比怎么样？
+   （先认同再给证据）核心差距在 {sp1} 与 {evidence}，折算下来每天仅需几毛钱，体验完全不同（不点名贬低竞品）。
+5. 评论区遇到「看着像广告 / 怀疑智商税」怎么回？
+   「理解大家的谨慎！我们有 {evidence}，首发还支持【无理由退换/试用政策】，欢迎体验后用真实感受说话～」
+6. 遇到物流破损或差评投诉（2 小时内响应）：
+   「非常抱歉给您带来不好体验！请私信订单号，我们的专属售后经理 10 分钟内为您优先补发/解决，绝不让您吃亏！」
+
+全员回复红线：{forbid}`
+  },
+  {
+    id: 'guide', group: '转化承接与线下', title: '线下导购 30 秒话术手册', channel: '线下门店',
+    desc: '线下门店与快闪体验快速成交话术',
+    body: `【{brand} {name} · 线下导购 30 秒速记话术】
+
+30 秒破冰介绍：
+「您好，这是 {brand} 刚上市的 {name}，专门解决 {painpoint}。您看这三个点最直观：第一 {sp1}，第二 {sp2}，第三 {sp3}，有 {evidence}。今天首发价 {price}，还享 {promo}，您可以上手试两分钟感受下！」
+
+线下扫码入私域引导：
+「扫一下台卡二维码加品牌顾问，除了今天门店福利，还能领后续老客复购券和专属售后保障。」
+禁止表述：{forbid}`
+  },
+  {
+    id: 'event', group: '转化承接与线下', title: '发布会 / 快闪活动执行 Run-down', channel: '线下事件',
+    desc: '60 分钟新品发布流程 + 打卡反哺线上设计',
+    body: `【{brand} {name} · 发布会 / 快闪活动 Run-down】日期：{t0}
+
+00:00 签到打卡（高颜值打卡墙，引导带话题 {hashtag} 发小红书/微博领伴手礼）
+00:15 品牌开场与新品宣传片首映
+00:20 痛点引入：{painpoint}
+00:25 新品亮相：{brand} {name} —— {positioning}
+00:30 三大核心卖点现场实测演示：{sp1} / {sp2} / {sp3}
+00:40 权威背书揭晓：{evidence}
+00:45 价格公布与首发福利：{price}，{promo}
+00:50 媒体/达人体验实拍 + 现场直播间连线 + 扫码预约下单
+01:00 合影留念（剪辑团队 2 小时内出快剪短片同步发微博/抖音）`
+  },
+
+  // ---- 数据复盘
+  {
+    id: 'review', group: '数据复盘', title: '营销宣发周度复盘报告（平台+漏斗）', channel: '内部复盘',
+    desc: '按平台拆花费/效果、找掉队漏斗层、定下周 3 条改动',
+    body: `【{brand} {name} · 营销宣发周度复盘】周期：________
+
+一、总体进度与投产比
+· 阶段总目标：{goal} ｜ 总预算：{budget} ｜ 目标 ROI：{target_roi}
+· 本周花费：____ 元 ｜ 本周成交 GMV：____ 元 ｜ 本周实际 ROI：____（vs 保本线 ____）
+
+二、分平台表现拆解
+· 小红书：发布 ___ 篇，总曝光 ____，平均 CTR ___%，互动率 ___%，CPE ___ 元，品牌回搜指数变化 ___%
+· 抖音短视频：在跑素材 ___ 条，千川消耗 ____，平均 3s 完播 ___%，直投 ROI ____
+· 直播间：开播 ___ 场，场观 ____，人均停留 ___ 秒，GPM ____，直播 ROI ____
+· 微博：话题 {hashtag} 新增阅读 ____，讨论量 ____，互动成本 CPE ___ 元
+· 电商站内：搜索访客 ____，详情页转化率 ___%，站内付费 ROI ____
+
+三、漏斗诊断（曝光 → 点击 → 留资/加购 → 成交 → 复购）
+· 最掉队的一层：________（原因定位：素材 / 落地页 / 机制 / 话术）
+
+四、素材与达人红黑榜
+· Top3 爆款素材/达人（下周加投放大）：________
+· 表现最差 3 条（立即关停/优化）：________
+
+五、下周必须执行的 3 条具体改动
+① ________（负责人 / 截止日）
+② ________（负责人 / 截止日）
+③ ________（负责人 / 截止日）`
+  },
+  {
+    id: 'roi_report', group: '数据复盘', title: '宣发投产比（ROI）结案复盘报告', channel: '管理层汇报',
+    desc: '预计 ROI vs 实际 ROI 对比、渠道效率归因与达人复投库沉淀',
+    body: `【{brand} {name} · 营销宣发 ROI 结案复盘报告】
+
+一、投入产出总览（预计 vs 实际）
+· 总宣发预算：{budget} ｜ 实际总花费：____ 元（制作费占比 ___%，红线 ≤15%）
+· 目标 GMV：{goal} ｜ 实际总 GMV：____ 元（完成率 ___%）
+· 预计综合 ROI：{target_roi} ｜ 实际综合 ROI：____
+· 实际全网总曝光：____ 万 ｜ 综合 CPM：___ 元 ｜ 单客获取成本 CPA：___ 元
+
+二、各渠道投产效率归因排名
+1. 小红书（预算占比 ___%）：直接+回搜归因 GMV ____，综合 ROI ____，核心收获：________
+2. 抖音短视频（预算占比 ___%）：直接成交 GMV ____，综合 ROI ____，爆款钩子规律：________
+3. 直播间（预算占比 ___%）：成交 GMV ____，综合 ROI ____，最优话术/机制：________
+4. 微博（预算占比 ___%）：总声量阅读 ____ 万，CPM ___ 元，品牌搜索拉动：________
+5. 电商站内收割（预算占比 ___%）：成交 GMV ____，直投 ROI ____
+
+三、达人投放结案与资产沉淀
+· 合作总人数：___ 位（原规划：{kol_plan}）｜ 爆文率（互动超均值 2 倍）：___%
+· 优质复投白名单（高 ROI / 配合度高）：________
+· 拉黑/避坑名单（水号 / 违约）：________
+· 已沉淀进企业素材库的爆款平面与视频模板：________
+
+四、下一款新品必须复用的 3 条铁律
+① ________
+② ________
+③ ________`
+  }
+];
+
+const TEMPLATE_GROUPS = ['全案策略', '平台宣发 Brief', '平面/视频/直播 Brief', '达人合作细则', '转化承接与线下', '数据复盘'];
+
+// ---------------------------------------------------------------- 宣发投产比（ROI）测算模型与预设
+const ROI_CHANNELS = [
+  { id: 'xhs', name: '小红书（达人种草 + 聚光/薯条）', tag: '种草+回搜', cpm: 45, roi: 2.2, tip: '含站内成交及 14 天电商回搜外溢归因' },
+  { id: 'douyin_video', name: '抖音短视频（星图达人 + 千川信息流）', tag: '破圈+转化', cpm: 35, roi: 2.8, tip: '核心看前 3 秒钩子赛马与挂车转化' },
+  { id: 'live', name: '直播推广（自播投流 + 达播坑位/保底）', tag: '集中冲量', cpm: 40, roi: 3.5, tip: '承接全网流量集中变现，拉高整体 ROI' },
+  { id: 'weibo', name: '微博（话题热搜 + 大 V 矩阵 + 粉条）', tag: '声量造势', cpm: 18, roi: 1.0, tip: '偏品宣曝光与信任背书，直接转化偏低属正常' },
+  { id: 'production', name: '平面与视频制作费（摄影/设计/拍摄剪辑）', tag: '内容底座', cpm: 0, roi: 0, tip: '无直接成交，摊入总成本；建议红线 ≤ 总预算 15%' },
+  { id: 'ecom', name: '电商站内收割（直通车/万相台/品牌词）', tag: '精准收割', cpm: 30, roi: 4.5, tip: '承接种草回搜流量，保护品牌词防截流' },
+  { id: 'reserve', name: '达人寄样 / 福利补贴 / 爆文追投备用金', tag: '机动储备', cpm: 50, roi: 1.5, tip: '留出 4%-8% 应对爆文追投和寄样损耗' }
+];
+
+const ROI_PRESETS = [
+  {
+    id: 'balanced', name: '均衡全案型', desc: '常规消费品首发：种草、转化、直播、声量均衡推进',
+    shares: { xhs: 25, douyin_video: 25, live: 20, weibo: 8, production: 10, ecom: 8, reserve: 4 },
+    rois: { xhs: 2.2, douyin_video: 2.8, live: 3.5, weibo: 1.0, production: 0, ecom: 4.5, reserve: 1.5 }
+  },
+  {
+    id: 'xhs_driven', name: '小红书种草驱动型', desc: '适合美妆/个护/家居/高颜值新品，靠口碑与搜索外溢',
+    shares: { xhs: 40, douyin_video: 15, live: 10, weibo: 5, production: 12, ecom: 14, reserve: 4 },
+    rois: { xhs: 2.5, douyin_video: 2.4, live: 3.2, weibo: 0.8, production: 0, ecom: 4.8, reserve: 1.5 }
+  },
+  {
+    id: 'douyin_live', name: '抖音短视频+直播冲量型', desc: '适合强演示/强痛点/快决策爆品，追求短期高转化',
+    shares: { xhs: 12, douyin_video: 33, live: 32, weibo: 3, production: 10, ecom: 6, reserve: 4 },
+    rois: { xhs: 1.8, douyin_video: 3.0, live: 3.8, weibo: 0.8, production: 0, ecom: 4.0, reserve: 1.5 }
+  },
+  {
+    id: 'weibo_buzz', name: '微博大事件声量型', desc: '适合联名/代言/重磅发布会，优先打响全网知名度',
+    shares: { xhs: 18, douyin_video: 18, live: 14, weibo: 26, production: 12, ecom: 8, reserve: 4 },
+    rois: { xhs: 2.0, douyin_video: 2.5, live: 3.2, weibo: 1.2, production: 0, ecom: 4.2, reserve: 1.2 }
+  }
+];
+
+const ROI_BENCHMARKS = [
+  { title: '保本 ROI 计算公式', desc: '保本 ROI = 1 ÷ 毛利率（例如毛利率 50% 则保本 ROI = 2.0；毛利率 60% 则保本 ROI = 1.67）。新品冷启动首月可容忍略低于保本线，但放量期必须稳定高于保本线。' },
+  { title: '制作费占比红线（≤ 15%）', desc: '平面拍摄 + 视频制作费建议控制在总预算的 10%-15%。若制作费超过 25%，会严重挤压达人与投流预算，导致“片子拍得很美但没人看”。' },
+  { title: '种草平台归因周期（7–14 天）', desc: '小红书与微博偏前端种草与声量，不能只看当天直接点击成交，需综合评估 7–14 天的品牌词回搜增长与电商站内自然流增量。' },
+  { title: '素材赛马与止损纪律', desc: '单条短视频/笔记先用 300–2000 元小额测 CTR 与完播；跑不出来立刻止损，80% 的投流预算只给验证过的前 20% 爆款素材。' }
+];
+
+module.exports = {
+  BRIEF_FIELDS, BRIEF_LABEL, STAGES, SPECIAL_FLOWS, CHANNELS,
+  TEMPLATES, TEMPLATE_GROUPS, ROI_CHANNELS, ROI_PRESETS, ROI_BENCHMARKS
+};
+
+  return module.exports;
+})();
+window.SAMPLE_PRODUCT = {
+  "brand": "云舒",
+  "name": "轻云 Pro 主动降噪耳机",
+  "category": "无线主动降噪耳机 / 3C数码",
+  "t0": "2026-06-18",
+  "audience": "22-35岁一二线城市通勤上班族与高校学生",
+  "painpoint": "早晚高峰地铁轰鸣听不清播客与网课、普通入耳式戴超过1小时耳朵胀痛发闷",
+  "positioning": "通勤路上的 4.1g 无感深度降噪口袋",
+  "sp1": "-48dB 宽频深度主动降噪，地铁高频啸叫一键静音",
+  "sp2": "单耳仅 4.1g 云感工学腔体，连续佩戴 6 小时不胀耳",
+  "sp3": "总续航 42 小时，闪充 10 分钟听歌 3 小时",
+  "evidence": "CNAS 声学实验室 -48dB 降噪认证报告、12 项声学与佩戴结构专利、小红书 100 位通勤族盲测舒适度好评率 96%",
+  "price_daily": 369,
+  "price_launch": 299,
+  "promo": "前 1000 名下单立减 70 元 + 赠定制亲肤硅胶保护套 + 30 天免费试听（不满意全额退）+ 1 年只换不修",
+  "visual_tone": "极简高级工业设计感、低饱和冷灰与云白色基底配活力橙细节、自然光实拍通勤与办公真实场景",
+  "hashtag": "#轻云Pro降噪耳机 #云舒耳机 #通勤降噪神器 #平价降噪耳机推荐",
+  "landing": "天猫云舒官方旗舰店 + 抖音官方小店（小红书/微博引导回搜天猫，抖音短视频与直播间直接挂车成交）",
+  "competitor": "对标国际大牌 599-899 元档降噪耳机：同级降噪深度但单耳轻 30%、价格不到一半（仅内部参考不出镜）",
+  "budget_total": 300000,
+  "gross_margin": 55,
+  "campaign_mode": "balanced",
+  "offline_enabled": true,
+  "live_hours": 4,
+  "sku_list": [
+    {
+      "role": "引流福利款",
+      "name": "云舒定制耳机清洁笔+防丢挂绳套装",
+      "price": 9.9,
+      "stock": 800,
+      "hook": "开播前 30 分钟限量秒杀，拉停留起号专用"
+    },
+    {
+      "role": "首发主推款",
+      "name": "轻云 Pro 主动降噪耳机（云雾白 / 极夜灰 / 晨曦橙）",
+      "price": 299,
+      "stock": 3000,
+      "hook": "首发直降 70 + 送硅胶套 + 30天试听 + 1年换新"
+    },
+    {
+      "role": "利润组合款",
+      "name": "轻云 Pro 情侣/搭子双耳礼盒装（2 台）",
+      "price": 559,
+      "stock": 600,
+      "hook": "双件再减 39 元 + 升级礼袋 + 双份配件，拉高客单价"
+    }
+  ],
+  "keywords_seed": {
+    "category_words": ["主动降噪耳机推荐", "300元以内降噪耳机", "高性价比蓝牙耳机", "学生党降噪耳机", "通勤降噪耳机"],
+    "pain_words": ["地铁太吵戴什么耳机", "戴耳机耳朵痛怎么办", "小耳朵蓝牙耳机推荐", "久戴不痛降噪耳机"],
+    "scene_words": ["早高峰通勤好物", "图书馆学习降噪耳机", "打工人办公神器", "高颜值蓝牙耳机送礼"],
+    "intercept_words": ["AirPods平替降噪", "百元降噪耳机实测横评", "千元耳机平替"]
+  },
+  "notes": {
+    "specs": "蓝牙 5.4 双设备连接、IP54 防尘防水、11mm 镀钛动圈、支持通透模式与抗风噪算法、单次续航 9h / 配合充电仓 42h",
+    "shipping": "现货顺丰/圆通 24 小时内发出（偏远地区除外）",
+    "after_sales": "7天无理由 + 30天免费试听（含运费险）+ 1年质量问题只换不修"
+  }
+};
+</script>
+<script>
+// 核心生产引擎：产品推导 + ROI/达人测算 + 排期 + 高清海报 Canvas + 真实 .pptx 生成器 + 短视频动态画布 + UTF-8 ZIP 打包器
+window.IO_ENGINES = (function () {
+  'use strict';
+
+  const {
+    BRIEF_FIELDS, BRIEF_LABEL, STAGES, SPECIAL_FLOWS, CHANNELS,
+    TEMPLATES, ROI_CHANNELS, ROI_PRESETS
+  } = window.DATA;
+
+  const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  const fmtMoney = (n) => (isFinite(n) ? Math.round(n).toLocaleString('zh-CN') : '0');
+  const fmtWan = (n) => (!isFinite(n) ? '0' : Math.abs(n) >= 10000 ? (n / 10000).toFixed(2) + ' 万' : Math.round(n).toLocaleString('zh-CN'));
+  const fmtOffset = (n) => (n === 0 ? 'T0' : n > 0 ? 'T+' + n : 'T' + n);
+  const safeSlug = (s) => String(s || 'product').trim().replace(/[\/\\:*?"<>|\s]+/g, '_').slice(0, 48) || 'product';
+  const xmlEsc = (s) => String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+  function addDays(dateStr, offset) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return { date: '未设T0', weekday: '-' };
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() + offset);
+    return {
+      date: dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'),
+      weekday: WEEKDAYS[dt.getDay()]
+    };
+  }
+
+  function toCSV(headers, rows) {
+    const ce = (v) => {
+      const s = String(v === undefined || v === null ? '' : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    return '\uFEFF' + [headers.map(ce).join(',')].concat(rows.map((r) => r.map(ce).join(','))).join('\r\n') + '\r\n';
+  }
+
+  // ---------------------------------------------------------------- 纯 JS UTF-8 ZIP 打包器（同时支持 string 与 Uint8Array）
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function buildZipBlob(files, mime) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    files.forEach((f) => {
+      const nameBytes = enc.encode(f.path);
+      const dataBytes = f.bytes instanceof Uint8Array ? f.bytes : enc.encode(String(f.content || ''));
+      const crc = crc32(dataBytes);
+      const len = dataBytes.length;
+
+      const lh = new ArrayBuffer(30);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, len, true);
+      lv.setUint32(22, len, true);
+      lv.setUint16(26, nameBytes.length, true);
+      localParts.push(new Uint8Array(lh), nameBytes, dataBytes);
+
+      const ch = new ArrayBuffer(46);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, len, true);
+      cv.setUint32(24, len, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(42, offset, true);
+      centralParts.push(new Uint8Array(ch), nameBytes);
+
+      offset += 30 + nameBytes.length + len;
+    });
+
+    const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+      type: mime || 'application/zip'
+    });
+  }
+
+  // ---------------------------------------------------------------- ROI 与达人测算
+  function computeRoi(raw, customShares, customRois) {
+    const budgetTotal = Number(raw.budget_total) > 0 ? Number(raw.budget_total) : 300000;
+    const priceLaunch = Number(raw.price_launch) > 0 ? Number(raw.price_launch) : 299;
+    const priceDaily = Number(raw.price_daily) > 0 ? Number(raw.price_daily) : Math.round(priceLaunch * 1.2);
+    const grossMargin = Number(raw.gross_margin) > 0 && Number(raw.gross_margin) <= 95 ? Number(raw.gross_margin) : 55;
+    const preset = ROI_PRESETS.find((p) => p.id === raw.campaign_mode) || ROI_PRESETS[0];
+
+    const shares = Object.assign({}, preset.shares, customShares || {});
+    const rois = Object.assign({}, preset.rois, customRois || {});
+    const shareSum = ROI_CHANNELS.reduce((a, ch) => a + (Number(shares[ch.id]) || 0), 0);
+    const breakevenRoi = 1 / (grossMargin / 100);
+    const prodShare = Number(shares.production) || 0;
+
+    let totalImpr = 0, totalGmv = 0, totalOrders = 0;
+    const rows = ROI_CHANNELS.map((ch) => {
+      const share = Number(shares[ch.id]) || 0;
+      const budget = budgetTotal * (share / 100);
+      const roi = Number(rois[ch.id]) || 0;
+      const gmv = budget * roi;
+      const orders = priceLaunch > 0 ? Math.round(gmv / priceLaunch) : 0;
+      const impr = ch.cpm > 0 ? Math.round((budget / ch.cpm) * 1000) : 0;
+      totalImpr += impr; totalGmv += gmv; totalOrders += orders;
+      return { id: ch.id, name: ch.name, tag: ch.tag, share, budget, cpm: ch.cpm, impr, roi, gmv, orders, tip: ch.tip };
+    });
+
+    const overallRoi = budgetTotal > 0 ? totalGmv / budgetTotal : 0;
+    const grossProfit = totalGmv * (grossMargin / 100);
+    const netContribution = grossProfit - budgetTotal;
+    const blendedCpm = totalImpr > 0 ? (budgetTotal / totalImpr) * 1000 : 0;
+    const cpa = totalOrders > 0 ? budgetTotal / totalOrders : 0;
+
+    const warnings = [];
+    if (Math.abs(shareSum - 100) > 0.01) warnings.push('各渠道预算占比合计 ' + shareSum + '%（需等于 100%）');
+    if (prodShare > 15) warnings.push('制作费占比 ' + prodShare + '% 超出 ≤15% 红线');
+    if (overallRoi < breakevenRoi) warnings.push('预计综合 ROI（' + overallRoi.toFixed(2) + '）低于保本线（' + breakevenRoi.toFixed(2) + '）');
+
+    const socialBudget = rows.filter((r) => ['xhs', 'douyin_video', 'weibo'].includes(r.id)).reduce((a, r) => a + r.budget, 0);
+    const kolBudget = Math.round(socialBudget * 0.65);
+    const paidAdsBudget = Math.round(socialBudget * 0.35);
+
+    const kolTiers = [
+      { tier: '头部 / 超头', sub: '50W+ 粉', ratio: 25, unitLow: 20000, unitHigh: 50000, role: '品牌定调 · 权威背书 · 切片授权', kpi: '声量曝光 + 二次投流权' },
+      { tier: '腰部垂类', sub: '5W–50W 粉', ratio: 40, unitLow: 4000, unitHigh: 12000, role: '精准种草 · 转化核心主力', kpi: 'CPE ≤12元 · 回搜/挂车 ROI' },
+      { tier: '尾部 KOC', sub: '5K–5W 粉', ratio: 25, unitLow: 600, unitHigh: 2000, role: '占领搜索首页 · 覆盖细分痛点', kpi: '收录率 ≥85% · 首图 CTR ≥8%' },
+      { tier: '素人体验官', sub: '5K 粉以下', ratio: 10, unitLow: 100, unitHigh: 350, role: '营造从众氛围 · 铺长尾口碑', kpi: '真实晒单率 ≥95%' }
+    ].map((t) => {
+      const budget = Math.round(kolBudget * (t.ratio / 100));
+      const countEst = Math.max(1, Math.round(budget / ((t.unitLow + t.unitHigh) / 2)));
+      const minC = Math.max(1, Math.floor(budget / t.unitHigh));
+      const maxC = Math.max(minC, Math.ceil(budget / t.unitLow));
+      return Object.assign({}, t, { budget, countEst, countRange: minC + '–' + maxC + ' 位' });
+    });
+
+    return {
+      budgetTotal, priceDaily, priceLaunch,
+      discountRate: priceDaily > 0 ? ((priceLaunch / priceDaily) * 10).toFixed(1) : '10.0',
+      grossMargin, preset, shareSum, breakevenRoi, rows,
+      totalImpr, totalGmv, totalOrders, overallRoi, grossProfit, netContribution,
+      blendedCpm, cpa, warnings, socialBudget, kolBudget, paidAdsBudget, kolTiers
+    };
+  }
+
+  function normalize(raw, roi) {
+    const get = (k) => (raw[k] === undefined || raw[k] === null ? '' : String(raw[k]).trim());
+    const brand = get('brand') || '品牌名';
+    const name = get('name') || '新品名称';
+    const category = get('category') || '新品消费品';
+    const sp1 = get('sp1') || '核心差异化卖点 1';
+
+    const defaults = {
+      positioning: '专为目标人群打造的「' + sp1.slice(0, 18) + '」' + category.split(/[\/／\s]/)[0],
+      sp2: get('sp2') || '轻量舒适体验升级',
+      sp3: get('sp3') || '长效品质与无忧售后保障',
+      price: '日常价 ' + roi.priceDaily + ' 元，首发到手价 ' + roi.priceLaunch + ' 元（约 ' + roi.discountRate + ' 折）',
+      promo: '首发立减 ' + Math.max(0, roi.priceDaily - roi.priceLaunch) + ' 元 + 前 500 名限量加赠 + 30 天无忧试用',
+      visual_tone: '极简高级工业质感、低饱和暖白与冷灰基底、自然光真实场景实拍',
+      hashtag: '#' + name.replace(/\s+/g, '') + ' #' + brand.replace(/\s+/g, '') + ' #' + category.split(/[\/／\s]/)[0] + '推荐',
+      landing: '天猫官方旗舰店 + 抖音小店（小红书/微博回搜天猫，抖音直接挂车）',
+      competitor: '同品类 ' + Math.round(roi.priceDaily * 1.5) + '–' + Math.round(roi.priceDaily * 2) + ' 元主流标杆款（仅内部参考不出镜）',
+      kol_plan: roi.kolTiers.map((t) => t.tier + '约 ' + t.countEst + ' 位').join(' + '),
+      goal: '首发周期 GMV ' + fmtWan(roi.totalGmv) + ' 元（约 ' + fmtMoney(roi.totalOrders) + ' 单）',
+      budget: fmtWan(roi.budgetTotal) + ' 元（' + roi.preset.name + '）',
+      target_roi: '预计综合 ROI ≥ ' + roi.overallRoi.toFixed(2) + '（保本 ROI ' + roi.breakevenRoi.toFixed(2) + '）',
+      forbid: '严禁广告法极限词（最/第一/顶级/唯一/绝对/100%）；实测数据须注明来源；严禁出现竞品商标；小红书/微博正文不留微信外链'
+    };
+
+    const brief = {};
+    BRIEF_FIELDS.forEach((f) => { brief[f.key] = get(f.key) || defaults[f.key] || ''; });
+    const skuList = Array.isArray(raw.sku_list) && raw.sku_list.length ? raw.sku_list : [
+      { role: '引流福利款', name: name + ' 定制配件 / 体验福利件', price: 9.9, stock: 500, hook: '开播前 30 分钟拉停留起号' },
+      { role: '首发主推款', name: name + ' 首发标准版', price: roi.priceLaunch, stock: Math.max(800, Math.round(roi.totalOrders * 0.7)), hook: brief.promo },
+      { role: '利润组合款', name: name + ' 双件礼盒套装', price: Math.round(roi.priceLaunch * 1.85), stock: 400, hook: '组合立省，拉高客单价' }
+    ];
+    return { brand, name, category, t0: brief.t0 || '2026-06-18', skuList, brief, notes: raw.notes || {} };
+  }
+
+  function renderTpl(id, brief) {
+    const t = TEMPLATES.find((x) => x.id === id);
+    if (!t) return '';
+    return t.body.replace(/\{(\w+)\}/g, (_, k) => brief[k] || ('【' + (BRIEF_LABEL[k] || k) + '】'));
+  }
+
+  // ---------------------------------------------------------------- 高清海报 Canvas 渲染引擎（4 规格 × 4 配色）
+  const POSTER_THEMES = {
+    editorial: { name: '极简暖白', bg1: '#FAF8F4', bg2: '#EEEAE2', ink: '#18181B', sub: '#57534E', accent: '#C94A29', card: '#FFFFFF', line: 'rgba(24,24,27,0.12)' },
+    obsidian:  { name: '曜石黑金', bg1: '#141413', bg2: '#23201D', ink: '#FAF9F6', sub: '#A8A29E', accent: '#E59D5C', card: 'rgba(255,255,255,0.07)', line: 'rgba(255,255,255,0.14)' },
+    vermilion: { name: '活力赤橙', bg1: '#B93815', bg2: '#E06236', ink: '#FFFFFF', sub: 'rgba(255,255,255,0.85)', accent: '#18181B', card: 'rgba(255,255,255,0.14)', line: 'rgba(255,255,255,0.22)' },
+    mist:      { name: '清透冷灰', bg1: '#EEF2F6', bg2: '#DFE6EE', ink: '#0F172A', sub: '#475569', accent: '#2563EB', card: '#FFFFFF', line: 'rgba(15,23,42,0.1)' }
+  };
+
+  const POSTER_FORMATS = [
+    { id: 'xhs', name: '小红书 3:4 封面', w: 900, h: 1200, ratio: '3:4', spec: '1242×1660 推荐比例' },
+    { id: 'countdown', name: '倒计时 9:16 海报', w: 900, h: 1600, ratio: '9:16', spec: '1080×1920 竖屏全渠道' },
+    { id: 'kv', name: '主视觉 16:9 KV', w: 1440, h: 810, ratio: '16:9', spec: '1920×1080 发布会/官宣' },
+    { id: 'ecom', name: '电商首图 1:1', w: 1000, h: 1000, ratio: '1:1', spec: '800×800 天猫/京东主图' }
+  ];
+
+  function wrapLines(ctx, text, maxW, maxLines) {
+    const chars = String(text || '').split('');
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < chars.length; i++) {
+      if (chars[i] === '\n') { lines.push(cur); cur = ''; continue; }
+      const next = cur + chars[i];
+      if (ctx.measureText(next).width > maxW && cur) {
+        lines.push(cur);
+        cur = chars[i];
+        if (maxLines && lines.length >= maxLines) break;
+      } else { cur = next; }
+    }
+    if (cur && (!maxLines || lines.length < maxLines)) lines.push(cur);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function renderPosterCanvas(canvas, opts) {
+    const { fmt, themeKey, ctxData, roi, headline, subline, badgeText, uploadedImg } = opts;
+    const th = POSTER_THEMES[themeKey] || POSTER_THEMES.editorial;
+    const W = fmt.w, H = fmt.h;
+    canvas.width = W;
+    canvas.height = H;
+    const g = canvas.getContext('2d');
+
+    // 背景渐变 + 细腻氛围光晕
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, th.bg1);
+    grad.addColorStop(1, th.bg2);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    g.save();
+    const rg = g.createRadialGradient(W * 0.78, H * 0.24, 10, W * 0.78, H * 0.24, Math.max(W, H) * 0.52);
+    rg.addColorStop(0, themeKey === 'obsidian' ? 'rgba(229,157,92,0.18)' : 'rgba(201,74,41,0.1)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, W, H);
+    g.restore();
+
+    const pad = Math.round(W * 0.075);
+    const fontBase = '"PingFang SC", "SF Pro Display", "Microsoft YaHei", sans-serif';
+
+    // 顶部品牌标与徽章
+    g.fillStyle = th.ink;
+    g.font = '700 ' + Math.round(W * 0.026) + 'px ' + fontBase;
+    g.fillText(ctxData.brand.toUpperCase() + '  ·  NEW LAUNCH', pad, pad + Math.round(W * 0.024));
+
+    // 右上角标签胶囊
+    const tagTxt = badgeText || (fmt.id === 'countdown' ? '首发倒计时 · ' + ctxData.t0 : '首发到手 ¥' + roi.priceLaunch);
+    g.font = '600 ' + Math.round(W * 0.022) + 'px ' + fontBase;
+    const tw = g.measureText(tagTxt).width + 36;
+    const thH = Math.round(W * 0.048);
+    roundRect(g, W - pad - tw, pad - 4, tw, thH, thH / 2);
+    g.fillStyle = th.accent;
+    g.fill();
+    g.fillStyle = '#FFFFFF';
+    g.fillText(tagTxt, W - pad - tw + 18, pad - 4 + thH * 0.68);
+
+    // 顶部分割细线
+    g.strokeStyle = th.line;
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(pad, pad + thH + 14);
+    g.lineTo(W - pad, pad + thH + 14);
+    g.stroke();
+
+    if (fmt.id === 'kv') {
+      // 16:9 左右视觉结构
+      const leftW = W * 0.5;
+      let y = pad + thH + 74;
+      g.fillStyle = th.accent;
+      g.font = '700 24px ' + fontBase;
+      g.fillText(ctxData.category, pad, y);
+      y += 58;
+      g.fillStyle = th.ink;
+      g.font = '800 58px ' + fontBase;
+      const hLines = wrapLines(g, headline || ctxData.name, leftW, 2);
+      hLines.forEach((l) => { g.fillText(l, pad, y); y += 72; });
+      y += 10;
+      g.fillStyle = th.sub;
+      g.font = '500 26px ' + fontBase;
+      wrapLines(g, subline || ctxData.brief.positioning, leftW, 2).forEach((l) => { g.fillText(l, pad, y); y += 38; });
+
+      // 底部三大卖点胶囊
+      y += 28;
+      [ctxData.brief.sp1, ctxData.brief.sp2, ctxData.brief.sp3].slice(0, 3).forEach((sp) => {
+        if (!sp) return;
+        roundRect(g, pad, y, leftW - 20, 48, 10);
+        g.fillStyle = th.card; g.fill();
+        g.strokeStyle = th.line; g.stroke();
+        g.fillStyle = th.accent; g.beginPath(); g.arc(pad + 22, y + 24, 5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = th.ink; g.font = '600 20px ' + fontBase;
+        g.fillText(sp.slice(0, 26), pad + 38, y + 31);
+        y += 60;
+      });
+
+      // 右侧产品展示舞台
+      const bx = W * 0.58, by = pad + thH + 46, bw = W - bx - pad, bh = H - by - pad - 44;
+      roundRect(g, bx, by, bw, bh, 24);
+      g.fillStyle = th.card; g.fill();
+      g.strokeStyle = th.line; g.stroke();
+      drawProductVisual(g, bx, by, bw, bh, ctxData, roi, th, uploadedImg, fontBase);
+    } else {
+      // 竖版 / 方版优雅排版（小红书 / 倒计时 / 电商首图）
+      let y = pad + thH + Math.round(H * 0.055);
+      const maxW = W - pad * 2;
+      g.fillStyle = th.ink;
+      const titleSize = fmt.id === 'ecom' ? 54 : 58;
+      g.font = '800 ' + titleSize + 'px ' + fontBase;
+      const cleanPain = ctxData.brief.painpoint.split(/[、，,。；;]/)[0] || ctxData.brief.painpoint.slice(0, 18);
+      const hLines = wrapLines(g, headline || (fmt.id === 'xhs' ? cleanPain + '？' : ctxData.name), maxW, 2);
+      hLines.forEach((l) => { g.fillText(l, pad, y); y += titleSize * 1.24; });
+
+      g.fillStyle = th.sub;
+      g.font = '500 26px ' + fontBase;
+      const sLines = wrapLines(g, subline || ctxData.brief.sp1, maxW, 2);
+      sLines.forEach((l) => { g.fillText(l, pad, y + 6); y += 38; });
+
+      // 中央产品视觉舞台
+      const stageTop = y + 26;
+      const footH = fmt.id === 'countdown' ? 230 : 185;
+      const stageH = Math.max(220, H - stageTop - pad - footH);
+      roundRect(g, pad, stageTop, maxW, stageH, 24);
+      g.fillStyle = th.card; g.fill();
+      g.strokeStyle = th.line; g.stroke();
+      drawProductVisual(g, pad, stageTop, maxW, stageH, ctxData, roi, th, uploadedImg, fontBase);
+
+      // 底部利益与背书条
+      const fy = stageTop + stageH + 26;
+      roundRect(g, pad, fy, maxW, footH - 26, 18);
+      g.fillStyle = th.card; g.fill();
+      g.strokeStyle = th.line; g.stroke();
+
+      g.fillStyle = th.accent;
+      g.font = '800 44px ' + fontBase;
+      g.fillText('¥' + roi.priceLaunch, pad + 26, fy + 64);
+      const pw = g.measureText('¥' + roi.priceLaunch).width;
+      g.fillStyle = th.sub;
+      g.font = '500 22px ' + fontBase;
+      g.fillText('日常价 ¥' + roi.priceDaily + ' · ' + ctxData.t0 + ' 首发', pad + 38 + pw, fy + 60);
+
+      g.fillStyle = th.ink;
+      g.font = '600 21px ' + fontBase;
+      const spShort2 = ctxData.brief.sp2.split(/[，,。；;]/)[0];
+      const spShort3 = ctxData.brief.sp3.split(/[，,。；;]/)[0];
+      const evLine = wrapLines(g, '✓ ' + spShort2 + '  ·  ' + spShort3, maxW - 52, 1)[0] || '';
+      g.fillText(evLine, pad + 26, fy + 112);
+
+      if (fmt.id === 'countdown') {
+        g.fillStyle = th.sub;
+        g.font = '500 20px ' + fontBase;
+        g.fillText(wrapLines(g, ctxData.brief.promo, maxW - 52, 1)[0] || '', pad + 26, fy + 156);
+      }
+    }
+
+    // 页脚极简标识
+    g.fillStyle = th.sub;
+    g.font = '500 18px ' + fontBase;
+    g.fillText(ctxData.brief.hashtag.split(' ').slice(0, 3).join('  '), pad, H - pad * 0.48);
+  }
+
+  function drawProductVisual(g, x, y, w, h, ctxData, roi, th, img, fontBase) {
+    if (img) {
+      g.save();
+      roundRect(g, x + 12, y + 12, w - 24, h - 24, 16);
+      g.clip();
+      const ir = img.width / img.height;
+      const br = (w - 24) / (h - 24);
+      let dw = w - 24, dh = h - 24, dx = x + 12, dy = y + 12;
+      if (ir > br) { dh = dw / ir; dy = y + 12 + (h - 24 - dh) / 2; }
+      else { dw = dh * ir; dx = x + 12 + (w - 24 - dw) / 2; }
+      g.drawImage(img, dx, dy, dw, dh);
+      g.restore();
+      return;
+    }
+    // 没传实拍图时：精致的抽象极简产品舞台（几何光环 + 核心指标大字）
+    const cx = x + w / 2, cy = y + h * 0.46;
+    const rad = Math.min(w, h) * 0.3;
+    g.save();
+    g.beginPath(); g.arc(cx, cy, rad * 1.18, 0, Math.PI * 2);
+    g.strokeStyle = th.line; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); g.arc(cx, cy, rad * 0.85, 0, Math.PI * 2);
+    g.fillStyle = th.accent; g.globalAlpha = 0.14; g.fill();
+    g.restore();
+
+    g.fillStyle = th.ink;
+    g.textAlign = 'center';
+    g.font = '700 ' + Math.round(Math.min(w, h) * 0.085) + 'px ' + fontBase;
+    g.fillText(ctxData.name.slice(0, 14), cx, cy + 4);
+    g.fillStyle = th.sub;
+    g.font = '500 ' + Math.round(Math.min(w, h) * 0.044) + 'px ' + fontBase;
+    g.fillText('可点击右侧「上传产品实拍图」替换此展位', cx, y + h - 34);
+    g.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------- 10 页全案 PPT 数据结构 + 真实 .pptx 文件生成器
+  function buildPptSlides(ctx, roi) {
+    return [
+      {
+        no: '01', dark: true, kicker: ctx.brand + ' · NEW PRODUCT LAUNCH',
+        title: ctx.name + ' 整合营销全案提案',
+        sub: ctx.brief.positioning + '  |  首发日 ' + ctx.t0 + '  |  宣发预算 ¥' + fmtMoney(roi.budgetTotal),
+        cards: [
+          { t: '目标 GMV', v: '¥ ' + fmtWan(roi.totalGmv), d: '预计成交约 ' + fmtMoney(roi.totalOrders) + ' 单' },
+          { t: '预计综合 ROI', v: roi.overallRoi.toFixed(2), d: '保本线 ' + roi.breakevenRoi.toFixed(2) + '（毛利 ' + roi.grossMargin + '%）' },
+          { t: '核心打法', v: roi.preset.name, d: '小红书种草 × 抖音转化 × 微博造势' }
+        ]
+      },
+      {
+        no: '02', kicker: '01 · MARKET & INSIGHT',
+        title: '目标人群画像与核心痛点切入',
+        sub: '精准锁定高痛点人群，一切内容围绕「解决真实痛点」展开',
+        cols: 2,
+        cards: [
+          { t: '核心目标人群', v: ctx.brief.audience, d: '高频使用场景明确，具备主动搜索与社媒种草决策习惯' },
+          { t: '用户强痛点（前 3 秒钩子）', v: ctx.brief.painpoint, d: '将痛点直接转化为小红书首图标题与抖音前 3 秒开场冲突' }
+        ]
+      },
+      {
+        no: '03', kicker: '02 · PRODUCT VALUE (FABE)',
+        title: '三大核心卖点与权威信任背书',
+        sub: '所有平台素材、详情页与直播话术共用同一套卖点底座',
+        cards: [
+          { t: '卖点 01 · 主钩子', v: ctx.brief.sp1, d: '首图 / 视频前 3 秒核心可视化实测卖点' },
+          { t: '卖点 02 · 体验升级', v: ctx.brief.sp2, d: '详情页核心对比屏与达人真实体验重点' },
+          { t: '卖点 03 & 权威背书', v: ctx.brief.sp3, d: '背书：' + ctx.brief.evidence }
+        ]
+      },
+      {
+        no: '04', kicker: '03 · PRICING & PROMOTION',
+        title: '价格体系、首发机制与转化阵地',
+        sub: '全渠道严守价盘底线，首发福利集中撬动预约与抢先购',
+        cols: 2,
+        cards: [
+          { t: '价格与折扣锚点', v: ctx.brief.price, d: '首发促销机制：' + ctx.brief.promo },
+          { t: '主转化阵地与承接路径', v: ctx.brief.landing, d: '对标参考（仅内部）：' + ctx.brief.competitor }
+        ]
+      },
+      {
+        no: '05', kicker: '04 · CHANNEL MATRIX',
+        title: '全域平台矩阵分工与归因闭环',
+        sub: '公域种草蓄水 → 站内搜索与直播收割 → 私域沉淀复购',
+        cols: 4,
+        cards: [
+          { t: '小红书 · 种草+搜', v: 'KFS 搜索卡位', d: '首图 CTR ≥8%，承接痛点词与品类词回搜' },
+          { t: '抖音 · 破圈+成交', v: '千川赛马 + 自播', d: '5 钩子测片 + 挂车成交 + 直播切片放量' },
+          { t: '微博 · 声量+公关', v: ctx.brief.hashtag.split(' ')[0] || '#新品首发#', d: '官微悬念 + 大 V 转发抽奖引爆话题讨论' },
+          { t: '电商 & 私域', v: '收割 + 复购池', d: '品牌词直通车保护 + 企微社群抢先购' }
+        ]
+      },
+      {
+        no: '06', kicker: '05 · KOL PYRAMID',
+        title: '达人金字塔分层投放与人数规划',
+        sub: '达人采买预算 ¥' + fmtMoney(roi.kolBudget) + '（另留 ¥' + fmtMoney(roi.paidAdsBudget) + ' 爆文加热），1:5 冗余建库排雷',
+        cols: 4,
+        cards: roi.kolTiers.map((t) => ({
+          t: t.tier + '（' + t.ratio + '%）',
+          v: t.countRange,
+          d: '预算 ¥' + fmtMoney(t.budget) + ' · ' + t.role
+        }))
+      },
+      {
+        no: '07', kicker: '06 · CREATIVE & LIVE ENGINE',
+        title: '平面、视频与首发直播三大爆发打法',
+        sub: '先定视觉锤，再用信息流赛马跑出爆款素材，最终由首发大场集中变现',
+        cards: [
+          { t: '平面视觉资产', v: 'KV + 3 版测图首图 + 10 屏详情', d: '视觉调性：' + ctx.brief.visual_tone },
+          { t: '短视频赛马', v: '1 条主拍拆 8 条信息流变体', d: '单条 500 元测 3s 完播 ≥40% 再放量' },
+          { t: '直播首发大场', v: '引流10% / 主推60% / 利润20%', d: '15 分钟循环过品 + 播后 2h 高光切片投流' }
+        ]
+      },
+      {
+        no: '08', kicker: '07 · LAUNCH TIMELINE',
+        title: 'T-60 至 T+90 全周期推进节奏',
+        sub: '以首发日 ' + ctx.t0 + ' 为原点倒推 7 阶段 45 项核心交付任务',
+        cols: 4,
+        cards: [
+          { t: 'T-60 ~ T-28 筹备', v: addDays(ctx.t0, -60).date.slice(5) + ' 起', d: '策略定盘、ROI 测算、视觉拍摄与详情页定稿' },
+          { t: 'T-35 ~ T-10 建联', v: addDays(ctx.t0, -35).date.slice(5) + ' 起', d: '视频赛马测片、达人排雷签约、寄样与审稿' },
+          { t: 'T-21 ~ T-1 蓄水', v: addDays(ctx.t0, -21).date.slice(5) + ' 起', d: '小红书卡词、抖音蓄 A3、微博话题倒计时' },
+          { t: 'T0 ~ T+90 爆发复盘', v: ctx.t0.slice(5) + ' 首发', d: '全网官宣 + 直播冲量 + 关停亏损计划放量' }
+        ]
+      },
+      {
+        no: '09', kicker: '08 · BUDGET & ROI FORECAST',
+        title: '宣发预算拆解与投产比（ROI）模型',
+        sub: '总预算 ¥' + fmtMoney(roi.budgetTotal) + ' · 保本 ROI ' + roi.breakevenRoi.toFixed(2) + ' · 预计综合 ROI ' + roi.overallRoi.toFixed(2) + ' · 预计 GMV ¥' + fmtMoney(roi.totalGmv),
+        cols: 4,
+        cards: roi.rows.slice(0, 4).map((r) => ({
+          t: r.name.split('（')[0] + '（' + r.share + '%）',
+          v: '¥ ' + fmtMoney(r.budget),
+          d: '目标 ROI ' + r.roi.toFixed(1) + ' · 预计 GMV ¥' + fmtWan(r.gmv)
+        }))
+      },
+      {
+        no: '10', dark: true, kicker: '09 · COMPLIANCE & NEXT ACTIONS',
+        title: '合规红线、风险预案与立即启动项',
+        sub: '研发、销售、营销三方签字对齐后立即进入视觉与达人建联阶段',
+        cols: 2,
+        cards: [
+          { t: '广告法与平台审核红线', v: '零极限词 · 实测标来源 · 不提竞品', d: ctx.brief.forbid },
+          { t: '本周立即启动 3 件事', v: '1. 锁定产品信息卡与价盘  2. 下发平面/视频 Brief  3. 启动 1:5 达人建联排雷', d: '全套 36 份执行物料与 CSV 排期已同步就绪' }
+        ]
+      }
+    ];
+  }
+
+  // 真正的 OOXML .pptx 文件构建器（PowerPoint / WPS / Keynote 原生打开可编辑）
+  function buildPptxBlob(ctx, roi) {
+    const slides = buildPptSlides(ctx, roi);
+    const files = [];
+
+    const slideOverrides = slides.map((_, i) =>
+      `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
+    ).join('');
+
+    files.push({
+      path: '[Content_Types].xml',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+  ${slideOverrides}
+</Types>`
+    });
+
+    files.push({
+      path: '_rels/.rels',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`
+    });
+
+    const sldIdLst = slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 2}"/>`).join('');
+    files.push({
+      path: 'ppt/presentation.xml',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>
+  <p:sldIdLst>${sldIdLst}</p:sldIdLst>
+  <p:sldSz cx="12192000" cy="6858000"/>
+  <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`
+    });
+
+    const presRels = slides.map((_, i) =>
+      `<Relationship Id="rId${i + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`
+    ).join('');
+    files.push({
+      path: 'ppt/_rels/presentation.xml.rels',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+  ${presRels}
+</Relationships>`
+    });
+
+    files.push({
+      path: 'ppt/theme/theme1.xml',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="EditorialStudio">
+  <a:themeElements>
+    <a:clrScheme name="Editorial">
+      <a:dk1><a:srgbClr val="141413"/></a:dk1><a:lt1><a:srgbClr val="FAF9F6"/></a:lt1>
+      <a:dk2><a:srgbClr val="292524"/></a:dk2><a:lt2><a:srgbClr val="F2F0EB"/></a:lt2>
+      <a:accent1><a:srgbClr val="C94A29"/></a:accent1><a:accent2><a:srgbClr val="16794C"/></a:accent2>
+      <a:accent3><a:srgbClr val="44403C"/></a:accent3><a:accent4><a:srgbClr val="78716C"/></a:accent4>
+      <a:accent5><a:srgbClr val="D97706"/></a:accent5><a:accent6><a:srgbClr val="2563EB"/></a:accent6>
+      <a:hlink><a:srgbClr val="C94A29"/></a:hlink><a:folHlink><a:srgbClr val="78716C"/></a:folHlink>
+    </a:clrScheme>
+    <a:fontScheme name="StudioFont">
+      <a:majorFont><a:latin typeface="Helvetica Neue"/><a:ea typeface="PingFang SC"/><a:cs typeface="Helvetica Neue"/></a:majorFont>
+      <a:minorFont><a:latin typeface="Helvetica Neue"/><a:ea typeface="PingFang SC"/><a:cs typeface="Helvetica Neue"/></a:minorFont>
+    </a:fontScheme>
+    <a:fmtScheme name="StudioFmt">
+      <a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>
+      <a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="28575"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>
+      <a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>
+      <a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst>
+    </a:fmtScheme>
+  </a:themeElements>
+</a:theme>`
+    });
+
+    files.push({
+      path: 'ppt/slideMasters/slideMaster1.xml',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+  <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`
+    });
+    files.push({
+      path: 'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`
+    });
+    files.push({
+      path: 'ppt/slideLayouts/slideLayout1.xml',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank">
+  <p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+</p:sldLayout>`
+    });
+    files.push({
+      path: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`
+    });
+
+    const shapeBox = (id, x, y, cx, cy, fillHex, borderHex, paras) => {
+      const fill = fillHex ? `<a:solidFill><a:srgbClr val="${fillHex}"/></a:solidFill>` : '<a:noFill/>';
+      const ln = borderHex ? `<a:ln w="12700"><a:solidFill><a:srgbClr val="${borderHex}"/></a:solidFill></a:ln>` : '<a:ln><a:noFill/></a:ln>';
+      const pXml = paras.map((p) =>
+        `<a:p><a:pPr spcBef="${p.sb || 0}" spcAft="${p.sa || 60}"/><a:r><a:rPr lang="zh-CN" sz="${p.sz || 1400}" b="${p.b ? 1 : 0}"><a:solidFill><a:srgbClr val="${p.color || '141413'}"/></a:solidFill><a:latin typeface="Helvetica Neue"/><a:ea typeface="PingFang SC"/></a:rPr><a:t>${xmlEsc(p.text)}</a:t></a:r></a:p>`
+      ).join('');
+      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Box${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="${fillHex ? 'roundRect' : 'rect'}"><a:avLst/></a:prstGeom>${fill}${ln}</p:spPr><p:txBody><a:bodyPr wrap="square" lIns="140000" tIns="110000" rIns="140000" bIns="100000"/><a:lstStyle/>${pXml}</p:txBody></p:sp>`;
+    };
+
+    slides.forEach((s, idx) => {
+      const dark = !!s.dark;
+      const bg = dark ? '161514' : 'FAF9F6';
+      const ink = dark ? 'FAF9F6' : '141413';
+      const sub = dark ? 'A8A29E' : '6F6E69';
+      const accent = dark ? 'F08C67' : 'C94A29';
+      const cardBg = dark ? '242220' : 'FFFFFF';
+      const cardBorder = dark ? '3A3632' : 'E6E3DC';
+
+      let shapes = '';
+      let sid = 2;
+      // Kicker + Title + Sub
+      shapes += shapeBox(sid++, 640000, 420000, 10900000, 1750000, null, null, [
+        { text: s.kicker, sz: 1100, b: true, color: accent, sa: 80 },
+        { text: s.title, sz: 2800, b: true, color: ink, sa: 100 },
+        { text: s.sub, sz: 1400, b: false, color: sub, sa: 0 }
+      ]);
+
+      // Cards grid
+      const cards = s.cards || [];
+      const cols = Math.min(cards.length || 1, s.cols || 3);
+      const totalW = 10912000;
+      const gap = 220000;
+      const cw = Math.floor((totalW - gap * (cols - 1)) / cols);
+      const ch = 3100000;
+      const startY = 2500000;
+      cards.forEach((c, ci) => {
+        const cx = 640000 + ci * (cw + gap);
+        shapes += shapeBox(sid++, cx, startY, cw, ch, cardBg, cardBorder, [
+          { text: c.t, sz: 1200, b: true, color: accent, sa: 140 },
+          { text: c.v, sz: 1800, b: true, color: ink, sa: 180 },
+          { text: c.d, sz: 1250, b: false, color: sub, sa: 0 }
+        ]);
+      });
+
+      // Footer
+      shapes += shapeBox(sid++, 640000, 6100000, 10912000, 420000, null, null, [
+        { text: ctx.brand + ' ' + ctx.name + ' · 全案整合营销提案    |    ' + s.no + ' / ' + String(slides.length).padStart(2, '0'), sz: 1000, color: sub }
+      ]);
+
+      files.push({
+        path: `ppt/slides/slide${idx + 1}.xml`,
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${bg}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes}</p:spTree></p:cSld>
+</p:sld>`
+      });
+      files.push({
+        path: `ppt/slides/_rels/slide${idx + 1}.xml.rels`,
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`
+      });
+    });
+
+    return buildZipBlob(files, 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+  }
+
+  // ---------------------------------------------------------------- 短视频分镜与 9:16 动态画布渲染器
+  function buildVideoHooks(ctx, roi) {
+    return [
+      { id: 'A', name: '钩子 A · 强痛点吐槽', line: '每次「' + ctx.brief.painpoint.slice(0, 18) + '」，真的想直接摔了！', visual: '第一视角痛点特写 + 红色大字警告' },
+      { id: 'B', name: '钩子 B · 人群点名', line: '所有 ' + ctx.brief.audience.slice(0, 14) + ' 先别划走，终于有救了！', visual: '主播直视镜头招手 + 人群标签花字' },
+      { id: 'C', name: '钩子 C · 实测结果前置', line: '看清楚！这就是「' + ctx.brief.sp1.slice(0, 18) + '」的真实差距！', visual: '1 秒直给核心实测对比画面' },
+      { id: 'D', name: '钩子 D · 反常识悬念', line: '花大几百买的，居然打不过这个 ¥' + roi.priceLaunch + ' 的？', visual: '价格对比手势 + 悬念音效' },
+      { id: 'E', name: '钩子 E · 首发福利直给', line: ctx.t0 + ' 首发福利来了，' + ctx.name + ' 这次把价打穿了！', visual: '开箱特写 + 首发价大贴片' }
+    ];
+  }
+
+  function buildVideoShots(ctx, roi, hook) {
+    return [
+      { t0: 0, t1: 3, range: '00–03s', name: '黄金前 3 秒钩子', shot: '近景 / 强对比', voice: hook.line, caption: hook.line, visual: hook.visual, bg: ['#1f1310', '#3d1c14'] },
+      { t0: 3, t1: 8, range: '03–08s', name: '亮出产品定调', shot: '手持特写 + 旋转', voice: '今天主角就是 ' + ctx.brand + ' ' + ctx.name + ' —— ' + ctx.brief.positioning, caption: ctx.brand + ' ' + ctx.name, visual: '产品 4K 质感特写慢动作', bg: ['#141417', '#262730'] },
+      { t0: 8, t1: 15, range: '08–15s', name: '主卖点 1 可视化实测', shot: '实验分屏特写', voice: '最核心的是 ' + ctx.brief.sp1 + '，前后差距肉眼可见！', caption: ctx.brief.sp1, visual: '前后对比实测演示 + 数据角标', bg: ['#0f1c18', '#1b352c'] },
+      { t0: 15, t1: 21, range: '15–21s', name: '次卖点 2 & 3 体验', shot: '使用场景快切', voice: '加上 ' + ctx.brief.sp2 + '，还有 ' + ctx.brief.sp3, caption: ctx.brief.sp2, visual: '通勤/居家真实上手体验画面', bg: ['#171622', '#2b2840'] },
+      { t0: 21, t1: 26, range: '21–26s', name: '权威证据与背书', shot: '证书/数据动效卡', voice: '真不是瞎吹，有 ' + ctx.brief.evidence + ' 摆在这！', caption: '权威实测认证', visual: '检测报告/专利高亮弹窗', bg: ['#1c1917', '#352e29'] },
+      { t0: 26, t1: 30, range: '26–30s', name: '首发机制逼单 CTA', shot: '定格价格大卡', voice: '现在首发到手 ¥' + roi.priceLaunch + '，' + ctx.brief.promo + '，点左下角马上锁单！', caption: '首发价 ¥' + roi.priceLaunch + ' 立即抢购', visual: '产品定格 + 左下角小黄车引导手势', bg: ['#7c2d12', '#c94a29'] }
+    ];
+  }
+
+  function renderVideoFrame(canvas, ctxData, roi, shots, sec, showSafeZone) {
+    const W = 540, H = 960;
+    if (canvas.width !== W) { canvas.width = W; canvas.height = H; }
+    const g = canvas.getContext('2d');
+    const shot = shots.find((s) => sec >= s.t0 && sec < s.t1) || shots[shots.length - 1];
+    const fontBase = '"PingFang SC", "SF Pro Display", "Microsoft YaHei", sans-serif';
+
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, shot.bg[0]);
+    grad.addColorStop(1, shot.bg[1]);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    // 顶部进度条
+    g.fillStyle = 'rgba(255,255,255,0.18)';
+    g.fillRect(24, 24, W - 48, 5);
+    g.fillStyle = '#F08C67';
+    g.fillRect(24, 24, (W - 48) * Math.min(1, sec / 30), 5);
+
+    // 镜头标签
+    roundRect(g, 24, 48, 176, 34, 17);
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.fill();
+    g.fillStyle = '#F08C67';
+    g.font = '700 15px ' + fontBase;
+    g.fillText(shot.range + ' · ' + shot.shot.slice(0, 6), 38, 70);
+
+    // 中央视觉区
+    g.fillStyle = 'rgba(255,255,255,0.08)';
+    roundRect(g, 36, 170, W - 72, 310, 22); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1; g.stroke();
+
+    g.fillStyle = 'rgba(255,255,255,0.55)';
+    g.font = '600 16px ' + fontBase;
+    g.textAlign = 'center';
+    g.fillText('【拍摄画面提示】', W / 2, 232);
+    g.fillStyle = '#FFFFFF';
+    g.font = '700 24px ' + fontBase;
+    wrapLines(g, shot.visual, W - 120, 3).forEach((l, i) => g.fillText(l, W / 2, 286 + i * 38));
+    g.fillStyle = '#F08C67';
+    g.font = '600 18px ' + fontBase;
+    g.fillText(ctxData.brand + ' · ' + ctxData.name, W / 2, 444);
+
+    // 中下部大花字（抖音安全区内）
+    roundRect(g, 32, 535, W - 110, 155, 16);
+    g.fillStyle = 'rgba(0,0,0,0.46)'; g.fill();
+    g.fillStyle = '#FFE8A3';
+    g.font = '800 26px ' + fontBase;
+    g.textAlign = 'left';
+    wrapLines(g, shot.caption, W - 146, 3).forEach((l, i) => g.fillText(l, 52, 582 + i * 38));
+
+    // 口播字幕条
+    g.fillStyle = 'rgba(255,255,255,0.86)';
+    g.font = '500 16px ' + fontBase;
+    wrapLines(g, '口播：' + shot.voice, W - 120, 2).forEach((l, i) => g.fillText(l, 32, 742 + i * 24));
+
+    // 安全区叠加提示
+    if (showSafeZone) {
+      g.strokeStyle = 'rgba(255, 80, 80, 0.55)';
+      g.setLineDash([6, 6]);
+      g.strokeRect(18, 110, W - 98, H - 300);
+      g.setLineDash([]);
+      g.fillStyle = 'rgba(255, 80, 80, 0.78)';
+      g.font = '600 13px ' + fontBase;
+      g.fillText('抖音/红书 字幕安全区（避开右侧图标与底部文案）', 26, 130);
+    }
+
+    // 底部时间标
+    g.fillStyle = 'rgba(255,255,255,0.6)';
+    g.font = '600 14px ' + fontBase;
+    g.fillText(sec.toFixed(1) + 's / 30.0s', 32, H - 36);
+  }
+
+  // ---------------------------------------------------------------- 全套文本素材字典（按类目严格归类）
+  function buildTextLibrary(ctx, roi) {
+    const schedRows = [];
+    const schedMd = ['# ' + ctx.brand + ' ' + ctx.name + ' · T-60 至 T+90 全案排期日历（T0 = ' + ctx.t0 + '）', ''];
+    STAGES.forEach((st) => {
+      schedMd.push('## 阶段 ' + st.index + '：' + st.name + '（' + st.range + '）');
+      st.tasks.forEach((t) => {
+        const d = addDays(ctx.t0, t.offset);
+        schedMd.push('- [' + fmtOffset(t.offset) + ' ' + d.date + ' ' + d.weekday + '] ' + t.title + '（交付：' + t.deliverable + '｜负责：' + t.owner + '）');
+        schedRows.push(['阶段' + st.index + ' ' + st.name, t.id, fmtOffset(t.offset), d.date, d.weekday, t.title, t.deliverable, t.owner, t.criteria]);
+      });
+      schedMd.push('');
+    });
+    const schedCsv = toCSV(['所属阶段', '任务ID', '相对节点', '计划日期', '星期', '任务事项', '核心交付物', '负责人', '验收标准'], schedRows);
+    const roiCsv = toCSV(
+      ['渠道', '角色', '占比', '预算(元)', '参考CPM', '预计曝光', '目标ROI', '预计GMV(元)', '预计单量'],
+      roi.rows.map((r) => [r.name, r.tag, r.share + '%', Math.round(r.budget), r.cpm, r.impr, r.roi, Math.round(r.gmv), r.orders])
+    );
+
+    const catBase = ctx.category.split(/[\/／\s,，]+/)[0] || ctx.category;
+    const keywords = '【统一主话题】\n' + ctx.brief.hashtag + '\n\n' +
+      '【品牌防守词】' + [ctx.brand, ctx.name, ctx.name + '测评', ctx.name + '怎么样'].join(' / ') + '\n' +
+      '【核心品类词】' + [catBase + '推荐', '高性价比' + catBase, '平价' + catBase, catBase + '怎么选'].join(' / ') + '\n' +
+      '【痛点需求词】' + [ctx.brief.painpoint.slice(0, 14), catBase + '避坑', catBase + '实测对比'].join(' / ') + '\n' +
+      '【人群场景词】' + [ctx.brief.audience.slice(0, 10) + '必备', '送礼推荐' + catBase, '通勤好物'].join(' / ');
+
+    const aiPrompt = '请基于以下产品与预算基线，输出可直接发布的深度创意成稿（严禁占位符）：\n' +
+      '- 产品：' + ctx.brand + ' ' + ctx.name + '（' + ctx.category + '，首发日 ' + ctx.t0 + '）\n' +
+      '- 人群与痛点：' + ctx.brief.audience + ' ｜ ' + ctx.brief.painpoint + '\n' +
+      '- 定位与卖点：' + ctx.brief.positioning + ' ｜ ① ' + ctx.brief.sp1 + ' ② ' + ctx.brief.sp2 + ' ③ ' + ctx.brief.sp3 + '\n' +
+      '- 背书与机制：' + ctx.brief.evidence + ' ｜ ' + ctx.brief.price + ' ｜ ' + ctx.brief.promo + '\n' +
+      '- 预算与 ROI：¥' + fmtMoney(roi.budgetTotal) + '（' + roi.preset.name + '），保本 ROI ' + roi.breakevenRoi.toFixed(2) + '，目标 ROI ' + roi.overallRoi.toFixed(2) + '，目标 GMV ¥' + fmtMoney(roi.totalGmv) + '\n' +
+      '- 合规红线：' + ctx.brief.forbid + '\n\n' +
+      '请输出：1）详情页 10 屏完整文案与画面指令；2）抖音 30s 逐秒分镜；3）小红书 3 篇不同人设爆款笔记；4）直播 15 分钟循环逐字稿；5）微博官宣+3 位大 V 差异化博文。';
+
+    return {
+      // 文案类
+      xhs: renderTpl('xhs', ctx.brief),
+      weibo_post: renderTpl('weibo_post', ctx.brief),
+      live: renderTpl('live', ctx.brief),
+      brief_live: renderTpl('brief_live', ctx.brief),
+      detail: renderTpl('detail', ctx.brief),
+      private: renderTpl('private', ctx.brief),
+      faq: renderTpl('faq', ctx.brief),
+      countdown: renderTpl('countdown', ctx.brief),
+      fab: renderTpl('fab', ctx.brief),
+      // 平面与视频 Brief
+      brief_graphic: renderTpl('brief_graphic', ctx.brief),
+      brief_video: renderTpl('brief_video', ctx.brief),
+      douyin: renderTpl('douyin', ctx.brief),
+      // 达人商务类
+      brief_xhs: renderTpl('brief_xhs', ctx.brief),
+      brief_douyin: renderTpl('brief_douyin', ctx.brief),
+      brief_weibo: renderTpl('brief_weibo', ctx.brief),
+      kol_outreach: renderTpl('kol_outreach', ctx.brief),
+      kol: renderTpl('kol', ctx.brief),
+      kol_screen: CHANNELS.kol.find((c) => c.id === 'kol_screen').materials.join('\n'),
+      kol_qa: CHANNELS.kol.find((c) => c.id === 'kol_qa').materials.join('\n'),
+      // 策略、线下、复盘
+      plan: renderTpl('plan', ctx.brief),
+      guide: renderTpl('guide', ctx.brief),
+      event: renderTpl('event', ctx.brief),
+      review: renderTpl('review', ctx.brief),
+      roi_report: renderTpl('roi_report', ctx.brief),
+      keywords,
+      aiPrompt,
+      schedMd: schedMd.join('\n'),
+      schedCsv,
+      roiCsv
+    };
+  }
+
+  function parseNaturalText(text, base) {
+    const p = Object.assign({}, base);
+    const pick = (res) => {
+      for (const re of res) { const m = text.match(re); if (m && m[1] && m[1].trim()) return m[1].trim(); }
+      return '';
+    };
+    const b = pick([/(?:品牌名?|品牌)[：:\s]+([^\n，,；;]+)/]);
+    const n = pick([/(?:产品名?称?|产品|品名)[：:\s]+([^\n，,；;]+)/]);
+    const cat = pick([/(?:品类|类别|类目)[：:\s]+([^\n，,；;]+)/]);
+    const t0 = pick([/(?:首发日?期?|上市日期|T0)[：:\s]+(\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2})/i]);
+    const aud = pick([/(?:目标人群|人群|受众)[：:\s]+([^\n]+)/]);
+    const pain = pick([/(?:核心痛点|痛点)[：:\s]+([^\n]+)/]);
+    const sp = pick([/(?:核心卖点|主卖点|卖点1?)[：:\s]+([^\n]+)/]);
+    const ev = pick([/(?:核心证据|背书|证据|认证)[：:\s]+([^\n]+)/]);
+    const promo = pick([/(?:促销机制|首发福利|福利|机制)[：:\s]+([^\n]+)/]);
+    if (b) p.brand = b;
+    if (n) p.name = n;
+    if (cat) p.category = cat;
+    if (t0) { const x = t0.split(/[-\/.]/).map((v) => v.padStart(2, '0')); p.t0 = x[0] + '-' + x[1] + '-' + x[2]; }
+    if (aud) p.audience = aud;
+    if (pain) p.painpoint = pain;
+    if (sp) {
+      const arr = sp.split(/[；;。|｜]/).map((s) => s.trim()).filter(Boolean);
+      if (arr[0]) p.sp1 = arr[0];
+      if (arr[1]) p.sp2 = arr[1];
+      if (arr[2]) p.sp3 = arr[2];
+    }
+    if (ev) p.evidence = ev;
+    if (promo) p.promo = promo;
+    const md = text.match(/日常价?[：:\s]*(\d+(?:\.\d+)?)/);
+    const ml = text.match(/(?:首发价?|到手价?|促销价)[：:\s]*(\d+(?:\.\d+)?)/);
+    const mb = text.match(/预算[：:\s]*(\d+(?:\.\d+)?)\s*(万)?/);
+    const mm = text.match(/毛利率?[：:\s]*(\d+(?:\.\d+)?)\s*%?/);
+    if (md) p.price_daily = Number(md[1]);
+    if (ml) p.price_launch = Number(ml[1]);
+    if (mb) p.budget_total = Math.round(Number(mb[1]) * (mb[2] ? 10000 : 1));
+    if (mm) p.gross_margin = Number(mm[1]);
+    return p;
+  }
+
+  return {
+    POSTER_THEMES, POSTER_FORMATS,
+    fmtMoney, fmtWan, fmtOffset, safeSlug, addDays,
+    computeRoi, normalize, buildZipBlob, buildPptSlides, buildPptxBlob,
+    renderPosterCanvas, buildVideoHooks, buildVideoShots, renderVideoFrame,
+    buildTextLibrary, parseNaturalText
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const E = window.IO_ENGINES;
+  const { STAGES, ROI_PRESETS } = window.DATA;
+  const SAMPLE = window.SAMPLE_PRODUCT;
+  const STORAGE_KEY = 'sy_creative_workbench_v2';
+
+  const esc = (s) => String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // 精致 1.7px 单线 SVG 图标
+  const ICONS = {
+    poster: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>',
+    ppt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h6M7 13h10"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="m17 10 4-2.5v9L17 14Z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    kol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M22 20a4.5 4.5 0 0 0-4.5-4.5"/></svg>',
+    ops: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M14 14h2M8 18h6"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>',
+    copySm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+  };
+
+  function loadState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (s && s.product) return s;
+    } catch (_) {}
+    return {
+      product: JSON.parse(JSON.stringify(SAMPLE)),
+      customShares: null,
+      customRois: null,
+      edits: {}
+    };
+  }
+
+  let state = loadState();
+  const ui = {
+    cat: 'poster',        // poster | ppt | video | copy | kol | ops
+    inputOpen: false,
+    showAdv: false,
+    showParser: false,
+    parserText: '',
+    // 海报工坊状态
+    posterFmt: 'xhs',
+    posterTheme: 'editorial',
+    posterHeadline: '',
+    posterSubline: '',
+    posterBadge: '',
+    posterSubTab: 'canvas', // canvas | brief | spec
+    uploadedImg: null,
+    // PPT 工坊状态
+    slideIdx: 0,
+    // 视频工坊状态
+    videoHookId: 'A',
+    videoSec: 0,
+    videoPlaying: false,
+    videoSafeZone: true,
+    videoSubTab: 'studio', // studio | brief
+    // 文案工坊状态
+    copySub: 'xhs',       // xhs | weibo_post | live | detail | private | faq | fab
+    copyEditing: false,
+    // 达人工坊状态
+    kolSub: 'brief_xhs',  // brief_xhs | brief_douyin | brief_weibo | kol_outreach | kol | kol_screen
+    // 物料排期状态
+    opsSub: 'roi',        // roi | schedule | offline | compliance | ai
+    stageFilter: 'all'
+  };
+
+  let videoTimer = null;
+  let toastTimer = null;
+  let CUR = { roi: null, ctx: null, lib: null, slides: null };
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function toast(msg) {
+    let el = document.getElementById('wsToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'wsToast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+  }
+
+  function copyText(text, label) {
+    const fb = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(label || '已复制'); } catch (_) { toast('请手动选中复制'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(label || '已复制'), fb);
+    } else fb();
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 150);
+  }
+
+  function getLibText(key) {
+    return state.edits[key] !== undefined ? state.edits[key] : (CUR.lib[key] || '');
+  }
+
+  function stopVideoLoop() {
+    if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+    ui.videoPlaying = false;
+  }
+
+  // ---------------------------------------------------------------- 产品录入抽屉（默认收起，保持页面极简精致）
+  function renderInputDrawer() {
+    if (!ui.inputOpen) return '';
+    const p = state.product;
+    return (
+      '<section class="input-drawer">' +
+        '<div class="sec-head">' +
+          '<div><div class="sec-title">产品信息档案 · 改一次，海报 / PPT / 视频 / 文案 / 达人 / 排期全联动</div><div class="sec-sub">只需填核心 10 项，其余由引擎自动推导；也支持粘贴一段话自动识别</div></div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button class="btn btn-xs" data-act="toggle-parser">' + (ui.showParser ? '收起文本识别' : '粘贴一段话自动填表') + '</button>' +
+            '<button class="btn btn-xs" data-act="load-sample">恢复示例</button>' +
+            '<button class="btn btn-xs" data-act="clear-prod">清空</button>' +
+            '<button class="btn btn-xs btn-dark" data-act="toggle-input">完成并收起</button>' +
+          '</div>' +
+        '</div>' +
+        (ui.showParser
+          ? '<div style="margin-bottom:12px;padding:10px;border-radius:var(--s-rs);background:var(--s-soft);border:1px solid var(--s-line)">' +
+              '<textarea class="ta" rows="3" data-in="parser" placeholder="粘贴包含品牌、产品、品类、首发日、人群、痛点、卖点、日常价/首发价、预算、毛利率的任意文字…">' + esc(ui.parserText) + '</textarea>' +
+              '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn btn-xs btn-accent" data-act="run-parser">识别并填入</button></div>' +
+            '</div>'
+          : '') +
+        '<div class="grid-4" style="margin-bottom:10px">' +
+          '<div class="fld"><label>品牌名</label><input class="in" data-f="brand" value="' + esc(p.brand) + '"></div>' +
+          '<div class="fld"><label>产品名称</label><input class="in" data-f="name" value="' + esc(p.name) + '"></div>' +
+          '<div class="fld"><label>产品品类</label><input class="in" data-f="category" value="' + esc(p.category) + '"></div>' +
+          '<div class="fld"><label>首发日期 T0</label><input class="in" type="date" data-f="t0" value="' + esc(p.t0) + '"></div>' +
+        '</div>' +
+        '<div class="grid-2" style="margin-bottom:10px">' +
+          '<div class="fld"><label>目标人群画像</label><input class="in" data-f="audience" value="' + esc(p.audience) + '"></div>' +
+          '<div class="fld"><label>核心卖点 1（主钩子）</label><input class="in" data-f="sp1" value="' + esc(p.sp1) + '"></div>' +
+          '<div class="fld"><label>用户核心痛点</label><input class="in" data-f="painpoint" value="' + esc(p.painpoint) + '"></div>' +
+          '<div class="fld"><label>核心证据 / 权威背书</label><input class="in" data-f="evidence" value="' + esc(p.evidence) + '"></div>' +
+        '</div>' +
+        '<div class="grid-4">' +
+          '<div class="fld"><label>日常价（元）</label><input class="in" type="number" data-f="price_daily" value="' + esc(p.price_daily) + '"></div>' +
+          '<div class="fld"><label>首发价（元）</label><input class="in" type="number" data-f="price_launch" value="' + esc(p.price_launch) + '"></div>' +
+          '<div class="fld"><label>宣发预算（元）</label><input class="in" type="number" step="1000" data-f="budget_total" value="' + esc(p.budget_total) + '"></div>' +
+          '<div class="fld"><label>毛利率（%）</label><input class="in" type="number" data-f="gross_margin" value="' + esc(p.gross_margin) + '"></div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--s-line)">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:11.5px;color:var(--s-sub)">推广打法：</span>' +
+            ROI_PRESETS.map((m) => '<button class="sub-tab ' + (p.campaign_mode === m.id ? 'active' : '') + '" data-act="mode" data-mode="' + m.id + '">' + esc(m.name) + '</button>').join('') +
+          '</div>' +
+          '<button class="btn btn-xs" data-act="toggle-adv">' + (ui.showAdv ? '收起进阶字段 ▲' : '展开进阶字段（卖点2/3、机制、合规）▼') + '</button>' +
+        '</div>' +
+        (ui.showAdv
+          ? '<div class="grid-2" style="margin-top:10px">' +
+              '<div class="fld"><label>一句话定位</label><input class="in" data-f="positioning" value="' + esc(p.positioning) + '"></div>' +
+              '<div class="fld"><label>视觉调性</label><input class="in" data-f="visual_tone" value="' + esc(p.visual_tone) + '"></div>' +
+              '<div class="fld"><label>卖点 2</label><input class="in" data-f="sp2" value="' + esc(p.sp2) + '"></div>' +
+              '<div class="fld"><label>卖点 3</label><input class="in" data-f="sp3" value="' + esc(p.sp3) + '"></div>' +
+              '<div class="fld span-2"><label>首发促销机制</label><input class="in" data-f="promo" value="' + esc(p.promo) + '"></div>' +
+              '<div class="fld"><label>主推话题与搜索词</label><input class="in" data-f="hashtag" value="' + esc(p.hashtag) + '"></div>' +
+              '<div class="fld"><label>主转化阵地</label><input class="in" data-f="landing" value="' + esc(p.landing) + '"></div>' +
+              '<div class="fld span-2"><label>合规禁区与审核红线</label><input class="in" data-f="forbid" value="' + esc(p.forbid) + '"></div>' +
+            '</div>'
+          : '') +
+      '</section>'
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 1：海报与平面工坊
+  function renderPosterStudio() {
+    const fmt = E.POSTER_FORMATS.find((f) => f.id === ui.posterFmt) || E.POSTER_FORMATS[0];
+    return (
+      '<div class="sub-tabs">' +
+        '<button class="sub-tab ' + (ui.posterSubTab === 'canvas' ? 'active' : '') + '" data-act="psub" data-v="canvas">在线出图 · 4 套高清海报</button>' +
+        '<button class="sub-tab ' + (ui.posterSubTab === 'brief' ? 'active' : '') + '" data-act="psub" data-v="brief">平面视觉设计 Brief</button>' +
+        '<button class="sub-tab ' + (ui.posterSubTab === 'spec' ? 'active' : '') + '" data-act="psub" data-v="spec">全渠道尺寸与安全区规范</button>' +
+      '</div>' +
+      (ui.posterSubTab === 'canvas'
+        ? '<div class="poster-layout">' +
+            '<div class="canvas-stage">' +
+              '<canvas id="posterCanvas"></canvas>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;gap:8px;flex-wrap:wrap">' +
+                '<span class="badge">' + esc(fmt.name) + ' · ' + fmt.w + '×' + fmt.h + 'px</span>' +
+                '<div style="display:flex;gap:6px">' +
+                  '<button class="btn btn-xs" data-act="dl-all-posters">一键导出全 4 张 PNG</button>' +
+                  '<button class="btn btn-xs btn-accent" data-act="dl-poster">' + ICONS.dl + '下载当前高清 PNG</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card" style="margin-bottom:0">' +
+              '<div class="sec-title" style="margin-bottom:10px">版式与风格微调</div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>选择海报用途与画幅</label>' +
+                '<div class="grid-2">' +
+                  E.POSTER_FORMATS.map((f) => '<button class="sub-tab ' + (ui.posterFmt === f.id ? 'active' : '') + '" style="text-align:left;border-radius:8px;padding:7px 10px" data-act="pfmt" data-v="' + f.id + '">' + esc(f.name) + '<div style="font-size:10.5px;opacity:0.72">' + f.ratio + ' · ' + esc(f.spec.split(' ')[0]) + '</div></button>').join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>视觉配色主题</label>' +
+                '<div class="swatch-row">' +
+                  Object.keys(E.POSTER_THEMES).map((k) => {
+                    const t = E.POSTER_THEMES[k];
+                    return '<button class="swatch ' + (ui.posterTheme === k ? 'active' : '') + '" data-act="ptheme" data-v="' + k + '"><i style="background:' + t.bg1 + '"></i>' + esc(t.name) + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>主标题（留空自动按产品生成）</label><input class="in" data-in="p-head" value="' + esc(ui.posterHeadline) + '" placeholder="' + esc(fmt.id === 'xhs' ? CUR.ctx.brief.painpoint.slice(0, 20) + '？' : CUR.ctx.name) + '"></div>' +
+              '<div class="fld" style="margin-bottom:8px"><label>副标题 / 核心卖点</label><input class="in" data-in="p-sub" value="' + esc(ui.posterSubline) + '" placeholder="' + esc(CUR.ctx.brief.sp1) + '"></div>' +
+              '<div class="fld" style="margin-bottom:10px"><label>右上角利益角标</label><input class="in" data-in="p-badge" value="' + esc(ui.posterBadge) + '" placeholder="首发到手 ¥' + CUR.roi.priceLaunch + '"></div>' +
+              '<div class="fld"><label>上传产品实拍图（直接嵌入海报视觉区）</label>' +
+                '<div style="display:flex;gap:6px;align-items:center">' +
+                  '<label class="btn btn-xs" style="cursor:pointer">选择本地图片<input type="file" accept="image/*" id="posterImgFile" style="display:none"></label>' +
+                  (ui.uploadedImg ? '<button class="btn btn-xs" data-act="clear-img">移除实拍图</button><span class="badge ok">已载入实拍图</span>' : '<span style="font-size:11.5px;color:var(--s-sub)">不传则使用默认极简几何舞台</span>') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        : ui.posterSubTab === 'brief'
+          ? renderDocPanel('brief_graphic', '平面类视觉设计 Brief（发给设计师 / 摄影师）', '平面视觉设计Brief.md')
+          : '<div class="card">' +
+              '<div class="sec-head"><div><div class="sec-title">全渠道平面物料尺寸与安全区规格总表</div><div class="sec-sub">视觉调性：' + esc(CUR.ctx.brief.visual_tone) + '</div></div>' +
+              '<button class="btn btn-xs" data-act="copy-spec">' + ICONS.copySm + '复制规格表</button></div>' +
+              '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>物料</th><th>平台</th><th>标准尺寸</th><th>核心要求与安全区</th></tr></thead><tbody>' +
+                '<tr><td>品牌主视觉 KV</td><td>全渠道母版</td><td>1920×1080 / 1080×1920</td><td>产品主体 + ' + esc(CUR.ctx.brief.sp1) + '，保留分层源文件</td></tr>' +
+                '<tr><td>电商首图（3版测图）</td><td>天猫/京东/抖店</td><td>800×800 & 3:4</td><td>痛点对比版 / 首发利益版 / 极简质感版</td></tr>' +
+                '<tr><td>电商详情页 10 屏</td><td>电商/官网</td><td>宽 750/790px</td><td>手机端正文 ≥28px，首屏 3 秒讲清价值</td></tr>' +
+                '<tr><td>小红书封面+内页</td><td>小红书</td><td>1242×1660 (3:4)</td><td>标题 ≤10 字放中上部，避开底部标签</td></tr>' +
+                '<tr><td>微博头图 & 九宫格</td><td>微博</td><td>1920×600 / 1080×1080</td><td>头图信息放中间 1000px；九宫格 1/5/9 格主视觉</td></tr>' +
+                '<tr><td>直播间背景与贴片</td><td>直播间</td><td>1080×1920 + 透明PNG</td><td>严格避开底部评论区、右下购物车、左上头像</td></tr>' +
+                '<tr><td>线下印刷物料</td><td>门店/快闪</td><td>易拉宝 80×200cm / A3</td><td>CMYK、300dpi、3mm 出血、文字转曲</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>')
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 2：PPT 提案工坊
+  function renderPptStudio() {
+    const slides = CUR.slides;
+    const s = slides[ui.slideIdx] || slides[0];
+    const colsClass = s.cols === 2 ? 'c2' : s.cols === 4 ? 'c4' : '';
+    return (
+      '<div class="card">' +
+        '<div class="sec-head">' +
+          '<div><div class="sec-title">' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + ' · 整合营销全案提案 PPT（共 ' + slides.length + ' 页）</div><div class="sec-sub">16:9 宽屏标准版式，导出为原生可编辑 .pptx 文件，PowerPoint / WPS / Keynote 直接打开</div></div>' +
+          '<div style="display:flex;gap:6px;align-items:center">' +
+            '<button class="btn btn-xs" data-act="slide-prev">← 上一页</button>' +
+            '<span class="badge">' + s.no + ' / ' + String(slides.length).padStart(2, '0') + '</span>' +
+            '<button class="btn btn-xs" data-act="slide-next">下一页 →</button>' +
+            '<button class="btn btn-xs btn-accent" data-act="dl-pptx">' + ICONS.dl + '导出原生 .pptx</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="slide-stage ' + (s.dark ? 'dark-slide' : '') + '">' +
+          '<div>' +
+            '<div class="slide-kicker">' + esc(s.kicker) + '</div>' +
+            '<div class="slide-h1">' + esc(s.title) + '</div>' +
+            '<div class="slide-sub">' + esc(s.sub) + '</div>' +
+          '</div>' +
+          '<div class="slide-body">' +
+            '<div class="slide-cards ' + colsClass + '">' +
+              (s.cards || []).map((c) => (
+                '<div class="sc-box">' +
+                  '<div class="sc-t">' + esc(c.t) + '</div>' +
+                  '<div class="sc-v">' + esc(c.v) + '</div>' +
+                  '<div class="sc-d">' + esc(c.d) + '</div>' +
+                '</div>'
+              )).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="slide-foot"><span>' + esc(CUR.ctx.brand + ' ' + CUR.ctx.name) + ' · Launch Proposal</span><span>' + s.no + ' / ' + String(slides.length).padStart(2, '0') + '</span></div>' +
+        '</div>' +
+        '<div class="slide-strip">' +
+          slides.map((sl, i) => (
+            '<button class="slide-thumb ' + (i === ui.slideIdx ? 'active' : '') + '" data-act="pick-slide" data-i="' + i + '">' +
+              '<div class="st-n">SLIDE ' + sl.no + '</div>' +
+              '<div class="st-t">' + esc(sl.title) + '</div>' +
+            '</button>'
+          )).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 3：视频工坊
+  function renderVideoStudio() {
+    const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
+    const activeHook = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
+    const shots = E.buildVideoShots(CUR.ctx, CUR.roi, activeHook);
+    const activeShot = shots.find((s) => ui.videoSec >= s.t0 && ui.videoSec < s.t1) || shots[shots.length - 1];
+
+    return (
+      '<div class="sub-tabs">' +
+        '<button class="sub-tab ' + (ui.videoSubTab === 'studio' ? 'active' : '') + '" data-act="vsub" data-v="studio">动态样片预览 & 逐秒分镜板</button>' +
+        '<button class="sub-tab ' + (ui.videoSubTab === 'brief' ? 'active' : '') + '" data-act="vsub" data-v="brief">视频拍摄制作 Brief & 完整脚本</button>' +
+      '</div>' +
+      (ui.videoSubTab === 'studio'
+        ? '<div class="video-layout">' +
+            '<div>' +
+              '<div class="phone-frame"><canvas id="videoCanvas"></canvas></div>' +
+              '<div style="display:flex;gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap">' +
+                '<button class="btn btn-xs btn-dark" data-act="v-play">' + (ui.videoPlaying ? '暂停预览' : '▶ 播放 30s 样片') + '</button>' +
+                '<button class="btn btn-xs" data-act="v-safe">' + (ui.videoSafeZone ? '隐藏安全区' : '显示安全区') + '</button>' +
+                '<button class="btn btn-xs btn-accent" data-act="v-export">' + ICONS.dl + '导出样片 .webm</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card" style="margin-bottom:0">' +
+              '<div class="sec-head" style="margin-bottom:8px"><div><div class="sec-title">5 套「前 3 秒黄金钩子」切换（1 拆 8 信息流赛马）</div><div class="sec-sub">点击任意钩子或分镜卡，左侧 9:16 样片画面实时同步跳转</div></div>' +
+              '<button class="btn btn-xs" data-act="copy-shots">' + ICONS.copySm + '复制分镜表</button></div>' +
+              '<div class="sub-tabs" style="margin-bottom:10px">' +
+                hooks.map((h) => '<button class="sub-tab ' + (ui.videoHookId === h.id ? 'active' : '') + '" data-act="vhook" data-v="' + h.id + '">' + esc(h.name) + '</button>').join('') +
+              '</div>' +
+              shots.map((s) => (
+                '<div class="shot-card ' + (activeShot.range === s.range ? 'active' : '') + '" data-act="vseek" data-sec="' + s.t0 + '">' +
+                  '<div class="shot-time">' + s.range + '</div>' +
+                  '<div>' +
+                    '<div class="shot-title">' + esc(s.name) + ' <span class="badge">' + esc(s.shot) + '</span></div>' +
+                    '<div class="shot-desc"><strong>口播：</strong>' + esc(s.voice) + '<br><strong>画面：</strong>' + esc(s.visual) + '</div>' +
+                  '</div>' +
+                '</div>'
+              )).join('') +
+            '</div>' +
+          '</div>'
+        : renderDocPanel('brief_video', '视频类拍摄制作 Brief（TVC + 痛点短片 + 信息流拆条）', '视频拍摄制作Brief.md') +
+          renderDocPanel('douyin', '抖音 30 秒爆款脚本（5 套前 3 秒钩子完整版）', '抖音30秒爆款脚本.md'))
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 4：平台文案工坊
+  const COPY_TABS = [
+    { id: 'xhs', name: '小红书种草笔记', file: '小红书种草笔记.md' },
+    { id: 'weibo_post', name: '微博官宣与抽奖', file: '微博宣发文案包.md' },
+    { id: 'live', name: '直播逐字话术', file: '直播间话术脚本.md' },
+    { id: 'detail', name: '电商详情页 10 屏', file: '电商详情页10屏脚本.md' },
+    { id: 'private', name: '私域社群话术', file: '私域社群裂变话术.md' },
+    { id: 'faq', name: '客服与控评 FAQ', file: '客服与评论区FAQ.md' },
+    { id: 'fab', name: '卖点 FAB 词库', file: '核心卖点FAB表.md' }
+  ];
+
+  function renderCopyStudio() {
+    const cur = COPY_TABS.find((t) => t.id === ui.copySub) || COPY_TABS[0];
+    const txt = getLibText(cur.id);
+    const showXhsPreview = cur.id === 'xhs';
+    const editorPanel =
+      '<div class="card" style="margin-bottom:0">' +
+        '<div class="sec-head">' +
+          '<div><div class="sec-title">' + esc(cur.name) + (state.edits[cur.id] !== undefined ? ' <span class="badge accent">已手改</span>' : '') + '</div><div class="sec-sub">已自动注入当前产品卖点、价格与合规红线，可直接复制或在线微调</div></div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button class="btn btn-xs" data-act="copy-edit-toggle">' + (ui.copyEditing ? '完成编辑' : '在线编辑') + '</button>' +
+            (state.edits[cur.id] !== undefined ? '<button class="btn btn-xs" data-act="reset-key" data-k="' + cur.id + '">还原生成</button>' : '') +
+            '<button class="btn btn-xs" data-act="dl-key" data-k="' + cur.id + '" data-fn="' + esc(cur.file) + '">' + ICONS.dl + '下载</button>' +
+            '<button class="btn btn-xs btn-accent" data-act="copy-key" data-k="' + cur.id + '">' + ICONS.copySm + '复制文案</button>' +
+          '</div>' +
+        '</div>' +
+        (ui.copyEditing
+          ? '<textarea class="doc-ta" data-edit-key="' + cur.id + '">' + esc(txt) + '</textarea>'
+          : '<div class="doc-box">' + esc(txt) + '</div>') +
+      '</div>';
+
+    return (
+      '<div class="sub-tabs">' +
+        COPY_TABS.map((t) => '<button class="sub-tab ' + (ui.copySub === t.id ? 'active' : '') + '" data-act="csub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') +
+      '</div>' +
+      (showXhsPreview
+        ? '<div class="mock-split">' +
+            '<div class="xhs-mock">' +
+              '<div class="xhs-cover">' +
+                '<span class="xc-tag">真实实测 · 避坑指南</span>' +
+                '<div><div class="xc-title">' + esc(CUR.ctx.brief.painpoint.slice(0, 18)) + '？<br>这个 ' + esc(CUR.ctx.name.slice(0, 10)) + ' 真香！</div><div style="font-size:12px;margin-top:8px;opacity:0.8">' + esc(CUR.ctx.brief.sp1) + '</div></div>' +
+                '<div class="xc-foot">' + esc(CUR.ctx.brand + ' · 首发 ¥' + CUR.roi.priceLaunch) + '</div>' +
+              '</div>' +
+              '<div class="xhs-meta">' +
+                '<div style="font-weight:600;margin-bottom:4px">' + esc(CUR.ctx.brief.painpoint.slice(0, 14)) + '？用了一周说点大实话</div>' +
+                '<div style="font-size:11px;color:var(--s-sub)">' + esc(CUR.ctx.brief.hashtag) + '</div>' +
+              '</div>' +
+            '</div>' +
+            editorPanel +
+          '</div>'
+        : editorPanel)
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 5：达人商务工坊
+  const KOL_TABS = [
+    { id: 'brief_xhs', name: '小红书达人 Brief', file: '小红书达人Brief.md' },
+    { id: 'brief_douyin', name: '抖音星图 Brief', file: '抖音星图达人Brief.md' },
+    { id: 'brief_weibo', name: '微博大 V Brief', file: '微博大V宣发Brief.md' },
+    { id: 'kol_outreach', name: '建联邀约话术(3层)', file: '达人建联邀约话术.md' },
+    { id: 'kol', name: '商务签约条款单', file: '达人合作商务细则确认单.md' },
+    { id: 'kol_screen', name: '排雷 10 条 & 验收', file: '达人排雷与审稿验收.md' }
+  ];
+
+  function renderKolStudio() {
+    const cur = KOL_TABS.find((t) => t.id === ui.kolSub) || KOL_TABS[0];
+    return (
+      '<div class="grid-4" style="margin-bottom:12px">' +
+        CUR.roi.kolTiers.map((t) => (
+          '<div class="kpi">' +
+            '<div class="kl">' + esc(t.tier) + ' · ' + t.ratio + '%</div>' +
+            '<div class="kv">' + esc(t.countRange) + '</div>' +
+            '<div class="ks">预算 ¥' + E.fmtMoney(t.budget) + ' · ' + esc(t.sub) + '</div>' +
+          '</div>'
+        )).join('') +
+      '</div>' +
+      '<div class="sub-tabs">' +
+        KOL_TABS.map((t) => '<button class="sub-tab ' + (ui.kolSub === t.id ? 'active' : '') + '" data-act="ksub" data-v="' + t.id + '">' + esc(t.name) + '</button>').join('') +
+      '</div>' +
+      (cur.id === 'kol_screen'
+        ? '<div class="grid-2">' +
+            renderDocPanel('kol_screen', '达人筛选排雷 10 条硬标准（防刷量水号）', '达人筛选排雷10条.md') +
+            renderDocPanel('kol_qa', '达人审稿与上线 15 分钟巡检验收 10 项', '达人审稿上线验收10项.md') +
+          '</div>'
+        : renderDocPanel(cur.id, cur.name, cur.file))
+    );
+  }
+
+  // ---------------------------------------------------------------- 类目 6：物料与排期工坊
+  function renderOpsStudio() {
+    const roi = CUR.roi;
+    const healthy = roi.overallRoi >= roi.breakevenRoi;
+    const stagesToShow = ui.stageFilter === 'all' ? STAGES : STAGES.filter((s) => s.id === ui.stageFilter);
+
+    return (
+      '<div class="sub-tabs">' +
+        '<button class="sub-tab ' + (ui.opsSub === 'roi' ? 'active' : '') + '" data-act="osub" data-v="roi">ROI 预算测算器</button>' +
+        '<button class="sub-tab ' + (ui.opsSub === 'schedule' ? 'active' : '') + '" data-act="osub" data-v="schedule">T0 全案排期（45 项）</button>' +
+        '<button class="sub-tab ' + (ui.opsSub === 'offline' ? 'active' : '') + '" data-act="osub" data-v="offline">线下导购与发布会</button>' +
+        '<button class="sub-tab ' + (ui.opsSub === 'compliance' ? 'active' : '') + '" data-act="osub" data-v="compliance">关键词与全案定盘</button>' +
+        '<button class="sub-tab ' + (ui.opsSub === 'ai' ? 'active' : '') + '" data-act="osub" data-v="ai">AI 深度精修 Prompt</button>' +
+      '</div>' +
+      (ui.opsSub === 'roi'
+        ? '<div class="grid-4" style="margin-bottom:12px">' +
+            '<div class="kpi"><div class="kl">宣发总预算</div><div class="kv">¥ ' + E.fmtMoney(roi.budgetTotal) + '</div><div class="ks">' + esc(roi.preset.name) + '</div></div>' +
+            '<div class="kpi"><div class="kl">保本 ROI 红线</div><div class="kv">' + roi.breakevenRoi.toFixed(2) + '</div><div class="ks">毛利率 ' + roi.grossMargin + '%</div></div>' +
+            '<div class="kpi"><div class="kl">预计综合 ROI</div><div class="kv" style="color:' + (healthy ? 'var(--s-ok)' : 'var(--s-warn)') + '">' + roi.overallRoi.toFixed(2) + '</div><div class="ks">' + (healthy ? '✅ 高于保本线' : '⚠️ 低于保本线') + '</div></div>' +
+            '<div class="kpi"><div class="kl">预计总 GMV</div><div class="kv">¥ ' + E.fmtWan(roi.totalGmv) + '</div><div class="ks">约 ' + E.fmtMoney(roi.totalOrders) + ' 单 · CPA ¥' + roi.cpa.toFixed(0) + '</div></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<div class="sec-head"><div><div class="sec-title">7 大渠道预算拆解（可直接改占比与目标 ROI 实时重算）</div><div class="sec-sub">' + (roi.warnings.length ? '⚠️ ' + esc(roi.warnings.join('；')) : '✅ 预算占比 100%，制作费在 ≤15% 红线内') + '</div></div>' +
+            '<div style="display:flex;gap:6px">' +
+              (state.customShares || state.customRois ? '<button class="btn btn-xs" data-act="reset-roi">恢复预设</button>' : '') +
+              '<button class="btn btn-xs btn-accent" data-act="dl-roi-csv">' + ICONS.dl + '导出 ROI CSV</button>' +
+            '</div></div>' +
+            '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>渠道</th><th class="num">占比%</th><th class="num">预算(元)</th><th class="num">预计曝光</th><th class="num">目标ROI</th><th class="num">预计GMV</th></tr></thead><tbody>' +
+              roi.rows.map((r) => (
+                '<tr><td><div style="font-weight:500">' + esc(r.name) + '</div><div class="bar-t"><i style="width:' + Math.min(100, r.share * 2.2) + '%"></i></div></td>' +
+                '<td class="num"><input class="cell-in" type="number" min="0" max="100" data-rshare="' + r.id + '" value="' + r.share + '"></td>' +
+                '<td class="num">¥' + E.fmtMoney(r.budget) + '</td>' +
+                '<td class="num">' + (r.impr ? E.fmtWan(r.impr) : '-') + '</td>' +
+                '<td class="num">' + (r.id === 'production' ? '0' : '<input class="cell-in" type="number" step="0.1" data-rval="' + r.id + '" value="' + r.roi + '">') + '</td>' +
+                '<td class="num" style="font-weight:600">¥' + E.fmtMoney(r.gmv) + '</td></tr>'
+              )).join('') +
+            '</tbody></table></div>' +
+          '</div>'
+        : ui.opsSub === 'schedule'
+          ? '<div class="card">' +
+              '<div class="sec-head"><div><div class="sec-title">全案 7 阶段排期日历（T0 = ' + esc(CUR.ctx.t0) + '）</div><div class="sec-sub">45 项交付任务已自动推算具体日期，支持导出 CSV 导入飞书/Excel</div></div>' +
+              '<button class="btn btn-xs btn-accent" data-act="dl-sched-csv">' + ICONS.dl + '导出飞书 CSV</button></div>' +
+              '<div class="sub-tabs">' +
+                '<button class="sub-tab ' + (ui.stageFilter === 'all' ? 'active' : '') + '" data-act="sfilt" data-v="all">全部 7 阶段</button>' +
+                STAGES.map((s) => '<button class="sub-tab ' + (ui.stageFilter === s.id ? 'active' : '') + '" data-act="sfilt" data-v="' + s.id + '">' + s.index + '.' + esc(s.name.slice(0, 4)) + '</button>').join('') +
+              '</div>' +
+              '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>节点</th><th>日期</th><th>任务事项</th><th>核心交付物</th><th>负责人</th></tr></thead><tbody>' +
+                stagesToShow.map((st) => st.tasks.map((t) => {
+                  const d = E.addDays(CUR.ctx.t0, t.offset);
+                  return '<tr><td><span class="badge ' + (t.offset === 0 ? 'accent' : '') + '">' + E.fmtOffset(t.offset) + '</span></td>' +
+                    '<td style="white-space:nowrap">' + d.date + ' <span style="color:var(--s-sub)">' + d.weekday + '</span></td>' +
+                    '<td>' + esc(t.title) + '</td><td style="color:var(--s-sub)">' + esc(t.deliverable) + '</td><td style="white-space:nowrap">' + esc(t.owner) + '</td></tr>';
+                }).join('')).join('') +
+              '</tbody></table></div>' +
+            '</div>'
+          : ui.opsSub === 'offline'
+            ? '<div class="grid-2">' +
+                renderDocPanel('guide', '线下导购 30 秒速记话术手册', '线下导购话术.md') +
+                renderDocPanel('event', '发布会 / 快闪活动 Run-down', '发布会Rundown.md') +
+              '</div>'
+            : ui.opsSub === 'compliance'
+              ? '<div class="grid-2">' +
+                  renderDocPanel('plan', '全案整合营销推广方案（一页纸定盘）', '全案整合营销方案.md') +
+                  renderDocPanel('keywords', '全平台搜索关键词与话题词矩阵', '搜索关键词矩阵.md') +
+                '</div>'
+              : renderDocPanel('aiPrompt', '专属 AI 深度创意精修 Prompt（一键复制发给大模型）', 'AI深度精修Prompt.md'))
+    );
+  }
+
+  function renderDocPanel(key, title, filename) {
+    return (
+      '<div class="card">' +
+        '<div class="sec-head">' +
+          '<div class="sec-title">' + esc(title) + '</div>' +
+          '<div style="display:flex;gap:6px">' +
+            '<button class="btn btn-xs" data-act="dl-key" data-k="' + key + '" data-fn="' + esc(filename) + '">' + ICONS.dl + '下载</button>' +
+            '<button class="btn btn-xs btn-accent" data-act="copy-key" data-k="' + key + '">' + ICONS.copySm + '复制</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="doc-box">' + esc(getLibText(key)) + '</div>' +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------- 主渲染与 Canvas 刷新
+  const CATS = [
+    { id: 'poster', name: '海报平面', sub: '高清 PNG 出图' },
+    { id: 'ppt',    name: 'PPT 提案', sub: '导出 .pptx' },
+    { id: 'video',  name: '视频工坊', sub: '样片与分镜' },
+    { id: 'copy',   name: '平台文案', sub: '按平台分类' },
+    { id: 'kol',    name: '达人商务', sub: 'Brief 与排雷' },
+    { id: 'ops',    name: '物料排期', sub: 'ROI 与日历' }
+  ];
+
+  function paintCanvases() {
+    const pc = document.getElementById('posterCanvas');
+    if (pc) {
+      const fmt = E.POSTER_FORMATS.find((f) => f.id === ui.posterFmt) || E.POSTER_FORMATS[0];
+      E.renderPosterCanvas(pc, {
+        fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
+        headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge,
+        uploadedImg: ui.uploadedImg
+      });
+    }
+    const vc = document.getElementById('videoCanvas');
+    if (vc) {
+      const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
+      const hk = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
+      const shots = E.buildVideoShots(CUR.ctx, CUR.roi, hk);
+      E.renderVideoFrame(vc, CUR.ctx, CUR.roi, shots, ui.videoSec, ui.videoSafeZone);
+    }
+  }
+
+  function renderApp() {
+    CUR.roi = E.computeRoi(state.product, state.customShares, state.customRois);
+    CUR.ctx = E.normalize(state.product, CUR.roi);
+    CUR.lib = E.buildTextLibrary(CUR.ctx, CUR.roi);
+    CUR.slides = E.buildPptSlides(CUR.ctx, CUR.roi);
+
+    const root = document.getElementById('app');
+    root.innerHTML =
+      '<div class="ws">' +
+        '<header class="cmd-bar">' +
+          '<div class="prod-pill">' +
+            '<span class="prod-avatar">' + esc(CUR.ctx.brand.slice(0, 2)) + '</span>' +
+            '<div class="prod-meta">' +
+              '<div class="prod-name">' + esc(CUR.ctx.brand + ' · ' + CUR.ctx.name) + '</div>' +
+              '<div class="prod-tags">' +
+                '<span>首发 ¥' + CUR.roi.priceLaunch + '</span><span class="dot">·</span>' +
+                '<span>T0 ' + esc(CUR.ctx.t0) + '</span><span class="dot">·</span>' +
+                '<span>预算 ¥' + E.fmtWan(CUR.roi.budgetTotal) + '</span><span class="dot">·</span>' +
+                '<span>预计 ROI ' + CUR.roi.overallRoi.toFixed(2) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cmd-actions">' +
+            '<button class="btn" data-act="toggle-input">' + ICONS.edit + (ui.inputOpen ? '收起产品档案' : '录入 / 换产品') + '</button>' +
+            '<button class="btn btn-dark" data-act="export-all">' + ICONS.dl + '导出全套物料</button>' +
+          '</div>' +
+        '</header>' +
+
+        renderInputDrawer() +
+
+        '<nav class="cat-nav">' +
+          CATS.map((c) => (
+            '<button type="button" class="cat-tab ' + (ui.cat === c.id ? 'active' : '') + '" data-act="cat" data-v="' + c.id + '">' +
+              ICONS[c.id] +
+              '<span class="ct-name">' + c.name + '</span>' +
+              '<span class="ct-sub">' + c.sub + '</span>' +
+            '</button>'
+          )).join('') +
+        '</nav>' +
+
+        (ui.cat === 'poster' ? renderPosterStudio()
+          : ui.cat === 'ppt' ? renderPptStudio()
+          : ui.cat === 'video' ? renderVideoStudio()
+          : ui.cat === 'copy' ? renderCopyStudio()
+          : ui.cat === 'kol' ? renderKolStudio()
+          : renderOpsStudio()) +
+      '</div>';
+
+    paintCanvases();
+  }
+
+  // 导出全套（真实 .pptx + 4 张高清 PNG 海报 + CSV 排期与 ROI + 全部文案/Brief）
+  async function exportAllPackage() {
+    toast('正在打包 PPTX、4 张高清海报与全套文案…');
+    const root = E.safeSlug(CUR.ctx.brand + '_' + CUR.ctx.name) + '_全套工作物料';
+    const files = [];
+
+    // 1. 原生 PPTX
+    const pptBlob = E.buildPptxBlob(CUR.ctx, CUR.roi);
+    files.push({ path: root + '/01_PPT提案/' + E.safeSlug(CUR.ctx.name) + '_整合营销全案提案.pptx', bytes: new Uint8Array(await pptBlob.arrayBuffer()) });
+
+    // 2. 4 张高清 PNG 海报
+    const offCanvas = document.createElement('canvas');
+    for (const fmt of E.POSTER_FORMATS) {
+      E.renderPosterCanvas(offCanvas, {
+        fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
+        headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge,
+        uploadedImg: ui.uploadedImg
+      });
+      const pngBlob = await new Promise((res) => offCanvas.toBlob(res, 'image/png'));
+      if (pngBlob) {
+        files.push({ path: root + '/02_高清海报PNG/' + fmt.id + '_' + fmt.name.replace(/\s+/g, '') + '.png', bytes: new Uint8Array(await pngBlob.arrayBuffer()) });
+      }
+    }
+
+    // 3. 分类文本与 CSV
+    const textEntries = [
+      ['03_视频脚本与Brief/01_视频拍摄Brief.md', 'brief_video'],
+      ['03_视频脚本与Brief/02_抖音30秒5钩子脚本.md', 'douyin'],
+      ['04_平台文案/01_小红书种草笔记.md', 'xhs'],
+      ['04_平台文案/02_微博官宣与抽奖.md', 'weibo_post'],
+      ['04_平台文案/03_直播逐字话术.md', 'live'],
+      ['04_平台文案/04_直播执行Brief.md', 'brief_live'],
+      ['04_平台文案/05_电商详情页10屏.md', 'detail'],
+      ['04_平台文案/06_私域社群话术.md', 'private'],
+      ['04_平台文案/07_客服与控评FAQ.md', 'faq'],
+      ['04_平台文案/08_卖点FAB词库.md', 'fab'],
+      ['05_达人商务/01_小红书达人Brief.md', 'brief_xhs'],
+      ['05_达人商务/02_抖音星图Brief.md', 'brief_douyin'],
+      ['05_达人商务/03_微博大VBrief.md', 'brief_weibo'],
+      ['05_达人商务/04_达人建联话术.md', 'kol_outreach'],
+      ['05_达人商务/05_商务签约条款确认单.md', 'kol'],
+      ['05_达人商务/06_排雷10条与审稿验收.md', 'kol_screen'],
+      ['06_物料排期与ROI/01_全案整合营销方案.md', 'plan'],
+      ['06_物料排期与ROI/02_平面视觉设计Brief.md', 'brief_graphic'],
+      ['06_物料排期与ROI/03_全案排期日历.csv', 'schedCsv'],
+      ['06_物料排期与ROI/04_预算与ROI测算表.csv', 'roiCsv'],
+      ['06_物料排期与ROI/05_搜索关键词矩阵.md', 'keywords'],
+      ['06_物料排期与ROI/06_线下导购话术.md', 'guide'],
+      ['06_物料排期与ROI/07_发布会Rundown.md', 'event'],
+      ['06_物料排期与ROI/08_周度复盘模板.md', 'review'],
+      ['06_物料排期与ROI/09_ROI结案报告模板.md', 'roi_report'],
+      ['06_物料排期与ROI/10_AI深度精修Prompt.md', 'aiPrompt']
+    ];
+    textEntries.forEach(([p, k]) => files.push({ path: root + '/' + p, content: getLibText(k) }));
+
+    downloadBlob(E.buildZipBlob(files), root + '.zip');
+    toast('已打包下载（含 .pptx + 4 张 PNG + 全套文案 CSV）');
+  }
+
+  // ---------------------------------------------------------------- 事件处理
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    const v = el.dataset.v;
+    switch (act) {
+      case 'cat': stopVideoLoop(); ui.cat = v; renderApp(); break;
+      case 'toggle-input': ui.inputOpen = !ui.inputOpen; renderApp(); break;
+      case 'toggle-adv': ui.showAdv = !ui.showAdv; renderApp(); break;
+      case 'toggle-parser': ui.showParser = !ui.showParser; renderApp(); break;
+      case 'run-parser':
+        if (!ui.parserText.trim()) { toast('请先粘贴产品介绍文本'); break; }
+        state.product = E.parseNaturalText(ui.parserText, state.product);
+        ui.showParser = false;
+        saveState(); renderApp(); toast('已识别并更新全套物料'); break;
+      case 'load-sample':
+        state.product = JSON.parse(JSON.stringify(SAMPLE));
+        state.customShares = null; state.customRois = null; state.edits = {};
+        ui.posterHeadline = ''; ui.posterSubline = ''; ui.posterBadge = '';
+        saveState(); renderApp(); toast('已恢复示例产品'); break;
+      case 'clear-prod':
+        state.product = {
+          brand: '', name: '', category: '', t0: new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10),
+          audience: '', painpoint: '', positioning: '', sp1: '', sp2: '', sp3: '', evidence: '',
+          price_daily: 299, price_launch: 239, promo: '', visual_tone: '', hashtag: '', landing: '',
+          competitor: '', forbid: '', budget_total: 200000, gross_margin: 55, campaign_mode: 'balanced'
+        };
+        state.edits = {}; saveState(); renderApp(); toast('已清空，请输入新产品'); break;
+      case 'mode':
+        state.product.campaign_mode = el.dataset.mode;
+        state.customShares = null; state.customRois = null;
+        saveState(); renderApp(); break;
+      // 海报
+      case 'psub': ui.posterSubTab = v; renderApp(); break;
+      case 'pfmt': ui.posterFmt = v; renderApp(); break;
+      case 'ptheme': ui.posterTheme = v; renderApp(); break;
+      case 'clear-img': ui.uploadedImg = null; renderApp(); break;
+      case 'dl-poster': {
+        const c = document.getElementById('posterCanvas');
+        if (c) c.toBlob((b) => { if (b) { downloadBlob(b, E.safeSlug(CUR.ctx.name) + '_' + ui.posterFmt + '.png'); toast('已下载高清 PNG 海报'); } }, 'image/png');
+        break;
+      }
+      case 'dl-all-posters': {
+        const off = document.createElement('canvas');
+        Promise.all(E.POSTER_FORMATS.map((fmt) => new Promise((res) => {
+          E.renderPosterCanvas(off, {
+            fmt, themeKey: ui.posterTheme, ctxData: CUR.ctx, roi: CUR.roi,
+            headline: ui.posterHeadline, subline: ui.posterSubline, badgeText: ui.posterBadge, uploadedImg: ui.uploadedImg
+          });
+          off.toBlob(async (b) => res({ path: fmt.id + '_' + fmt.name.replace(/\s+/g, '') + '.png', bytes: new Uint8Array(await b.arrayBuffer()) }), 'image/png');
+        }))).then((list) => {
+          downloadBlob(E.buildZipBlob(list), E.safeSlug(CUR.ctx.name) + '_4张高清海报.zip');
+          toast('已导出全 4 张高清 PNG 海报');
+        });
+        break;
+      }
+      case 'copy-spec':
+        copyText('全渠道平面尺寸：KV 1920x1080/1080x1920 | 电商主图 800x800 & 3:4 | 详情宽 750px | 小红书 1242x1660(3:4) | 微博头图 1920x600 & 九宫格 1080x1080 | 直播贴片 1080x1920 PNG | 线下印刷 CMYK 300dpi 3mm出血', '已复制尺寸规范');
+        break;
+      // PPT
+      case 'pick-slide': ui.slideIdx = Number(el.dataset.i); renderApp(); break;
+      case 'slide-prev': ui.slideIdx = (ui.slideIdx - 1 + CUR.slides.length) % CUR.slides.length; renderApp(); break;
+      case 'slide-next': ui.slideIdx = (ui.slideIdx + 1) % CUR.slides.length; renderApp(); break;
+      case 'dl-pptx':
+        downloadBlob(E.buildPptxBlob(CUR.ctx, CUR.roi), E.safeSlug(CUR.ctx.name) + '_整合营销全案提案.pptx');
+        toast('已导出原生 .pptx 文件（PowerPoint / WPS / Keynote 可直接打开）');
+        break;
+      // 视频
+      case 'vsub': stopVideoLoop(); ui.videoSubTab = v; renderApp(); break;
+      case 'vhook': ui.videoHookId = v; ui.videoSec = 0; renderApp(); break;
+      case 'vseek': ui.videoSec = Number(el.dataset.sec) || 0; renderApp(); break;
+      case 'v-safe': ui.videoSafeZone = !ui.videoSafeZone; renderApp(); break;
+      case 'v-play':
+        if (ui.videoPlaying) { stopVideoLoop(); renderApp(); }
+        else {
+          ui.videoPlaying = true;
+          if (ui.videoSec >= 29.5) ui.videoSec = 0;
+          renderApp();
+          videoTimer = setInterval(() => {
+            ui.videoSec += 0.1;
+            if (ui.videoSec >= 30) { ui.videoSec = 0; stopVideoLoop(); renderApp(); return; }
+            paintCanvases();
+          }, 100);
+        }
+        break;
+      case 'v-export': {
+        const vc = document.getElementById('videoCanvas');
+        if (!vc || !vc.captureStream || typeof MediaRecorder === 'undefined') {
+          toast('当前浏览器不支持录制导出，请使用 Chrome/Edge 打开独立网页导出');
+          break;
+        }
+        stopVideoLoop();
+        toast('正在渲染 6 秒高光样片（每镜头 1 秒快速预览）…');
+        const stream = vc.captureStream(24);
+        const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => {
+          downloadBlob(new Blob(chunks, { type: 'video/webm' }), E.safeSlug(CUR.ctx.name) + '_样片预览.webm');
+          toast('已导出样片 .webm 视频');
+        };
+        rec.start();
+        let t = 0;
+        const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
+        const hk = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
+        const shots = E.buildVideoShots(CUR.ctx, CUR.roi, hk);
+        const iv = setInterval(() => {
+          E.renderVideoFrame(vc, CUR.ctx, CUR.roi, shots, t, ui.videoSafeZone);
+          t += 0.25;
+          if (t >= 30) { clearInterval(iv); rec.stop(); }
+        }, 50);
+        break;
+      }
+      case 'copy-shots': {
+        const hooks = E.buildVideoHooks(CUR.ctx, CUR.roi);
+        const hk = hooks.find((h) => h.id === ui.videoHookId) || hooks[0];
+        const shots = E.buildVideoShots(CUR.ctx, CUR.roi, hk);
+        copyText(shots.map((s) => `[${s.range}] ${s.name}（${s.shot}）\n口播：${s.voice}\n画面：${s.visual}`).join('\n\n'), '已复制逐秒分镜表');
+        break;
+      }
+      // 文案 / 达人 / 物料
+      case 'csub': ui.copySub = v; ui.copyEditing = false; renderApp(); break;
+      case 'copy-edit-toggle': ui.copyEditing = !ui.copyEditing; renderApp(); break;
+      case 'ksub': ui.kolSub = v; renderApp(); break;
+      case 'osub': ui.opsSub = v; renderApp(); break;
+      case 'sfilt': ui.stageFilter = v; renderApp(); break;
+      case 'copy-key': copyText(getLibText(el.dataset.k), '已复制到剪贴板'); break;
+      case 'dl-key':
+        downloadBlob(new Blob([getLibText(el.dataset.k)], { type: 'text/markdown;charset=utf-8' }), el.dataset.fn || 'material.md');
+        toast('已下载 ' + (el.dataset.fn || '文件'));
+        break;
+      case 'reset-key': delete state.edits[el.dataset.k]; saveState(); renderApp(); toast('已还原自动生成版本'); break;
+      case 'dl-roi-csv':
+        downloadBlob(new Blob([CUR.lib.roiCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_ROI测算表.csv');
+        toast('已导出 ROI CSV'); break;
+      case 'dl-sched-csv':
+        downloadBlob(new Blob([CUR.lib.schedCsv], { type: 'text/csv;charset=utf-8' }), E.safeSlug(CUR.ctx.name) + '_全案排期.csv');
+        toast('已导出排期 CSV'); break;
+      case 'reset-roi': state.customShares = null; state.customRois = null; saveState(); renderApp(); break;
+      case 'export-all': exportAllPackage(); break;
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.dataset.f) {
+      const k = el.dataset.f;
+      const nums = ['price_daily', 'price_launch', 'budget_total', 'gross_margin'];
+      state.product[k] = nums.includes(k) ? (el.value === '' ? '' : Number(el.value)) : el.value;
+      saveState();
+      CUR.roi = E.computeRoi(state.product, state.customShares, state.customRois);
+      CUR.ctx = E.normalize(state.product, CUR.roi);
+      CUR.lib = E.buildTextLibrary(CUR.ctx, CUR.roi);
+      CUR.slides = E.buildPptSlides(CUR.ctx, CUR.roi);
+      const pn = document.querySelector('.prod-name');
+      if (pn) pn.textContent = CUR.ctx.brand + ' · ' + CUR.ctx.name;
+      paintCanvases();
+      return;
+    }
+    if (el.dataset.in === 'parser') { ui.parserText = el.value; return; }
+    if (el.dataset.in === 'p-head') { ui.posterHeadline = el.value; paintCanvases(); return; }
+    if (el.dataset.in === 'p-sub') { ui.posterSubline = el.value; paintCanvases(); return; }
+    if (el.dataset.in === 'p-badge') { ui.posterBadge = el.value; paintCanvases(); return; }
+    if (el.dataset.editKey) { state.edits[el.dataset.editKey] = el.value; saveState(); return; }
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'posterImgFile' && el.files && el.files[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { ui.uploadedImg = img; renderApp(); toast('已将产品图嵌入海报'); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(el.files[0]);
+      return;
+    }
+    if (el.dataset.f === 't0') { state.product.t0 = el.value; saveState(); renderApp(); return; }
+    if (el.dataset.rshare) {
+      if (!state.customShares) state.customShares = Object.assign({}, CUR.roi.preset.shares);
+      state.customShares[el.dataset.rshare] = Math.max(0, Math.min(100, Number(el.value) || 0));
+      saveState(); renderApp(); return;
+    }
+    if (el.dataset.rval) {
+      if (!state.customRois) state.customRois = Object.assign({}, CUR.roi.preset.rois);
+      state.customRois[el.dataset.rval] = Math.max(0, Number(el.value) || 0);
+      saveState(); renderApp(); return;
+    }
+  });
+
+  renderApp();
+})();
+
+</script>
+</body>
+</html>
