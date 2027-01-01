@@ -3134,7 +3134,19 @@ const ROI_BENCHMARKS = [
       </section>`;
 
     const allSecs = [sec0, sec1, sec2, sec3, sec4, sec5, sec6, sec7];
-    const bodyHtml = screenIdx === 'all' ? allSecs.join('\n') : (allSecs[Number(screenIdx)] || sec0);
+    // 按各平台头部前十真实转化漏斗自动重排模块重心（用户切换平台立刻看到差异化排版逻辑）
+    const platformOrders = {
+      official: [0, 1, 2, 3, 4, 5, 6, 7],
+      tmall:    [0, 1, 3, 2, 5, 4, 6, 7],
+      douyin:   [0, 2, 1, 5, 3, 6, 4, 7], // 抖音：首屏→痛点暴击→硬指标→横向碾压对比→卖点→口碑→工艺→机制
+      xhs:      [0, 6, 2, 4, 3, 1, 5, 7], // 小红书：首屏→杂志场景口碑→情绪共鸣→工艺质感→卖点→参数→对比→机制
+      jd:       [0, 1, 5, 3, 4, 2, 6, 7], // 京东：首屏→核心参数→实验室对比→Bento科技→微距工艺→痛点→口碑→质保
+      wxshop:   [0, 6, 1, 2, 3, 5, 4, 7]  // 视频号：首屏→口碑信任场景→指标→痛点→卖点→对比→工艺→礼赠保障
+    };
+    const order = platformOrders[platformId] || platformOrders.official;
+    const bodyHtml = screenIdx === 'all'
+      ? order.map((i) => allSecs[i]).join('\n')
+      : (allSecs[Number(screenIdx)] || sec0);
 
     // PC 与 手机端各自独立的精致排版样式（手机端严格满足 ≥24px 正文、单列高冲击排版！）
     const padX = isMob ? 36 : (narrowPc ? 40 : 64);
