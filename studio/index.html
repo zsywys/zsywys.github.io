@@ -4586,7 +4586,13 @@ window.IO_STORE_COPILOT = (function () {
 
     if (job.plan) {
       const pl = job.plan;
+      const isNewJob = state.aiPlan !== pl;
       state.aiPlan = pl;
+      if (isNewJob) {
+        ui.posterHeadline = '';
+        ui.posterSubline = '';
+        ui.posterBadge = '';
+      }
       if (pl.product) {
         state.product = Object.assign({}, defaultProduct(), pl.product);
         if (pl.product.category) ui.lpCatId = CAT.detectCategory(pl.product.category + ' ' + pl.product.name);
@@ -5187,12 +5193,30 @@ window.IO_STORE_COPILOT = (function () {
       ui.copilotInput = ''; saveState(); renderApp(); return;
     }
 
-    // 走真 AI 后端改写（文本真 AI 重写 / 海报详情 Nano Banana 真改图！）
+    // 走真 AI 后端改写（文本真 AI 重写 / 海报详情 Nano Banana 真改图 / 分镜与单屏实时重写！）
     if (ui.backendOnline) {
       ui.copilotBusy = true; ui.copilotInput = ''; renderApp();
       try {
-        const isImgEdit = info.targetType === 'image' && (/重绘|大片|场景|风格|背景|画|图/.test(prompt) || !!refDataUrl);
-        const curContent = info.targetKey ? getText(info.targetKey, cat === 'listing' ? CUR.listing.platformListings[ui.listingPlatform].desc : cat === 'campaign' ? CUR.campaign[ui.campaignSub] : info.targetKey === 'live_faq20' ? CUR.liveFaq20 : CUR.lib[info.targetKey]) : '';
+        const isImgEdit = info.targetType === 'image' && (/重绘|大片|场景|风格|背景|画|图|海报|配色|质感|光影|高级|科技|暗黑|阳光|户外|棚拍/.test(prompt) || !!refDataUrl);
+        let curContent = '';
+        let extraInstruction = prompt;
+        if (cat === 'poster' && !isImgEdit) {
+          curContent = '主标题：' + (ui.posterHeadline || CUR.ctx.name) + '\n副标题：' + (ui.posterSubline || CUR.ctx.brief.sp1) + '\n角标：' + (ui.posterBadge || ('首发到手 ¥' + CUR.roi.priceLaunch));
+          extraInstruction = prompt + '\n\n请只返回严格3行格式（不要多余解释）：\n主标题：...\n副标题：...\n角标：...';
+        } else if (cat === 'store' && !isImgEdit) {
+          const curSc = CUR.storeScreens[ui.storeScreenIdx] || CUR.storeScreens[0];
+          curContent = '主标题：' + curSc.title + '\n副标题：' + curSc.sub + '\n要点1：' + ((curSc.points || [])[0] || '') + '\n要点2：' + ((curSc.points || [])[1] || '') + '\n要点3：' + ((curSc.points || [])[2] || '');
+          extraInstruction = prompt + '\n\n请只返回严格5行格式（不要多余解释）：\n主标题：...\n副标题：...\n要点1：...\n要点2：...\n要点3：...';
+        } else if (cat === 'video' && ui.videoSubTab === 'studio') {
+          const tr = CUR.videoTracks[ui.videoTrack] || CUR.videoTracks.promo;
+          const aiShots = state.aiPlan && state.aiPlan.videos && state.aiPlan.videos[ui.videoTrack];
+          const curShots = (Array.isArray(aiShots) && aiShots.length) ? aiShots : tr.buildShots(tr.hooks[0]);
+          curContent = JSON.stringify(curShots, null, 2);
+          extraInstruction = prompt + '\n\n请直接输出修改后的合法 JSON 数组（保持原字段 range, name, shot, caption, voice, visual, t0, t1，不要任何解释或代码块标记）。';
+        } else if (info.targetKey) {
+          curContent = getText(info.targetKey, cat === 'listing' ? CUR.listing.platformListings[ui.listingPlatform].desc : cat === 'campaign' ? CUR.campaign[ui.campaignSub] : info.targetKey === 'live_faq20' ? CUR.liveFaq20 : CUR.lib[info.targetKey]);
+        }
+
         const res = await fetch(absUrl('/api/refine'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5200,10 +5224,10 @@ window.IO_STORE_COPILOT = (function () {
             jobId: ui.activeJobId || 'adhoc',
             targetType: isImgEdit ? 'image' : 'text',
             imageKey: info.imageKey,
-            moduleKey: info.targetKey,
+            moduleKey: info.targetKey || cat,
             moduleLabel: info.label,
             currentContent: curContent,
-            instruction: prompt,
+            instruction: extraInstruction,
             refCaseImgDataUrl: refDataUrl || '',
             productInfo: state.product
           })
@@ -5214,8 +5238,41 @@ window.IO_STORE_COPILOT = (function () {
           ui.aiImageUrls[info.imageKey] = data.imageUrl;
           preloadAiImages(ui.aiImageUrls);
         }
-        if (data.newContent && info.targetKey) {
-          state.edits[info.targetKey] = data.newContent;
+        if (data.newContent) {
+          if (cat === 'poster' && !isImgEdit) {
+            const mh = data.newContent.match(/主标题[：:]\s*(.+)/);
+            const ms = data.newContent.match(/副标题[：:]\s*(.+)/);
+            const mb = data.newContent.match(/角标[：:]\s*(.+)/);
+            if (mh) ui.posterHeadline = mh[1].trim();
+            if (ms) ui.posterSubline = ms[1].trim();
+            if (mb) ui.posterBadge = mb[1].trim();
+          } else if (cat === 'store' && !isImgEdit) {
+            const curSc = CUR.storeScreens[ui.storeScreenIdx] || CUR.storeScreens[0];
+            const mh = data.newContent.match(/主标题[：:]\s*(.+)/);
+            const ms = data.newContent.match(/副标题[：:]\s*(.+)/);
+            const pts = [1, 2, 3].map((n) => { const m = data.newContent.match(new RegExp('要点' + n + '[：:]\\s*(.+)')); return m ? m[1].trim() : ''; }).filter(Boolean);
+            if (!state.storeOverrides[ui.storePlatform]) state.storeOverrides[ui.storePlatform] = {};
+            state.storeOverrides[ui.storePlatform][curSc.idx] = Object.assign({}, curSc, {
+              title: mh ? mh[1].trim() : curSc.title,
+              sub: ms ? ms[1].trim() : curSc.sub,
+              points: pts.length ? pts : curSc.points
+            });
+          } else if (cat === 'video' && ui.videoSubTab === 'studio') {
+            try {
+              const cleaned = data.newContent.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+              const s0 = cleaned.indexOf('['), s1 = cleaned.lastIndexOf(']');
+              const parsed = JSON.parse(s0 >= 0 && s1 > s0 ? cleaned.slice(s0, s1 + 1) : cleaned);
+              if (Array.isArray(parsed) && parsed.length) {
+                state.aiPlan = state.aiPlan || {};
+                state.aiPlan.videos = state.aiPlan.videos || {};
+                state.aiPlan.videos[ui.videoTrack] = parsed;
+              }
+            } catch (_) {
+              state.edits.douyin = data.newContent;
+            }
+          } else if (info.targetKey) {
+            state.edits[info.targetKey] = data.newContent;
+          }
         }
         list.push({ role: 'bot', text: '✅ ' + data.summary, exportAct: info.exportAct, exportKey: info.exportKey, exportLabel: info.exportLabel });
       } catch (err) {
@@ -5461,6 +5518,37 @@ window.IO_STORE_COPILOT = (function () {
     }
   });
 
+  function normalizeImageFile(file, cb) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1440;
+        let w = img.width, h = img.height;
+        if (Math.max(w, h) > maxSide) {
+          const s = maxSide / Math.max(w, h);
+          w = Math.round(w * s); h = Math.round(h * s);
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        const cleanUrl = c.toDataURL('image/jpeg', 0.9);
+        const outImg = new Image();
+        outImg.onload = () => cb(outImg, cleanUrl);
+        outImg.src = cleanUrl;
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && e.target && e.target.dataset.in === 'copilot' && !ui.copilotBusy) {
+      e.preventDefault();
+      executeCopilot(ui.copilotInput);
+    }
+  });
+
   document.addEventListener('change', async (e) => {
     const el = e.target;
     if (el.dataset.pickJob && el.value) {
@@ -5473,23 +5561,19 @@ window.IO_STORE_COPILOT = (function () {
       return;
     }
     if (el.id === 'lpImgFile' && el.files && el.files[0]) {
-      const file = el.files[0], reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => { ui.uploadedImg = img; ui.lpImgDataUrl = reader.result; ui.lpImgName = file.name; ui.customTheme = SC.extractPaletteFromImage(img); renderApp(); toast('已上传产品图！点「✨ 真 AI 一键生成整套全案」即可看图出整套'); };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      const file = el.files[0];
+      normalizeImageFile(file, (img, cleanUrl) => {
+        ui.uploadedImg = img; ui.lpImgDataUrl = cleanUrl; ui.lpImgName = file.name; ui.customTheme = SC.extractPaletteFromImage(img);
+        renderApp(); toast('已上传产品图！点「✨ 真 AI 一键生成整套全案」即可看图出整套');
+      });
       return;
     }
     if (el.id === 'copilotRefFile' && el.files && el.files[0]) {
-      const file = el.files[0], reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => { ui.copilotRefImg = img; ui.copilotRefImgName = file.name; ui.copilotRefDataUrl = reader.result; renderApp(); toast('参考案例图已附带，发送后将由真 AI 识图改写/改图'); };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      const file = el.files[0];
+      normalizeImageFile(file, (img, cleanUrl) => {
+        ui.copilotRefImg = img; ui.copilotRefImgName = file.name; ui.copilotRefDataUrl = cleanUrl;
+        renderApp(); toast('参考案例图已附带，发送后将由真 AI 识图改写/改图');
+      });
       return;
     }
     if (el.dataset.f === 't0') { state.product.t0 = el.value; saveState(); renderApp(); return; }
